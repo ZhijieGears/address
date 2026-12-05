@@ -7,7 +7,7 @@ replace github.com/ZhijieGears/address => ../
 require (
 	github.com/Boostport/address v0.15.2
 	github.com/ZhijieGears/address v0.0.0
-	github.com/ZhijieGears/devkit/go v0.12.3
+	github.com/ZhijieGears/devkit/go v0.12.4
 	github.com/ZhijieGears/gearkit/go v0.4.2
 	github.com/bojanz/address v1.4.2
 	github.com/issue9/cnregion/v2 v2.2023.1

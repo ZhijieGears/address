@@ -1,0 +1,7 @@
+# The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
+lang: go
+functions:
+  "地址解析与规范化（按国家的地址结构，例如中国的省市区与门牌、美国的州与 ZIP）": []
+  "各国行政区划代码与历史变更（ISO 3166-2，各国自己的区划码，例如中国的区划码与统计区划）": []
+  "各国邮政编码的格式与查询": []
+  "从一段文字里拆出姓名、电话、地址": []

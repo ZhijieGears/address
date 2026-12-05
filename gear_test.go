@@ -64,7 +64,13 @@ func paths(t *testing.T) map[string]string {
 var batch = map[string]struct {
 	field string
 	item  []string
-}{}
+}{
+	"lookupDivisions":   {"values", []string{"value"}},
+	"listDivisions":     {"queries", []string{"query"}},
+	"checkPostalCodes":  {"values", []string{"value"}},
+	"lookupPostalCodes": {"values", []string{"value"}},
+	"parseAddresses":    {"values", []string{"value"}},
+}
 
 func item(c map[string]any, keys []string) any {
 	if len(keys) == 1 {
@@ -268,7 +274,52 @@ func maxItems(t *testing.T, path, field string) int {
 var rejected = []struct {
 	name, path string
 	body       any
-}{}
+}{
+	{"country without divisions", "/divisions/lookup", map[string]any{"country": "FR", "values": []string{"75"}}},
+	{"empty batch", "/divisions/lookup", map[string]any{"country": "CN", "values": []string{}}},
+	{"unknown key", "/divisions/lookup", map[string]any{"country": "CN", "key": "nuts", "values": []string{"1"}}},
+	{"batch too large", "/divisions/list", map[string]any{"country": "ES", "queries": make([]map[string]any, 101)}},
+	{"lower-case country", "/postal-codes/check", map[string]any{"country": "es", "values": []string{"28013"}}},
+	{"country without postal codes", "/postal-codes/lookup", map[string]any{"country": "FR", "values": []string{"75001"}}},
+	{"address too long", "/addresses/parse", map[string]any{"country": "ES", "values": []string{strings.Repeat("a", 501)}}},
+}
+
+// TestGearErrors checks the Gear's own error codes (contract/openapi.yaml, components.responses.Problem) and
+// gear.data_missing for a package that is not installed.
+func TestGearErrors(t *testing.T) {
+	s := serverWith(t, dataDir(t), gearkit.Config{})
+	for _, c := range []struct {
+		name, path string
+		body       any
+		code       string
+	}{
+		{"country without postal code format", "/postal-codes/check", map[string]any{"country": "XX", "values": []string{"1"}}, "address.unknown_country"},
+		{"level of another country", "/divisions/lookup", map[string]any{"country": "CN", "level": "municipality", "values": []string{"1"}}, "address.unknown_level"},
+		{"level of a list query", "/divisions/list", map[string]any{"country": "ES", "queries": []any{map[string]any{"level": "county"}}}, "address.unknown_level"},
+	} {
+		code, _, body := post(t, s.URL+c.path, c.body)
+		var p map[string]any
+		_ = json.Unmarshal(body, &p)
+		if code != http.StatusBadRequest || p["code"] != c.code || p["retryable"] != false {
+			t.Errorf("%s: %d %s", c.name, code, body)
+		}
+	}
+	empty := serverWith(t, t.TempDir(), gearkit.Config{})
+	for path, body := range map[string]any{
+		"/divisions/lookup":    map[string]any{"country": "ES", "values": []string{"28"}},
+		"/divisions/list":      map[string]any{"country": "CN", "queries": []any{map[string]any{}}},
+		"/postal-codes/check":  map[string]any{"country": "ES", "values": []string{"28013"}},
+		"/postal-codes/lookup": map[string]any{"country": "ES", "values": []string{"28013"}},
+		"/addresses/parse":     map[string]any{"country": "CN", "values": []string{"北京市"}},
+	} {
+		code, _, b := post(t, empty.URL+path, body)
+		var p map[string]any
+		_ = json.Unmarshal(b, &p)
+		if code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
+			t.Errorf("%s without data: %d %s", path, code, b)
+		}
+	}
+}
 
 func TestRejectedRequests(t *testing.T) {
 	server := sync.OnceValue(func() *httptest.Server { return serverWith(t, dataDir(t), gearkit.Config{}) })

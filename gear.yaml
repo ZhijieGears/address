@@ -3,7 +3,12 @@ category: D1
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  lookupDivisions: {call: request}
+  listDivisions: {call: request}
+  checkPostalCodes: {call: request}
+  lookupPostalCodes: {call: request}
+  parseAddresses: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -11,10 +16,53 @@ config:
     lazy:
       type: array
       items: {type: string}
-      description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
+      description: >-
+        Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE);
+        each data package is one unit with what is derived from it: divisions-country-<CC> (with the indexes of
+        listDivisions and parseAddresses), postcodes-country-<CC>, postalformat (with the compiled formats).
 health: /healthz
 models: []
-data: []
+data:
+  - name: divisions-country-CN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/address/releases/download/data/divisions/2026.12.05/divisions-country-CN.gpk
+    size: 233679
+    sha256: 31356a10e081252d596dfa9043619716ac054e22e909dd09e6b3e052f4bc9f9e
+    license: public domain
+    attribution: ""
+  - name: divisions-country-ES
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/address/releases/download/data/divisions/2026.12.05/divisions-country-ES.gpk
+    size: 627328
+    sha256: e9ee9ec962c292b0ce25cc12b11dacde5254f2e8c9a1586ba3ab779146a8a519
+    license: CC-BY-4.0
+    attribution: "Fuente: Instituto Nacional de Estadística (INE), Relación de municipios, provincias, comunidades autónomas y sus códigos (https://www.ine.es), CC BY 4.0"
+  - name: postalformat
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/address/releases/download/data/postalformat/2026.12.05/postalformat.gpk
+    size: 42268
+    sha256: be9226c753b4862ceb8f68adf53b93eb3a53778dc2c8b45edee387a5a2fbda68
+    license: Apache-2.0
+    attribution: "Address metadata of Google libaddressinput (https://github.com/google/libaddressinput), Apache License 2.0"
+  - name: postcodes-country-CN
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/address/releases/download/data/postcodes/2026.12.05/postcodes-country-CN.gpk
+    size: 320544
+    sha256: 11739520abb01a9024b632d30bf3a515d47c4bda239e914a21b1042027d7e8c6
+    license: CC-BY-4.0
+    attribution: "GeoNames (https://www.geonames.org), CC BY 4.0"
+  - name: postcodes-country-ES
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/address/releases/download/data/postcodes/2026.12.05/postcodes-country-ES.gpk
+    size: 3961946
+    sha256: fd0bd36100b57ccb1134b774eddf27e83b4570e4b36f57f44d3c3fc58680763f
+    license: CC-BY-4.0
+    attribution: "GeoNames (https://www.geonames.org), CC BY 4.0"
 provided: []
 services: []
 needs: []

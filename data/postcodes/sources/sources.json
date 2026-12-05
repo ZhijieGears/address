@@ -1,0 +1,14 @@
+[
+ {
+  "file": "CN.zip",
+  "url": "https://download.geonames.org/export/zip/CN.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "166dca6ea91741611b2d1b02d28efb81d4b30425771bdee42b44eab1be2119bd"
+ },
+ {
+  "file": "ES.zip",
+  "url": "https://download.geonames.org/export/zip/ES.zip",
+  "retrieved": "2026-12-05",
+  "sha256": "c31d34aee96c2338741034281112cbc8dabb22ebcc0fa1845b7991aa4eb9b0c8"
+ }
+]

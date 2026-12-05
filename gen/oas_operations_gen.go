@@ -5,4 +5,10 @@ package gen
 // OperationName is the ogen operation name
 type OperationName = string
 
-const ()
+const (
+	CheckPostalCodesOperation  OperationName = "CheckPostalCodes"
+	ListDivisionsOperation     OperationName = "ListDivisions"
+	LookupDivisionsOperation   OperationName = "LookupDivisions"
+	LookupPostalCodesOperation OperationName = "LookupPostalCodes"
+	ParseAddressesOperation    OperationName = "ParseAddresses"
+)

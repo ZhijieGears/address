@@ -1,0 +1,97 @@
+{
+ "operation": "lookupPostalCodes",
+ "note": "GeoNames postal code files ES.zip and CN.zip (data/postcodes/sources): 28300 serves Aranjuez (INE 28013) and El Cortijo De San Isidro; GeoNames' CN file only has codes ending in 00 (its readme), so 100096 is unknown.",
+ "cases": [
+  {
+   "params": {
+    "country": "ES"
+   },
+   "places": [
+    {
+     "admin": [
+      {
+       "code": "MD",
+       "name": "Madrid"
+      },
+      {
+       "code": "M",
+       "name": "Madrid"
+      },
+      {
+       "code": "28013",
+       "name": "Aranjuez"
+      }
+     ],
+     "latitude": 40.0303,
+     "longitude": -3.5993,
+     "name": "Aranjuez"
+    },
+    {
+     "admin": [
+      {
+       "code": "MD",
+       "name": "Madrid"
+      },
+      {
+       "code": "M",
+       "name": "Madrid"
+      },
+      {
+       "code": "28013",
+       "name": "Aranjuez"
+      }
+     ],
+     "latitude": 40.0524,
+     "longitude": -3.5615,
+     "name": "El Cortijo De San Isidro"
+    }
+   ],
+   "status": "found",
+   "value": "28300"
+  },
+  {
+   "params": {
+    "country": "ES"
+   },
+   "places": [],
+   "status": "unknown",
+   "value": "99999"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "places": [
+    {
+     "admin": [
+      {
+       "code": "23",
+       "name": "Shanghai"
+      },
+      {
+       "code": "12324204",
+       "name": "Shanghai Municipality"
+      },
+      {
+       "code": "12324204",
+       "name": "Huangpu Qu"
+      }
+     ],
+     "latitude": 31.2222,
+     "longitude": 121.4581,
+     "name": "Shanghai"
+    }
+   ],
+   "status": "found",
+   "value": "200000"
+  },
+  {
+   "params": {
+    "country": "CN"
+   },
+   "places": [],
+   "status": "unknown",
+   "value": "100096"
+  }
+ ]
+}

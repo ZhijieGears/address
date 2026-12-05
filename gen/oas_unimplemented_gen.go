@@ -2,5 +2,105 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// CheckPostalCodes implements checkPostalCodes operation.
+//
+// The formats are those of Google's libaddressinput address metadata (the postalformat package): a
+// regular expression per country and, for some countries, the prefixes of each first-level
+// subdivision. A value is trimmed, upper-cased and its runs of spaces made one before it is matched as
+// a whole. With subdivision (ISO 3166-2), a code of the right format must also carry that
+// subdivision's prefix where the metadata gives one. A country without postal codes in the metadata
+// answers no_postal_codes for every value.
+//
+// POST /postal-codes/check
+func (UnimplementedHandler) CheckPostalCodes(ctx context.Context, req *PostalCheckRequest) (r *CheckPostalCodesOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ListDivisions implements listDivisions operation.
+//
+// Each query gives the divisions in force on the date directly under parent (with level, only those of
+// that level), or with no parent the top-level divisions (with level, every division of that level in
+// the country). Divisions are in the order of their national codes. Levels and codes as in
+// lookupDivisions.
+//
+// POST /divisions/list
+func (UnimplementedHandler) ListDivisions(ctx context.Context, req *DivisionListRequest) (r *ListDivisionsOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// LookupDivisions implements lookupDivisions operation.
+//
+// Codes by key: national (the country's own code; see the country's levels below) or iso (ISO 3166-2,
+// for the levels ISO 3166-2 lists). A code may name a different division at another time; the result
+// is the division holding the code on the date. CN: the administrative division codes of the Ministry
+// of Civil Affairs (GB/T 2260), levels province, prefecture and county; a six-digit national code,
+// unique across levels. ISO 3166-2 codes for the provinces (CN-BJ ...). History from the Ministry's
+// lists at the end of each year from 2020: a change between two lists counts from the first day of the
+// later list's year; codes already in the first list have no start date. Successors are not recorded.
+// ES: the codes of the Instituto Nacional de Estadística (INE), levels autonomous_community (two
+// digits), province (two digits) and municipality (five digits, province and municipality, without
+// INE's control digit). Autonomous community and province codes overlap: a two-digit national code
+// reads as a province unless the request's level is autonomous_community. ISO 3166-2 codes for
+// autonomous communities and provinces (ES-AN, ES-M ...). History since 2001 from INE's yearly lists
+// of created, extinguished and renamed municipalities, with the date of effect where INE gives one
+// (else the first day of the year of the change); the successor of an extinguished municipality is the
+// one it was merged into.
+//
+// POST /divisions/lookup
+func (UnimplementedHandler) LookupDivisions(ctx context.Context, req *DivisionLookupRequest) (r *LookupDivisionsOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// LookupPostalCodes implements lookupPostalCodes operation.
+//
+// From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org), split by
+// country; a snapshot of the latest file, so places carry no dates. Each place has its name and the
+// divisions GeoNames records for it, with GeoNames' own codes: ES gives the autonomous community (ISO
+// 3166-2 without the country), the province (INE code) and the municipality (INE code); CN only the
+// codes ending in 00 of each prefecture or county, with names in pinyin and the first four digits of
+// the division code. Coordinates are GeoNames' approximate centre of the place.
+//
+// POST /postal-codes/lookup
+func (UnimplementedHandler) LookupPostalCodes(ctx context.Context, req *PostalLookupRequest) (r *LookupPostalCodesOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ParseAddresses implements parseAddresses operation.
+//
+// The divisions of an address are read against the country's division package on the date of the
+// request: names held on that date first, else a former or later name of a division in force on it
+// (Palma de Mallorca, the name of Palma from 2012 to 2017, reads as Palma). CN: province, prefecture
+// and county by their full names or the usual short forms (广东 for 广东省, 内蒙古 for
+// 内蒙古自治区, 海淀 for 海淀区); levels left out are filled from the lowest division found
+// when that one is unique. A six-digit number standing alone is the postal code. The rest after the
+// lowest division is detail (street, building, room), without its leading punctuation. Whitespace and
+// full-width letters, digits and punctuation are read as their half-width forms. ES: postal code (five
+// digits; its first two digits are the INE province), municipality and province by INE's names
+// (accents and case ignored; "Coruña, A" also reads as "A Coruña", and either half of a bilingual
+// name such as "Alicante/Alacant"), the type of street (Calle, C/, Avda., Pza., Carrer, Rúa ...
+// normalized to the Spanish name), the street name, the number (or s/n), and floor and door (3º B,
+// bajo izda., ático). What is left is detail.
+//
+// POST /addresses/parse
+func (UnimplementedHandler) ParseAddresses(ctx context.Context, req *ParseRequest) (r *ParseAddressesOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

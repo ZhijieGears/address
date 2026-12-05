@@ -1,0 +1,898 @@
+{
+ "operation": "parseAddresses",
+ "note": "Addresses written for these cases from the division names of the Ministry's and INE's lists, with invented streets and numbers; INE's own address (Avenida de Manoteras, 50-52, 28050 Madrid) as its site gives it. 朝阳区 is a county of 北京市 (110105) and of 长春市 (220104); Castejón a municipality of Cuenca (16067) and of Navarra (31070). The postal code 08002 is in Barcelona (INE province 08). 下城区 was withdrawn in 2021, Palma de Mallorca is the name of 07040 from 2012-07-16 to 2017-01-30.",
+ "cases": [
+  {
+   "detail": "月坛南街57号",
+   "divisions": [
+    {
+     "code": "110000",
+     "iso": "CN-BJ",
+     "level": "province",
+     "name": "北京市"
+    },
+    {
+     "code": "110102",
+     "level": "county",
+     "name": "西城区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "北京市西城区月坛南街57号"
+  },
+  {
+   "detail": "科技园",
+   "divisions": [
+    {
+     "code": "440000",
+     "iso": "CN-GD",
+     "level": "province",
+     "name": "广东省"
+    },
+    {
+     "code": "440300",
+     "level": "prefecture",
+     "name": "深圳市"
+    },
+    {
+     "code": "440305",
+     "level": "county",
+     "name": "南山区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "广东深圳南山区科技园"
+  },
+  {
+   "detail": "中关村大街1号",
+   "divisions": [
+    {
+     "code": "110000",
+     "iso": "CN-BJ",
+     "level": "province",
+     "name": "北京市"
+    },
+    {
+     "code": "110108",
+     "level": "county",
+     "name": "海淀区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "海淀区中关村大街1号"
+  },
+  {
+   "detail": "建国路88号",
+   "divisions": [],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [
+    "ambiguous_division"
+   ],
+   "value": "朝阳区建国路88号"
+  },
+  {
+   "detail": "人民大街",
+   "divisions": [
+    {
+     "code": "220000",
+     "iso": "CN-JL",
+     "level": "province",
+     "name": "吉林省"
+    },
+    {
+     "code": "220100",
+     "level": "prefecture",
+     "name": "长春市"
+    },
+    {
+     "code": "220104",
+     "level": "county",
+     "name": "朝阳区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "吉林省长春市朝阳区人民大街"
+  },
+  {
+   "detail": "世纪大道100号",
+   "divisions": [
+    {
+     "code": "310000",
+     "iso": "CN-SH",
+     "level": "province",
+     "name": "上海市"
+    },
+    {
+     "code": "310115",
+     "level": "county",
+     "name": "浦东新区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "postal_code": "200120",
+   "problems": [],
+   "value": "上海市浦东新区世纪大道100号 邮编200120"
+  },
+  {
+   "divisions": [
+    {
+     "code": "420000",
+     "iso": "CN-HB",
+     "level": "province",
+     "name": "湖北省"
+    },
+    {
+     "code": "422800",
+     "level": "prefecture",
+     "name": "恩施土家族苗族自治州"
+    },
+    {
+     "code": "422801",
+     "level": "county",
+     "name": "恩施市"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "湖北省恩施土家族苗族自治州恩施市"
+  },
+  {
+   "divisions": [
+    {
+     "code": "150000",
+     "iso": "CN-NM",
+     "level": "province",
+     "name": "内蒙古自治区"
+    },
+    {
+     "code": "150100",
+     "level": "prefecture",
+     "name": "呼和浩特市"
+    },
+    {
+     "code": "150102",
+     "level": "county",
+     "name": "新城区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "内蒙古呼和浩特市新城区"
+  },
+  {
+   "divisions": [
+    {
+     "code": "460000",
+     "iso": "CN-HI",
+     "level": "province",
+     "name": "海南省"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "海南"
+  },
+  {
+   "detail": "下城区体育场路",
+   "divisions": [
+    {
+     "code": "330000",
+     "iso": "CN-ZJ",
+     "level": "province",
+     "name": "浙江省"
+    },
+    {
+     "code": "330100",
+     "level": "prefecture",
+     "name": "杭州市"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "杭州市下城区体育场路"
+  },
+  {
+   "detail": "体育西路103号",
+   "divisions": [
+    {
+     "code": "440000",
+     "iso": "CN-GD",
+     "level": "province",
+     "name": "广东省"
+    },
+    {
+     "code": "440100",
+     "level": "prefecture",
+     "name": "广州市"
+    },
+    {
+     "code": "440106",
+     "level": "county",
+     "name": "天河区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "广东省广州市天河区体育西路１０３号"
+  },
+  {
+   "detail": "某某路1号",
+   "divisions": [],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [
+    "no_division"
+   ],
+   "value": "某某路1号"
+  },
+  {
+   "divisions": [
+    {
+     "code": "330000",
+     "iso": "CN-ZJ",
+     "level": "province",
+     "name": "浙江省"
+    },
+    {
+     "code": "330100",
+     "level": "prefecture",
+     "name": "杭州市"
+    },
+    {
+     "code": "330106",
+     "level": "county",
+     "name": "西湖区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "中国浙江省杭州市西湖区"
+  },
+  {
+   "detail": "解放北路",
+   "divisions": [
+    {
+     "code": "650000",
+     "iso": "CN-XJ",
+     "level": "province",
+     "name": "新疆维吾尔自治区"
+    },
+    {
+     "code": "650100",
+     "level": "prefecture",
+     "name": "乌鲁木齐市"
+    },
+    {
+     "code": "650102",
+     "level": "county",
+     "name": "天山区"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "value": "新疆乌鲁木齐市天山区，解放北路"
+  },
+  {
+   "detail": "体育场路",
+   "divisions": [
+    {
+     "code": "330000",
+     "iso": "CN-ZJ",
+     "level": "province",
+     "name": "浙江省"
+    },
+    {
+     "code": "330100",
+     "level": "prefecture",
+     "name": "杭州市"
+    },
+    {
+     "code": "330103",
+     "level": "county",
+     "name": "下城区",
+     "valid_to": "2021-01-01"
+    }
+   ],
+   "params": {
+    "country": "CN",
+    "date": "2020-06-01"
+   },
+   "problems": [],
+   "value": "杭州市下城区体育场路"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28079",
+     "level": "municipality",
+     "name": "Madrid"
+    }
+   ],
+   "number": "50-52",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "28050",
+   "problems": [],
+   "street": "de Manoteras",
+   "street_type": "Avenida",
+   "value": "Avenida de Manoteras, 50-52, 28050 Madrid"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28079",
+     "level": "municipality",
+     "name": "Madrid"
+    }
+   ],
+   "door": "B",
+   "floor": "3",
+   "number": "5",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "28013",
+   "problems": [],
+   "street": "Mayor",
+   "street_type": "Calle",
+   "value": "C/ Mayor 5, 3º B, 28013 Madrid"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28079",
+     "level": "municipality",
+     "name": "Madrid"
+    }
+   ],
+   "door": "izquierda",
+   "floor": "2",
+   "number": "45",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "street": "Alcalá",
+   "street_type": "Calle",
+   "value": "Calle Alcalá 45, 2º izda., Madrid"
+  },
+  {
+   "divisions": [
+    {
+     "code": "09",
+     "iso": "ES-CT",
+     "level": "autonomous_community",
+     "name": "Cataluña"
+    },
+    {
+     "code": "08",
+     "iso": "ES-B",
+     "level": "province",
+     "name": "Barcelona"
+    },
+    {
+     "code": "08019",
+     "level": "municipality",
+     "name": "Barcelona"
+    }
+   ],
+   "number": "1",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "08002",
+   "problems": [],
+   "street": "de Sant Jaume",
+   "street_type": "Plaza",
+   "value": "Plaça de Sant Jaume 1, 08002 Barcelona"
+  },
+  {
+   "divisions": [
+    {
+     "code": "12",
+     "iso": "ES-GA",
+     "level": "autonomous_community",
+     "name": "Galicia"
+    },
+    {
+     "code": "15",
+     "iso": "ES-C",
+     "level": "province",
+     "name": "Coruña, A"
+    },
+    {
+     "code": "15078",
+     "level": "municipality",
+     "name": "Santiago de Compostela"
+    }
+   ],
+   "number": "2",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "street": "do Vilar",
+   "street_type": "Calle",
+   "value": "Rúa do Vilar 2, Santiago de Compostela (A Coruña)"
+  },
+  {
+   "divisions": [
+    {
+     "code": "16",
+     "iso": "ES-PV",
+     "level": "autonomous_community",
+     "name": "País Vasco"
+    },
+    {
+     "code": "48",
+     "iso": "ES-BI",
+     "level": "province",
+     "name": "Bizkaia"
+    },
+    {
+     "code": "48020",
+     "level": "municipality",
+     "name": "Bilbao"
+    }
+   ],
+   "number": "3",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "48001",
+   "problems": [],
+   "street": "Nagusia",
+   "street_type": "Calle",
+   "value": "Nagusia kalea 3, 48001 Bilbao"
+  },
+  {
+   "divisions": [
+    {
+     "code": "09",
+     "iso": "ES-CT",
+     "level": "autonomous_community",
+     "name": "Cataluña"
+    },
+    {
+     "code": "08",
+     "iso": "ES-B",
+     "level": "province",
+     "name": "Barcelona"
+    },
+    {
+     "code": "08019",
+     "level": "municipality",
+     "name": "Barcelona"
+    }
+   ],
+   "number": "640",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "08017",
+   "problems": [],
+   "street": "Diagonal",
+   "street_type": "Avenida",
+   "value": "Avda. Diagonal 640, 08017 Barcelona"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28079",
+     "level": "municipality",
+     "name": "Madrid"
+    }
+   ],
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "28013",
+   "problems": [
+    "no_street"
+   ],
+   "value": "28013 Madrid"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28079",
+     "level": "municipality",
+     "name": "Madrid"
+    }
+   ],
+   "number": "1",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "08002",
+   "problems": [
+    "postal_code_mismatch"
+   ],
+   "street": "Mayor",
+   "street_type": "Calle",
+   "value": "Calle Mayor 1, 08002 Madrid"
+  },
+  {
+   "divisions": [],
+   "number": "3",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "problems": [
+    "ambiguous_division"
+   ],
+   "street": "Real",
+   "street_type": "Calle",
+   "value": "Calle Real 3, Castejón"
+  },
+  {
+   "divisions": [
+    {
+     "code": "15",
+     "iso": "ES-NC",
+     "level": "autonomous_community",
+     "name": "Navarra, Comunidad Foral de"
+    },
+    {
+     "code": "31",
+     "iso": "ES-NA",
+     "level": "province",
+     "name": "Navarra"
+    },
+    {
+     "code": "31070",
+     "level": "municipality",
+     "name": "Castejón"
+    }
+   ],
+   "number": "3",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "street": "Real",
+   "street_type": "Calle",
+   "value": "Calle Real 3, Castejón (Navarra)"
+  },
+  {
+   "divisions": [
+    {
+     "code": "10",
+     "iso": "ES-VC",
+     "level": "autonomous_community",
+     "name": "Comunitat Valenciana"
+    },
+    {
+     "code": "03",
+     "iso": "ES-A",
+     "level": "province",
+     "name": "Alicante/Alacant"
+    },
+    {
+     "code": "03014",
+     "level": "municipality",
+     "name": "Alacant/Alicante",
+     "valid_from": "2022-03-30"
+    }
+   ],
+   "number": "1",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "03001",
+   "problems": [],
+   "street": "Major",
+   "street_type": "Calle",
+   "value": "Carrer Major 1, 03001 Alacant"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28127",
+     "level": "municipality",
+     "name": "Rozas de Madrid, Las"
+    }
+   ],
+   "number": "1",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "problems": [],
+   "street": "Real",
+   "street_type": "Calle",
+   "value": "Calle Real 1, Las Rozas de Madrid"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28079",
+     "level": "municipality",
+     "name": "Madrid"
+    }
+   ],
+   "number": "s/n",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "28013",
+   "problems": [],
+   "street": "Mayor",
+   "street_type": "Calle",
+   "value": "Calle Mayor s/n, 28013 Madrid"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28079",
+     "level": "municipality",
+     "name": "Madrid"
+    }
+   ],
+   "floor": "12",
+   "number": "259D",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "28046",
+   "problems": [],
+   "street": "de la Castellana",
+   "street_type": "Paseo",
+   "value": "Paseo de la Castellana 259D, planta 12, 28046 Madrid"
+  },
+  {
+   "divisions": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    },
+    {
+     "code": "28079",
+     "level": "municipality",
+     "name": "Madrid"
+    }
+   ],
+   "door": "derecha",
+   "floor": "bajo",
+   "number": "10",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "28005",
+   "problems": [],
+   "street": "Toledo",
+   "street_type": "Calle",
+   "value": "Calle Toledo 10, bajo dcha., 28005 Madrid"
+  },
+  {
+   "divisions": [
+    {
+     "code": "04",
+     "iso": "ES-IB",
+     "level": "autonomous_community",
+     "name": "Balears, Illes"
+    },
+    {
+     "code": "07",
+     "iso": "ES-PM",
+     "level": "province",
+     "name": "Balears, Illes"
+    },
+    {
+     "code": "07040",
+     "level": "municipality",
+     "name": "Palma",
+     "valid_from": "2017-01-30"
+    }
+   ],
+   "number": "1",
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "postal_code": "07001",
+   "problems": [],
+   "street": "Mayor",
+   "street_type": "Calle",
+   "value": "Calle Mayor 1, 07001 Palma de Mallorca"
+  },
+  {
+   "divisions": [
+    {
+     "code": "04",
+     "iso": "ES-IB",
+     "level": "autonomous_community",
+     "name": "Balears, Illes"
+    },
+    {
+     "code": "07",
+     "iso": "ES-PM",
+     "level": "province",
+     "name": "Balears, Illes"
+    },
+    {
+     "code": "07040",
+     "level": "municipality",
+     "name": "Palma de Mallorca",
+     "valid_from": "2012-07-16",
+     "valid_to": "2017-01-30"
+    }
+   ],
+   "number": "1",
+   "params": {
+    "country": "ES",
+    "date": "2015-01-01"
+   },
+   "postal_code": "07001",
+   "problems": [],
+   "street": "Mayor",
+   "street_type": "Calle",
+   "value": "Calle Mayor 1, 07001 Palma de Mallorca"
+  }
+ ]
+}

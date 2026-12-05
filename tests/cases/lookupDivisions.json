@@ -1,0 +1,520 @@
+{
+ "operation": "lookupDivisions",
+ "note": "CN: the Ministry of Civil Affairs' lists of codes above township level at the end of 2020 to 2023 (data/divisions/sources/mca-*.html): 下城区 330103 is in the 2020 list and not in 2021's, 临平区 330113 new in 2021's; 米林县 540422 became 米林市 540481 in the 2023 list; 仙桃市 429004 lies directly under 湖北省. ES: INE's lists of changes (data/divisions/sources/ine-mod-*.htm): Cesuras 15026 merged into Oza-Cesuras 15902 on 2013-07-17 (2014 list); Palma 07040 was renamed Palma (2009 list, no date: 2008-01-01), Palma de Mallorca on 2012-07-16 and Palma on 2017-01-30; Valderrubio 18914 was created with effect 2014-04-08 (2015 list); Alicante/Alacant 03014 became Alacant/Alicante on 2022-03-30 (2023 list). Two-digit ES codes are provinces unless the level is autonomous_community (INE table of communities and provinces).",
+ "cases": [
+  {
+   "division": {
+    "code": "110000",
+    "iso": "CN-BJ",
+    "level": "province",
+    "name": "北京市"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "parents": [],
+   "status": "valid",
+   "successors": [],
+   "value": "110000"
+  },
+  {
+   "division": {
+    "code": "110108",
+    "level": "county",
+    "name": "海淀区"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "110000",
+     "iso": "CN-BJ",
+     "level": "province",
+     "name": "北京市"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "110108"
+  },
+  {
+   "division": {
+    "code": "330103",
+    "level": "county",
+    "name": "下城区",
+    "valid_to": "2021-01-01"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "330000",
+     "iso": "CN-ZJ",
+     "level": "province",
+     "name": "浙江省"
+    },
+    {
+     "code": "330100",
+     "level": "prefecture",
+     "name": "杭州市"
+    }
+   ],
+   "status": "withdrawn",
+   "successors": [],
+   "value": "330103"
+  },
+  {
+   "division": {
+    "code": "429004",
+    "level": "county",
+    "name": "仙桃市"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "420000",
+     "iso": "CN-HB",
+     "level": "province",
+     "name": "湖北省"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "429004"
+  },
+  {
+   "division": {
+    "code": "540481",
+    "level": "county",
+    "name": "米林市",
+    "valid_from": "2023-01-01"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "540000",
+     "iso": "CN-XZ",
+     "level": "province",
+     "name": "西藏自治区"
+    },
+    {
+     "code": "540400",
+     "level": "prefecture",
+     "name": "林芝市"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "540481"
+  },
+  {
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "status": "unknown",
+   "value": "999999"
+  },
+  {
+   "division": {
+    "code": "330113",
+    "level": "county",
+    "name": "临平区",
+    "valid_from": "2021-01-01"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2020-06-01"
+   },
+   "parents": [
+    {
+     "code": "330000",
+     "iso": "CN-ZJ",
+     "level": "province",
+     "name": "浙江省"
+    },
+    {
+     "code": "330100",
+     "level": "prefecture",
+     "name": "杭州市"
+    }
+   ],
+   "status": "not_yet_valid",
+   "successors": [],
+   "value": "330113"
+  },
+  {
+   "division": {
+    "code": "330103",
+    "level": "county",
+    "name": "下城区",
+    "valid_to": "2021-01-01"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2020-06-01"
+   },
+   "parents": [
+    {
+     "code": "330000",
+     "iso": "CN-ZJ",
+     "level": "province",
+     "name": "浙江省"
+    },
+    {
+     "code": "330100",
+     "level": "prefecture",
+     "name": "杭州市"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "330103"
+  },
+  {
+   "division": {
+    "code": "540422",
+    "level": "county",
+    "name": "米林县",
+    "valid_to": "2023-01-01"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2022-06-30"
+   },
+   "parents": [
+    {
+     "code": "540000",
+     "iso": "CN-XZ",
+     "level": "province",
+     "name": "西藏自治区"
+    },
+    {
+     "code": "540400",
+     "level": "prefecture",
+     "name": "林芝市"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "540422"
+  },
+  {
+   "division": {
+    "code": "440000",
+    "iso": "CN-GD",
+    "level": "province",
+    "name": "广东省"
+   },
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06",
+    "key": "iso"
+   },
+   "parents": [],
+   "status": "valid",
+   "successors": [],
+   "value": "CN-GD"
+  },
+  {
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06",
+    "key": "iso"
+   },
+   "status": "unknown",
+   "value": "CN-XX"
+  },
+  {
+   "division": {
+    "code": "15026",
+    "level": "municipality",
+    "name": "Cesuras",
+    "valid_to": "2013-07-17"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "12",
+     "iso": "ES-GA",
+     "level": "autonomous_community",
+     "name": "Galicia"
+    },
+    {
+     "code": "15",
+     "iso": "ES-C",
+     "level": "province",
+     "name": "Coruña, A"
+    }
+   ],
+   "status": "withdrawn",
+   "successors": [
+    {
+     "code": "15902",
+     "level": "municipality",
+     "name": "Oza-Cesuras",
+     "valid_from": "2013-07-17"
+    }
+   ],
+   "value": "15026"
+  },
+  {
+   "division": {
+    "code": "07040",
+    "level": "municipality",
+    "name": "Palma",
+    "valid_from": "2017-01-30"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "04",
+     "iso": "ES-IB",
+     "level": "autonomous_community",
+     "name": "Balears, Illes"
+    },
+    {
+     "code": "07",
+     "iso": "ES-PM",
+     "level": "province",
+     "name": "Balears, Illes"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "07040"
+  },
+  {
+   "division": {
+    "code": "01",
+    "iso": "ES-VI",
+    "level": "province",
+    "name": "Araba/Álava"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "16",
+     "iso": "ES-PV",
+     "level": "autonomous_community",
+     "name": "País Vasco"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "01"
+  },
+  {
+   "division": {
+    "code": "28079",
+    "level": "municipality",
+    "name": "Madrid"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    },
+    {
+     "code": "28",
+     "iso": "ES-M",
+     "level": "province",
+     "name": "Madrid"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "28079"
+  },
+  {
+   "division": {
+    "code": "03014",
+    "level": "municipality",
+    "name": "Alacant/Alicante",
+    "valid_from": "2022-03-30"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06"
+   },
+   "parents": [
+    {
+     "code": "10",
+     "iso": "ES-VC",
+     "level": "autonomous_community",
+     "name": "Comunitat Valenciana"
+    },
+    {
+     "code": "03",
+     "iso": "ES-A",
+     "level": "province",
+     "name": "Alicante/Alacant"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "03014"
+  },
+  {
+   "division": {
+    "code": "07040",
+    "level": "municipality",
+    "name": "Palma",
+    "valid_from": "2008-01-01",
+    "valid_to": "2012-07-16"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2010-01-01"
+   },
+   "parents": [
+    {
+     "code": "04",
+     "iso": "ES-IB",
+     "level": "autonomous_community",
+     "name": "Balears, Illes"
+    },
+    {
+     "code": "07",
+     "iso": "ES-PM",
+     "level": "province",
+     "name": "Balears, Illes"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "07040"
+  },
+  {
+   "division": {
+    "code": "18914",
+    "level": "municipality",
+    "name": "Valderrubio",
+    "valid_from": "2014-04-08"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2014-01-01"
+   },
+   "parents": [
+    {
+     "code": "01",
+     "iso": "ES-AN",
+     "level": "autonomous_community",
+     "name": "Andalucía"
+    },
+    {
+     "code": "18",
+     "iso": "ES-GR",
+     "level": "province",
+     "name": "Granada"
+    }
+   ],
+   "status": "not_yet_valid",
+   "successors": [],
+   "value": "18914"
+  },
+  {
+   "division": {
+    "code": "01",
+    "iso": "ES-AN",
+    "level": "autonomous_community",
+    "name": "Andalucía"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06",
+    "level": "autonomous_community"
+   },
+   "parents": [],
+   "status": "valid",
+   "successors": [],
+   "value": "01"
+  },
+  {
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06",
+    "level": "autonomous_community"
+   },
+   "status": "unknown",
+   "value": "28"
+  },
+  {
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06",
+    "level": "municipality"
+   },
+   "status": "unknown",
+   "value": "28"
+  },
+  {
+   "division": {
+    "code": "13",
+    "iso": "ES-MD",
+    "level": "autonomous_community",
+    "name": "Madrid, Comunidad de"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06",
+    "key": "iso"
+   },
+   "parents": [],
+   "status": "valid",
+   "successors": [],
+   "value": "ES-MD"
+  },
+  {
+   "division": {
+    "code": "28",
+    "iso": "ES-M",
+    "level": "province",
+    "name": "Madrid"
+   },
+   "params": {
+    "country": "ES",
+    "date": "2026-12-06",
+    "key": "iso"
+   },
+   "parents": [
+    {
+     "code": "13",
+     "iso": "ES-MD",
+     "level": "autonomous_community",
+     "name": "Madrid, Comunidad de"
+    }
+   ],
+   "status": "valid",
+   "successors": [],
+   "value": "ES-M"
+  }
+ ]
+}

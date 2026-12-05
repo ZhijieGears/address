@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,75 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// CheckPostalCodes invokes checkPostalCodes operation.
+	//
+	// The formats are those of Google's libaddressinput address metadata (the postalformat package): a
+	// regular expression per country and, for some countries, the prefixes of each first-level
+	// subdivision. A value is trimmed, upper-cased and its runs of spaces made one before it is matched as
+	// a whole. With subdivision (ISO 3166-2), a code of the right format must also carry that
+	// subdivision's prefix where the metadata gives one. A country without postal codes in the metadata
+	// answers no_postal_codes for every value.
+	//
+	// POST /postal-codes/check
+	CheckPostalCodes(ctx context.Context, request *PostalCheckRequest) (*CheckPostalCodesOK, error)
+	// ListDivisions invokes listDivisions operation.
+	//
+	// Each query gives the divisions in force on the date directly under parent (with level, only those of
+	// that level), or with no parent the top-level divisions (with level, every division of that level in
+	// the country). Divisions are in the order of their national codes. Levels and codes as in
+	// lookupDivisions.
+	//
+	// POST /divisions/list
+	ListDivisions(ctx context.Context, request *DivisionListRequest) (*ListDivisionsOK, error)
+	// LookupDivisions invokes lookupDivisions operation.
+	//
+	// Codes by key: national (the country's own code; see the country's levels below) or iso (ISO 3166-2,
+	// for the levels ISO 3166-2 lists). A code may name a different division at another time; the result
+	// is the division holding the code on the date. CN: the administrative division codes of the Ministry
+	// of Civil Affairs (GB/T 2260), levels province, prefecture and county; a six-digit national code,
+	// unique across levels. ISO 3166-2 codes for the provinces (CN-BJ ...). History from the Ministry's
+	// lists at the end of each year from 2020: a change between two lists counts from the first day of the
+	// later list's year; codes already in the first list have no start date. Successors are not recorded.
+	// ES: the codes of the Instituto Nacional de Estadística (INE), levels autonomous_community (two
+	// digits), province (two digits) and municipality (five digits, province and municipality, without
+	// INE's control digit). Autonomous community and province codes overlap: a two-digit national code
+	// reads as a province unless the request's level is autonomous_community. ISO 3166-2 codes for
+	// autonomous communities and provinces (ES-AN, ES-M ...). History since 2001 from INE's yearly lists
+	// of created, extinguished and renamed municipalities, with the date of effect where INE gives one
+	// (else the first day of the year of the change); the successor of an extinguished municipality is the
+	// one it was merged into.
+	//
+	// POST /divisions/lookup
+	LookupDivisions(ctx context.Context, request *DivisionLookupRequest) (*LookupDivisionsOK, error)
+	// LookupPostalCodes invokes lookupPostalCodes operation.
+	//
+	// From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org), split by
+	// country; a snapshot of the latest file, so places carry no dates. Each place has its name and the
+	// divisions GeoNames records for it, with GeoNames' own codes: ES gives the autonomous community (ISO
+	// 3166-2 without the country), the province (INE code) and the municipality (INE code); CN only the
+	// codes ending in 00 of each prefecture or county, with names in pinyin and the first four digits of
+	// the division code. Coordinates are GeoNames' approximate centre of the place.
+	//
+	// POST /postal-codes/lookup
+	LookupPostalCodes(ctx context.Context, request *PostalLookupRequest) (*LookupPostalCodesOK, error)
+	// ParseAddresses invokes parseAddresses operation.
+	//
+	// The divisions of an address are read against the country's division package on the date of the
+	// request: names held on that date first, else a former or later name of a division in force on it
+	// (Palma de Mallorca, the name of Palma from 2012 to 2017, reads as Palma). CN: province, prefecture
+	// and county by their full names or the usual short forms (广东 for 广东省, 内蒙古 for
+	// 内蒙古自治区, 海淀 for 海淀区); levels left out are filled from the lowest division found
+	// when that one is unique. A six-digit number standing alone is the postal code. The rest after the
+	// lowest division is detail (street, building, room), without its leading punctuation. Whitespace and
+	// full-width letters, digits and punctuation are read as their half-width forms. ES: postal code (five
+	// digits; its first two digits are the INE province), municipality and province by INE's names
+	// (accents and case ignored; "Coruña, A" also reads as "A Coruña", and either half of a bilingual
+	// name such as "Alicante/Alacant"), the type of street (Calle, C/, Avda., Pza., Carrer, Rúa ...
+	// normalized to the Spanish name), the street name, the number (or s/n), and floor and door (3º B,
+	// bajo izda., ático). What is left is detail.
+	//
+	// POST /addresses/parse
+	ParseAddresses(ctx context.Context, request *ParseRequest) (*ParseAddressesOK, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +135,458 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// CheckPostalCodes invokes checkPostalCodes operation.
+//
+// The formats are those of Google's libaddressinput address metadata (the postalformat package): a
+// regular expression per country and, for some countries, the prefixes of each first-level
+// subdivision. A value is trimmed, upper-cased and its runs of spaces made one before it is matched as
+// a whole. With subdivision (ISO 3166-2), a code of the right format must also carry that
+// subdivision's prefix where the metadata gives one. A country without postal codes in the metadata
+// answers no_postal_codes for every value.
+//
+// POST /postal-codes/check
+func (c *Client) CheckPostalCodes(ctx context.Context, request *PostalCheckRequest) (*CheckPostalCodesOK, error) {
+	res, err := c.sendCheckPostalCodes(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckPostalCodes(ctx context.Context, request *PostalCheckRequest) (res *CheckPostalCodesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkPostalCodes"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/postal-codes/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckPostalCodesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/postal-codes/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckPostalCodesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckPostalCodesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListDivisions invokes listDivisions operation.
+//
+// Each query gives the divisions in force on the date directly under parent (with level, only those of
+// that level), or with no parent the top-level divisions (with level, every division of that level in
+// the country). Divisions are in the order of their national codes. Levels and codes as in
+// lookupDivisions.
+//
+// POST /divisions/list
+func (c *Client) ListDivisions(ctx context.Context, request *DivisionListRequest) (*ListDivisionsOK, error) {
+	res, err := c.sendListDivisions(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendListDivisions(ctx context.Context, request *DivisionListRequest) (res *ListDivisionsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("listDivisions"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/divisions/list"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ListDivisionsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/divisions/list"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeListDivisionsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeListDivisionsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// LookupDivisions invokes lookupDivisions operation.
+//
+// Codes by key: national (the country's own code; see the country's levels below) or iso (ISO 3166-2,
+// for the levels ISO 3166-2 lists). A code may name a different division at another time; the result
+// is the division holding the code on the date. CN: the administrative division codes of the Ministry
+// of Civil Affairs (GB/T 2260), levels province, prefecture and county; a six-digit national code,
+// unique across levels. ISO 3166-2 codes for the provinces (CN-BJ ...). History from the Ministry's
+// lists at the end of each year from 2020: a change between two lists counts from the first day of the
+// later list's year; codes already in the first list have no start date. Successors are not recorded.
+// ES: the codes of the Instituto Nacional de Estadística (INE), levels autonomous_community (two
+// digits), province (two digits) and municipality (five digits, province and municipality, without
+// INE's control digit). Autonomous community and province codes overlap: a two-digit national code
+// reads as a province unless the request's level is autonomous_community. ISO 3166-2 codes for
+// autonomous communities and provinces (ES-AN, ES-M ...). History since 2001 from INE's yearly lists
+// of created, extinguished and renamed municipalities, with the date of effect where INE gives one
+// (else the first day of the year of the change); the successor of an extinguished municipality is the
+// one it was merged into.
+//
+// POST /divisions/lookup
+func (c *Client) LookupDivisions(ctx context.Context, request *DivisionLookupRequest) (*LookupDivisionsOK, error) {
+	res, err := c.sendLookupDivisions(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendLookupDivisions(ctx context.Context, request *DivisionLookupRequest) (res *LookupDivisionsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("lookupDivisions"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/divisions/lookup"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, LookupDivisionsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/divisions/lookup"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeLookupDivisionsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeLookupDivisionsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// LookupPostalCodes invokes lookupPostalCodes operation.
+//
+// From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org), split by
+// country; a snapshot of the latest file, so places carry no dates. Each place has its name and the
+// divisions GeoNames records for it, with GeoNames' own codes: ES gives the autonomous community (ISO
+// 3166-2 without the country), the province (INE code) and the municipality (INE code); CN only the
+// codes ending in 00 of each prefecture or county, with names in pinyin and the first four digits of
+// the division code. Coordinates are GeoNames' approximate centre of the place.
+//
+// POST /postal-codes/lookup
+func (c *Client) LookupPostalCodes(ctx context.Context, request *PostalLookupRequest) (*LookupPostalCodesOK, error) {
+	res, err := c.sendLookupPostalCodes(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendLookupPostalCodes(ctx context.Context, request *PostalLookupRequest) (res *LookupPostalCodesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("lookupPostalCodes"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/postal-codes/lookup"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, LookupPostalCodesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/postal-codes/lookup"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeLookupPostalCodesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeLookupPostalCodesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ParseAddresses invokes parseAddresses operation.
+//
+// The divisions of an address are read against the country's division package on the date of the
+// request: names held on that date first, else a former or later name of a division in force on it
+// (Palma de Mallorca, the name of Palma from 2012 to 2017, reads as Palma). CN: province, prefecture
+// and county by their full names or the usual short forms (广东 for 广东省, 内蒙古 for
+// 内蒙古自治区, 海淀 for 海淀区); levels left out are filled from the lowest division found
+// when that one is unique. A six-digit number standing alone is the postal code. The rest after the
+// lowest division is detail (street, building, room), without its leading punctuation. Whitespace and
+// full-width letters, digits and punctuation are read as their half-width forms. ES: postal code (five
+// digits; its first two digits are the INE province), municipality and province by INE's names
+// (accents and case ignored; "Coruña, A" also reads as "A Coruña", and either half of a bilingual
+// name such as "Alicante/Alacant"), the type of street (Calle, C/, Avda., Pza., Carrer, Rúa ...
+// normalized to the Spanish name), the street name, the number (or s/n), and floor and door (3º B,
+// bajo izda., ático). What is left is detail.
+//
+// POST /addresses/parse
+func (c *Client) ParseAddresses(ctx context.Context, request *ParseRequest) (*ParseAddressesOK, error) {
+	res, err := c.sendParseAddresses(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendParseAddresses(ctx context.Context, request *ParseRequest) (res *ParseAddressesOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseAddresses"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/addresses/parse"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ParseAddressesOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/addresses/parse"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeParseAddressesRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeParseAddressesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

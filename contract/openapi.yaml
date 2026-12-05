@@ -2,13 +2,198 @@ openapi: 3.0.3
 info:
   title: address
   version: 0.1.0
+  description: |
+    Addresses, administrative divisions and postal codes, per country. Every operation takes a batch of values and
+    returns one result per value, in the same order. A value that cannot be read, or a code that is unknown or not
+    in force on the date asked, is a normal result, not an error; errors are only for requests that cannot be
+    processed at all.
+
+    Countries are ISO 3166-1 alpha-2 codes. The reference data are data packages released apart from the code
+    (gear.yaml data): administrative divisions and postal codes are split by country, so a deployment installs the
+    countries it uses; an operation on a country whose package is not installed fails with gear.data_missing.
+    Divisions carry their history: each period of a division has its code and name, and a request names the date
+    it reads them at (today, UTC, when left out). Addresses are personal data: the Gear does not log the content of
+    requests or responses.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /divisions/lookup:
+    post:
+      operationId: lookupDivisions
+      summary: Look up administrative divisions by code as they stood on a date
+      description: |
+        Codes by key: national (the country's own code; see the country's levels below) or iso (ISO 3166-2, for the
+        levels ISO 3166-2 lists). A code may name a different division at another time; the result is the division
+        holding the code on the date.
+        CN: the administrative division codes of the Ministry of Civil Affairs (GB/T 2260), levels province,
+        prefecture and county; a six-digit national code, unique across levels. ISO 3166-2 codes for the provinces
+        (CN-BJ ...). History from the Ministry's lists at the end of each year from 2020: a change between two
+        lists counts from the first day of the later list's year; codes already in the first list have no start
+        date. Successors are not recorded.
+        ES: the codes of the Instituto Nacional de Estadística (INE), levels autonomous_community (two digits),
+        province (two digits) and municipality (five digits, province and municipality, without INE's control
+        digit). Autonomous community and province codes overlap: a two-digit national code reads as a province
+        unless the request's level is autonomous_community. ISO 3166-2 codes for autonomous communities and
+        provinces (ES-AN, ES-M ...). History since 2001 from INE's yearly lists of created, extinguished and renamed
+        municipalities, with the date of effect where INE gives one (else the first day of the year of the change);
+        the successor of an extinguished municipality is the one it was merged into.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DivisionLookupRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [country, version, results]
+                properties:
+                  country: {type: string}
+                  version:
+                    type: string
+                    description: Version of the country's division package that answered, for example 2026.12.05
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DivisionResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /divisions/list:
+    post:
+      operationId: listDivisions
+      summary: The divisions under a division, or of one level, as they stood on a date
+      description: |
+        Each query gives the divisions in force on the date directly under parent (with level, only those of that
+        level), or with no parent the top-level divisions (with level, every division of that
+        level in the country). Divisions are in the order of their national codes. Levels and codes as in
+        lookupDivisions.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DivisionListRequest'}
+      responses:
+        '200':
+          description: One result per query
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [country, version, results]
+                properties:
+                  country: {type: string}
+                  version: {type: string, description: Version of the country's division package}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DivisionListResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /postal-codes/check:
+    post:
+      operationId: checkPostalCodes
+      summary: Check the format of postal codes of any country
+      description: |
+        The formats are those of Google's libaddressinput address metadata (the postalformat package): a regular
+        expression per country and, for some countries, the prefixes of each first-level subdivision. A value is
+        trimmed, upper-cased and its runs of spaces made one before it is matched as a whole. With subdivision (ISO
+        3166-2), a code of the right format must also carry that subdivision's prefix where the metadata gives one.
+        A country without postal codes in the metadata answers no_postal_codes for every value.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PostalCheckRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version, results]
+                properties:
+                  version: {type: string, description: Version of the postalformat package}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/PostalCheckResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /postal-codes/lookup:
+    post:
+      operationId: lookupPostalCodes
+      summary: The places a postal code serves
+      description: |
+        From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org), split by
+        country; a snapshot of the latest file, so places carry no dates. Each place has its name and the
+        divisions GeoNames records for it, with GeoNames' own codes: ES gives the autonomous community (ISO 3166-2
+        without the country), the province (INE code) and the municipality (INE code); CN only the codes ending in
+        00 of each prefecture or county, with names in pinyin and the first four digits of the division code.
+        Coordinates are GeoNames' approximate centre of the place.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PostalLookupRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [country, version, results]
+                properties:
+                  country: {type: string}
+                  version: {type: string, description: Version of the country's postal code package}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/PostalLookupResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /addresses/parse:
+    post:
+      operationId: parseAddresses
+      summary: Split addresses written as one text into their parts
+      description: |
+        The divisions of an address are read against the country's division package on the date of the request:
+        names held on that date first, else a former or later name of a division in force on it (Palma de
+        Mallorca, the name of Palma from 2012 to 2017, reads as Palma).
+        CN: province, prefecture and county by their full names or the usual short forms (广东 for 广东省, 内蒙古 for
+        内蒙古自治区, 海淀 for 海淀区); levels left out are filled from the lowest division found when that one is
+        unique. A six-digit number standing alone is the postal code. The rest after the lowest division is
+        detail (street, building, room), without its leading punctuation. Whitespace and full-width letters, digits
+        and punctuation are read as their half-width forms.
+        ES: postal code (five digits; its first two digits are the INE province), municipality and province by INE's
+        names (accents and case ignored; "Coruña, A" also reads as "A Coruña", and either half of a bilingual name
+        such as "Alicante/Alacant"), the type of street (Calle, C/, Avda., Pza., Carrer, Rúa ... normalized to the
+        Spanish name), the street name, the number (or s/n), and floor and door (3º B, bajo izda., ático). What is
+        left is detail.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ParseRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [country, version, results]
+                properties:
+                  country: {type: string}
+                  version: {type: string, description: Version of the country's division package used}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ParsedAddress'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
-      description: The request could not be processed (RFC 9457)
+      description: |
+        The request could not be processed (RFC 9457). Codes besides those of gearkit (gear.data_missing, 503, not
+        retryable: the package of the country is not installed):
+        address.unknown_country (400, not retryable): the Gear has no data for that country in this operation;
+        address.unknown_level (400, not retryable): the country has no such level.
       content:
         application/problem+json:
           schema: {$ref: '#/components/schemas/Problem'}
@@ -26,3 +211,205 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    DivisionCountry:
+      type: string
+      enum: [CN, ES]
+      description: ISO 3166-1 alpha-2 code of the country; more countries are added as projects need them
+    Level:
+      type: string
+      maxLength: 32
+      description: 'Level of division in the country: CN province, prefecture, county; ES autonomous_community, province, municipality'
+    DivisionLookupRequest:
+      type: object
+      required: [country, values]
+      properties:
+        country: {$ref: '#/components/schemas/DivisionCountry'}
+        key:
+          type: string
+          enum: [national, iso]
+          default: national
+          description: Which code the values are
+        level: {$ref: '#/components/schemas/Level'}
+        date:
+          type: string
+          format: date
+          description: The date the codes are read at; today (UTC) when left out
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 16}
+    DivisionResult:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [valid, withdrawn, not_yet_valid, unknown]
+          description: |
+            valid: in force on the date; withdrawn: in force before the date and not on it (division is the last
+            period before the date); not_yet_valid: in force only after the date (division is the first period);
+            unknown: the country never had this code in the package's history.
+        division: {$ref: '#/components/schemas/Division'}
+        parents:
+          type: array
+          description: The divisions above it, from the top, as they stood on the date (on its last day in force when withdrawn, its first when not yet valid)
+          items: {$ref: '#/components/schemas/Division'}
+        successors:
+          type: array
+          description: 'Withdrawn: the divisions that took it over, where the source records them'
+          items: {$ref: '#/components/schemas/Division'}
+    Division:
+      type: object
+      required: [level, name]
+      properties:
+        code: {type: string, description: National code}
+        iso: {type: string, description: ISO 3166-2 code, for the levels ISO 3166-2 lists}
+        level: {type: string}
+        name: {type: string, description: Official name in the period}
+        valid_from:
+          type: string
+          format: date
+          description: First day of the period; left out when the period starts before the package's history
+        valid_to:
+          type: string
+          format: date
+          description: First day the period no longer holds; left out when it still holds
+    DivisionListRequest:
+      type: object
+      required: [country, queries]
+      properties:
+        country: {$ref: '#/components/schemas/DivisionCountry'}
+        date:
+          type: string
+          format: date
+          description: The date the divisions are read at; today (UTC) when left out
+        queries:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: object
+            properties:
+              parent: {type: string, maxLength: 16, description: 'The division whose divisions are listed: its national code, or its ISO 3166-2 code (containing a hyphen; ES autonomous communities are named this way, their national codes overlapping the provinces''); the top level when left out'}
+              level: {$ref: '#/components/schemas/Level'}
+    DivisionListResult:
+      type: object
+      required: [status, divisions]
+      properties:
+        status:
+          type: string
+          enum: [valid, unknown]
+          description: 'unknown: no division held the parent code on the date'
+        divisions:
+          type: array
+          items: {$ref: '#/components/schemas/Division'}
+    PostalCheckRequest:
+      type: object
+      required: [country, values]
+      properties:
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: ISO 3166-1 alpha-2 code; the countries of the postalformat package
+        subdivision: {type: string, maxLength: 8, description: 'ISO 3166-2 code of the first-level subdivision the codes must belong to, for example ES-M'}
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 32}
+    PostalCheckResult:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [valid, malformed, not_in_subdivision, no_postal_codes]
+          description: |
+            valid: the format of the country (and the subdivision's prefix, when asked); malformed: not the format
+            of the country; not_in_subdivision: the country's format but not the subdivision's prefix;
+            no_postal_codes: the country has no postal codes.
+        normalized: {type: string, description: The code trimmed, upper-cased and with single spaces; present unless no_postal_codes}
+    PostalLookupRequest:
+      type: object
+      required: [country, values]
+      properties:
+        country:
+          type: string
+          enum: [CN, ES]
+          description: ISO 3166-1 alpha-2 code; more countries are added as projects need them
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 16}
+    PostalLookupResult:
+      type: object
+      required: [status, places]
+      properties:
+        status:
+          type: string
+          enum: [found, unknown]
+        places:
+          type: array
+          items: {$ref: '#/components/schemas/PostalPlace'}
+    PostalPlace:
+      type: object
+      required: [name, admin]
+      properties:
+        name: {type: string}
+        admin:
+          type: array
+          description: The divisions GeoNames records for the place, from the top, each with GeoNames' code and name
+          items:
+            type: object
+            required: [code, name]
+            properties:
+              code: {type: string}
+              name: {type: string}
+        latitude: {type: number, format: double}
+        longitude: {type: number, format: double}
+    ParseRequest:
+      type: object
+      required: [country, values]
+      properties:
+        country: {$ref: '#/components/schemas/DivisionCountry'}
+        date:
+          type: string
+          format: date
+          description: The date the division names are read at; today (UTC) when left out
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 500}
+    ParsedAddress:
+      type: object
+      required: [divisions, problems]
+      properties:
+        divisions:
+          type: array
+          description: The divisions of the address, from the top, as they stood on the date
+          items: {$ref: '#/components/schemas/Division'}
+        postal_code: {type: string}
+        street_type: {type: string, description: 'ES: the type of street in Spanish, for example Calle, Avenida, Plaza'}
+        street: {type: string, description: 'ES: the street name'}
+        number: {type: string, description: 'ES: the number as written (5, 50-52, 7 bis), or s/n'}
+        floor: {type: string, description: 'ES: the floor as written without the ordinal sign (3, bajo, ático)'}
+        door: {type: string, description: 'ES: the door (B, izquierda, 2)'}
+        detail: {type: string, description: 'What is left: CN the street, building and room; ES what no other part took'}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ParseProblem'}
+    ParseProblem:
+      type: string
+      description: |
+        Why part of the address could not be read; an unknown value means a kind of problem added later, to be shown
+        or logged as is.
+        no_division: no division of the country was found.
+        ambiguous_division: the lowest division found has the same name as others and nothing in the address tells
+        them apart; divisions stops at the levels they share.
+        postal_code_mismatch: the postal code belongs to a different division than the one named (ES: its province
+        is not the municipality's).
+        no_street: ES: no street was found.
+      x-extensible-enum: [no_division, ambiguous_division, postal_code_mismatch, no_street]

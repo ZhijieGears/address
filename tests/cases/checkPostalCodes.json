@@ -1,0 +1,127 @@
+{
+ "operation": "checkPostalCodes",
+ "note": "Formats from libaddressinput's countryinfo.txt (commit 81eb962, data/postalformat/sources): ES \\\\d{5} with province prefixes (ES-B: 08), GB with GIR 0AA, US \\\\d{5}([ \\\\-]\\\\d{4})?, CN \\\\d{6}; AE has no postal code format. Examples are the metadata's zipex values (28039 style for ES, EC1Y 8SY and GIR 0AA for GB, 22162-1010 for US, 100096 for CN) or written for the case.",
+ "cases": [
+  {
+   "normalized": "28013",
+   "params": {
+    "country": "ES"
+   },
+   "status": "valid",
+   "value": "28013"
+  },
+  {
+   "normalized": "2801",
+   "params": {
+    "country": "ES"
+   },
+   "status": "malformed",
+   "value": "2801"
+  },
+  {
+   "normalized": "08002",
+   "params": {
+    "country": "ES"
+   },
+   "status": "valid",
+   "value": " 08002 "
+  },
+  {
+   "normalized": "2801A",
+   "params": {
+    "country": "ES"
+   },
+   "status": "malformed",
+   "value": "2801A"
+  },
+  {
+   "normalized": "08002",
+   "params": {
+    "country": "ES",
+    "subdivision": "ES-B"
+   },
+   "status": "valid",
+   "value": "08002"
+  },
+  {
+   "normalized": "28013",
+   "params": {
+    "country": "ES",
+    "subdivision": "ES-B"
+   },
+   "status": "not_in_subdivision",
+   "value": "28013"
+  },
+  {
+   "normalized": "EC1Y 8SY",
+   "params": {
+    "country": "GB"
+   },
+   "status": "valid",
+   "value": "ec1y  8sy"
+  },
+  {
+   "normalized": "GIR 0AA",
+   "params": {
+    "country": "GB"
+   },
+   "status": "valid",
+   "value": "GIR 0AA"
+  },
+  {
+   "normalized": "EC1Y8SY1",
+   "params": {
+    "country": "GB"
+   },
+   "status": "malformed",
+   "value": "EC1Y8SY1"
+  },
+  {
+   "normalized": "95014",
+   "params": {
+    "country": "US"
+   },
+   "status": "valid",
+   "value": "95014"
+  },
+  {
+   "normalized": "22162-1010",
+   "params": {
+    "country": "US"
+   },
+   "status": "valid",
+   "value": "22162-1010"
+  },
+  {
+   "normalized": "9501",
+   "params": {
+    "country": "US"
+   },
+   "status": "malformed",
+   "value": "9501"
+  },
+  {
+   "normalized": "100096",
+   "params": {
+    "country": "CN"
+   },
+   "status": "valid",
+   "value": "100096"
+  },
+  {
+   "normalized": "10009",
+   "params": {
+    "country": "CN"
+   },
+   "status": "malformed",
+   "value": "10009"
+  },
+  {
+   "params": {
+    "country": "AE"
+   },
+   "status": "no_postal_codes",
+   "value": "12345"
+  }
+ ]
+}

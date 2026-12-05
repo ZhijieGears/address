@@ -37,7 +37,6 @@ type Gear struct {
 
 var _ gen.Handler = (*Gear)(nil)
 
-// unit registers the load unit of a data package: the package and what build derives from it.
 func unit[T any](units *gearkit.Units, data *datapack.Set, name string, build func(*datapack.Pack) (T, error)) func() (loaded[T], error) {
 	return gearkit.Unit(units, name, func() (loaded[T], error) {
 		p, err := data.Get(name)

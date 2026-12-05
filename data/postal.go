@@ -17,7 +17,7 @@ import (
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 )
 
-// libaddressinputCommit pins the version of Google's libaddressinput whose address metadata is read.
+// libaddressinputCommit pins the version of https://github.com/google/libaddressinput whose address metadata is read.
 const libaddressinputCommit = "81eb9628382b07d371d8ea0b11badf7de3857fd5"
 
 // PostalFormatColumns: a row per country (country set, iso empty) with the regular expression of its postal codes
@@ -27,7 +27,8 @@ const libaddressinputCommit = "81eb9628382b07d371d8ea0b11badf7de3857fd5"
 var PostalFormatColumns = []string{"country", "iso", "zip", "zipex", "name_type"}
 
 // postalFormat reads testdata/countryinfo.txt of libaddressinput, the address metadata of every country as
-// key=JSON lines (README of libaddressinput: the data served at chromium-i18n.appspot.com/ssl-address). The
+// key=JSON lines (README of https://github.com/google/libaddressinput: the data served at
+// https://chromium-i18n.appspot.com/ssl-address). The
 // metadata has no history, so the package is a snapshot.
 var postalFormat = build.Recipe{
 	License:     "Apache-2.0",
@@ -87,13 +88,14 @@ var postalFormat = build.Recipe{
 
 // PostcodeColumns: a row per postal code; places is a JSON array of the places it serves, each [name, admin1
 // code, admin1 name, admin2 code, admin2 name, admin3 code, admin3 name, latitude, longitude] as GeoNames gives
-// them, in the file's order.
+// them (https://download.geonames.org/export/zip/readme.txt), in the file's order.
 var PostcodeColumns = []string{"code", "places"}
 
-// postcodeCountries are the countries whose GeoNames postal code files are released.
+// postcodeCountries are the countries whose postal code files (https://download.geonames.org/export/zip/) the
+// Gear releases.
 var postcodeCountries = []string{"CN", "ES"}
 
-// postcodes reads the GeoNames postal code files, one per country (download.geonames.org/export/zip/, readme.txt:
+// postcodes reads the GeoNames postal code files, one per country (https://download.geonames.org/export/zip/, readme.txt:
 // tab-separated country, postal code, place name, admin name1, admin code1, admin name2, admin code2, admin name3,
 // admin code3, latitude, longitude, accuracy; CC BY 4.0). GeoNames keeps only the current codes, so each package is
 // a snapshot.

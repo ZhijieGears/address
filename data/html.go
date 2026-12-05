@@ -12,8 +12,6 @@ import (
 	"strings"
 )
 
-// tableRows gives the text of the cells of every <tr> of an HTML page, cell markup removed, entities decoded and
-// runs of whitespace (no-break spaces included) made one space.
 func tableRows(page []byte) [][]string {
 	row := regexp.MustCompile(`(?is)<tr[^>]*>(.*?)</tr>`)
 	cell := regexp.MustCompile(`(?is)<t[dh][^>]*>(.*?)</t[dh]>`)

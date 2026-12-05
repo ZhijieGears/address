@@ -6,8 +6,6 @@ import (
 	"unicode/utf8"
 )
 
-// nameForms gives the forms of a division's name an address may use, as the parser compares them: CN the full
-// name and its short form, ES the folded name and its variants.
 func nameForms(country, level, name string) []string {
 	switch country {
 	case "CN":
@@ -83,7 +81,7 @@ func cnShort(level, name string) string {
 
 // esVariants gives the ways an INE name is written: INE puts the article after the name ("Coruña, A", "Rozas de
 // Madrid, Las") and joins the names in two languages with a slash ("Alicante/Alacant", "Donostia/San Sebastián"),
-// older lists the article in parentheses ("Laracha (A)").
+// older lists the article in parentheses ("Laracha (A)"; https://www.ine.es/daco/daco42/codmun/codmunmapa.htm).
 func esVariants(name string) []string {
 	var out []string
 	for _, part := range append([]string{name}, strings.Split(name, "/")...) {
@@ -104,7 +102,6 @@ func esVariants(name string) []string {
 	return out
 }
 
-// sep joins an article to the name it precedes: elided articles (L', l') without a space.
 func sep(article string) string {
 	if strings.HasSuffix(article, "'") {
 		return ""
@@ -112,8 +109,6 @@ func sep(article string) string {
 	return " "
 }
 
-// fold lower-cases and drops the accents and diacritics of Latin letters (ñ to n, ç to c, the middle dot of l·l)
-// and makes runs of spaces, hyphens and apostrophes one space, so names compare as people type them.
 func fold(s string) string {
 	var b strings.Builder
 	space := false
@@ -152,7 +147,7 @@ func fold(s string) string {
 }
 
 // halfWidth reads full-width forms (U+FF01 to U+FF5E) as their ASCII characters and the ideographic space as a
-// space (Unicode, Halfwidth and Fullwidth Forms block).
+// space (Unicode, Halfwidth and Fullwidth Forms, https://www.unicode.org/charts/PDF/UFF00.pdf).
 func halfWidth(s string) string {
 	return strings.Map(func(r rune) rune {
 		switch {

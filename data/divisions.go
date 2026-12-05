@@ -26,7 +26,8 @@ var divisionKeys = map[string][]string{"national": {"code"}, "ccaa": {"ccaa"}, "
 const (
 	mcaURL = "https://www.mca.gov.cn/mzsj/xzqh/"
 	ineURL = "https://www.ine.es/daco/daco42/codmun/"
-	// ineLatestList is the year of the latest of INE's yearly lists of municipalities (state on 1 January).
+	// ineLatestList is the year of the latest of INE's yearly lists of municipalities (state on 1 January;
+	// https://www.ine.es/daco/daco42/codmun/codmunmapa.htm).
 	ineLatestList = 2026
 )
 
@@ -276,19 +277,21 @@ func cnLevel(code string) string {
 // at the level of the communities, so their INE provinces 51 and 52 have no code of their own.
 var esCCAAISO = [...]string{"", "AN", "AR", "AS", "IB", "CN", "CB", "CL", "CM", "CT", "VC", "EX", "GA", "MD", "MC", "NC", "PV", "RI", "CE", "ML"}
 
-var esProvinceISO = [...]string{"", "VI", "AB", "A", "AL", "AV", "BA", "PM", "B", "BU", "CC", "CA", "CS", "CR", "CO", "C",
+var esProvinceISO = [...]string{
+	"", "VI", "AB", "A", "AL", "AV", "BA", "PM", "B", "BU", "CC", "CA", "CS", "CR", "CO", "C",
 	"CU", "GI", "GR", "GU", "SS", "H", "HU", "J", "LE", "L", "LO", "LU", "M", "MA", "MU", "NA", "OR", "O", "P", "GC",
-	"PO", "SA", "TF", "S", "SG", "SE", "SO", "T", "TE", "TO", "V", "VA", "BI", "ZA", "Z", "", ""}
+	"PO", "SA", "TF", "S", "SG", "SE", "SO", "T", "TE", "TO", "V", "VA", "BI", "ZA", "Z", "", "",
+}
 
 type esChange struct {
 	day                 int64
-	kind                string // created, extinguished, renamed
+	kind                string
 	code, name, oldName string
 	into                string
 }
 
 // esDivisions builds Spain's rows: autonomous communities and provinces from INE's table of their codes (no
-// changes since 2001), municipalities from INE's latest list and, going back, its yearly lists of changes. The
+// changes since 2001; https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm), municipalities from INE's latest list and, going back, its yearly lists of changes. The
 // changes listed on INE's page for year Y happened between 1 January Y-1 and 1 January Y; a change counts from its
 // date of effect, else its date of resolution, else (the lists before 2012 give none) 1 January Y-1, gearkit's
 // rule for dates known to the year. Corrections of a name's spelling are not changes: the corrected name holds
@@ -396,7 +399,8 @@ func esCurrent(sources *os.Root, provinces map[string]bool) (map[string]string, 
 	return out, nil
 }
 
-// esChanges reads one of INE's yearly pages of changes. Its layout changed over the years: codes are written as
+// esChanges reads one of INE's yearly pages of changes (https://www.ine.es/daco/daco42/codmun/codmunmapa.htm,
+// 2001 to 2026). Its layout changed over the years: codes are written as
 // province, municipality and INE's control digit in one cell or several, with or without spaces; the municipality
 // a new one was split from, or an extinguished one merged into, is one cell with its code and name or two cells;
 // dates are dd/mm/yyyy, dd-mm-yyyy or dd-mm-yy, and missing before 2012.
@@ -447,7 +451,7 @@ func esChanges(page []byte, year int) ([]esChange, error) {
 		if len(cells) < 3 || cells[0] == "" || cells[0] == "_" || cells[0] == "Provincia" || section == "" || section == "corrected" {
 			continue
 		}
-		// Dates: the last one is the date of effect where the page has both.
+		// Dates: the last one is the date of effect where the page has both (https://www.ine.es/daco/daco42/codmun/codmunmapa.htm).
 		day, dated := int64(0), false
 		var rest []string
 		for _, c := range cells[1:] {
@@ -508,8 +512,6 @@ func esChanges(page []byte, year int) ([]esChange, error) {
 	return out, nil
 }
 
-// esMunicipality gives the periods of one municipality, from its current name (empty when extinguished) back
-// through its changes.
 func esMunicipality(code, current string, changes []esChange) ([]datapack.Row, error) {
 	var from, to int64 = datapack.OpenFrom, datapack.OpenTo
 	name := current

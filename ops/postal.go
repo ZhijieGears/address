@@ -12,11 +12,9 @@ import (
 	"github.com/ZhijieGears/address/gen"
 )
 
-// PostalFormats are the postal code formats of the postalformat package (data.PostalFormatColumns), compiled when
-// its load unit loads.
 type PostalFormats struct {
 	Pack      *datapack.Pack
-	countries map[string]*regexp.Regexp // nil: no postal codes
+	countries map[string]*regexp.Regexp
 	prefixes  map[string]*regexp.Regexp
 }
 
@@ -49,10 +47,8 @@ func (f *PostalFormats) Has(country string) bool {
 	return ok
 }
 
-// normalizePostal trims, upper-cases and makes runs of spaces one (contract/openapi.yaml checkPostalCodes).
 func normalizePostal(v string) string { return strings.ToUpper(strings.Join(strings.Fields(v), " ")) }
 
-// Check answers one value of checkPostalCodes; country must be one Has reports.
 func (f *PostalFormats) Check(country, subdivision, value string) gen.PostalCheckResult {
 	out := gen.PostalCheckResult{}
 	re := f.countries[country]
@@ -73,7 +69,6 @@ func (f *PostalFormats) Check(country, subdivision, value string) gen.PostalChec
 	return out
 }
 
-// LookupPostal answers one value of lookupPostalCodes from a country's postcodes package (data.PostcodeColumns).
 func LookupPostal(p *datapack.Pack, value string) (gen.PostalLookupResult, error) {
 	out := gen.PostalLookupResult{Status: gen.PostalLookupResultStatusUnknown, Places: []gen.PostalPlace{}}
 	var buf [2]int

@@ -9,7 +9,6 @@ import (
 	"github.com/ZhijieGears/address/gen"
 )
 
-// levels are the levels of each country's divisions, from the top (contract/openapi.yaml Level).
 func Levels(country string) []string {
 	switch country {
 	case "CN":
@@ -20,8 +19,6 @@ func Levels(country string) []string {
 	return nil
 }
 
-// Divisions is a country's division package with the indexes derived from it when its load unit loads: the
-// divisions under each division, those of each level, and the names an address may use (Names).
 type Divisions struct {
 	Pack     *datapack.Pack
 	country  string
@@ -32,7 +29,8 @@ type Divisions struct {
 }
 
 // separateKey is the level whose national codes are in their own column and index (data.DivisionColumns): ES
-// autonomous communities, whose codes overlap the provinces'.
+// autonomous communities, whose codes overlap the provinces' (both two digits in INE's table,
+// https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm).
 func separateKey(country, level string) (index, column string) {
 	if country == "ES" && level == "autonomous_community" {
 		return "ccaa", "ccaa"
@@ -105,7 +103,6 @@ func (d *Divisions) Division(r int) gen.Division {
 	return out
 }
 
-// at gives the row holding a national code of a level ("" for the default code space) on a day.
 func (d *Divisions) at(level, code string, day int64) (int, bool) {
 	index, _ := separateKey(d.country, level)
 	var buf [8]int
@@ -117,7 +114,6 @@ func (d *Divisions) at(level, code string, day int64) (int, bool) {
 	return 0, false
 }
 
-// parentOf gives the row of the division above r on a day.
 func (d *Divisions) parentOf(r int, day int64) (int, bool) {
 	parent := d.Pack.Value(r, "parent")
 	if parent == "" {
@@ -126,7 +122,6 @@ func (d *Divisions) parentOf(r int, day int64) (int, bool) {
 	return d.at(d.Pack.Value(r, "parent_level"), parent, day)
 }
 
-// chain gives the rows above r on a day, from the top.
 func (d *Divisions) chain(r int, day int64) []int {
 	var out []int
 	for p, ok := d.parentOf(r, day); ok; p, ok = d.parentOf(p, day) {
@@ -144,8 +139,6 @@ func (d *Divisions) divisions(rows []int) []gen.Division {
 	return out
 }
 
-// Lookup reads one code (contract/openapi.yaml lookupDivisions). key is national or iso; level, when set, keeps
-// only divisions of that level and, for a level with its own code space, looks in it.
 func (d *Divisions) Lookup(key, level, value string, day int64) gen.DivisionResult {
 	index := "iso"
 	if key == "national" {
@@ -192,7 +185,6 @@ func (d *Divisions) result(status gen.DivisionResultStatus, r int, day int64) ge
 	}
 }
 
-// List answers one query of listDivisions.
 func (d *Divisions) List(parent, level string, day int64) gen.DivisionListResult {
 	out := gen.DivisionListResult{Status: gen.DivisionListResultStatusValid, Divisions: []gen.Division{}}
 	var rows []int32

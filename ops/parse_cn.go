@@ -9,7 +9,6 @@ import (
 	"github.com/ZhijieGears/address/gen"
 )
 
-// cnPunctuation is what may stand between the parts of an address.
 const cnPunctuation = ",，、:：;；-—–|/"
 
 func (d *Divisions) parseCN(value string, day int64) gen.ParsedAddress {
@@ -50,8 +49,6 @@ func (d *Divisions) parseCN(value string, day int64) gen.ParsedAddress {
 	return out
 }
 
-// cnMatch finds the longest division name at the start of text that is in force on the day and lies under one of
-// the rows of above, and gives the divisions of that name at the highest level among them and the name's length.
 func (d *Divisions) cnMatch(text string, above []int, day int64) ([]int, int) {
 	for n := min(len(text), d.maxName); n > 0; n-- {
 		if n < len(text) && !utf8.RuneStart(text[n]) {
@@ -65,8 +62,6 @@ func (d *Divisions) cnMatch(text string, above []int, day int64) ([]int, int) {
 	return nil, 0
 }
 
-// cnPostalCode takes out a six-digit number standing alone (not part of a longer number, not a house or room
-// number followed by 号, 室, 栋, 楼, 层, 幢, 弄 or 巷), with a label 邮编 or 邮政编码 before it.
 func cnPostalCode(text string) (string, string, bool) {
 	isDigit := func(i int) bool { return i >= 0 && i < len(text) && text[i] >= '0' && text[i] <= '9' }
 	for i := 0; i+6 <= len(text); i++ {

@@ -1,0 +1,1 @@
+- {part: 地址解析：中国, candidate: jionlp, run: [uv, run, --no-project, --with, jionlp==1.5.33, python, -I, native/jionlp_parse.py]}

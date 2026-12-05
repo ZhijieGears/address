@@ -5,9 +5,13 @@ go 1.27.4
 replace github.com/ZhijieGears/address => ../
 
 require (
+	github.com/Boostport/address v0.15.2
 	github.com/ZhijieGears/address v0.0.0
-	github.com/ZhijieGears/devkit/go v0.12.0
+	github.com/ZhijieGears/devkit/go v0.12.3
 	github.com/ZhijieGears/gearkit/go v0.4.2
+	github.com/bojanz/address v1.4.2
+	github.com/issue9/cnregion/v2 v2.2023.1
+	github.com/pupuk/addr v0.0.3
 )
 
 require (
@@ -20,6 +24,7 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/google/uuid v1.6.0 // indirect
+	github.com/issue9/errwrap v0.4.0 // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect

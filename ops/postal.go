@@ -29,11 +29,9 @@ type compiled struct {
 
 func NewPostalFormats(p *datapack.Pack) *PostalFormats { return &PostalFormats{Pack: p} }
 
-// format is the expression of a country (index country) or of a subdivision's prefixes (index iso); found is
-// false when the package has no row for it, re nil when the row has no expression.
 func (f *PostalFormats) format(index, key string) (*regexp.Regexp, bool, error) {
-	if c, ok := f.compiled.Load(index + ":" + key); ok {
-		c := c.(compiled)
+	if v, ok := f.compiled.Load(index + ":" + key); ok {
+		c, _ := v.(compiled)
 		return c.re, c.found, c.err
 	}
 	var buf [1]int
@@ -89,10 +87,8 @@ func (f *PostalFormats) Check(country, subdivision, value string) (gen.PostalChe
 	return out, nil
 }
 
-// PostcodeKey is the key of a postal code of a country in the postcodes package's code index.
 func PostcodeKey(country, code string) string { return country + ":" + code }
 
-// Postcodes reads the postcodes package in place: a row per country it holds and one per postal code of each.
 type Postcodes struct{ Pack *datapack.Pack }
 
 func (p Postcodes) LookupPostal(country, value string) (gen.PostalLookupResult, error) {

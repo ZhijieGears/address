@@ -509,8 +509,6 @@ func TestGearErrors(t *testing.T) {
 	}
 }
 
-// The countries the contract accepts for divisions are those of the manifest's divisions packages: the request
-// validation turns away any other country, so New never meets one.
 func TestDivisionCountriesHaveTheirPackages(t *testing.T) {
 	m, err := datapack.ParseManifest(Manifest)
 	if err != nil {

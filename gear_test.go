@@ -19,14 +19,17 @@ import (
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/identifier/v3"
 	"go.yaml.in/yaml/v4"
 )
 
 func dataDir(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
-	if err := datapack.Install(dir, Manifest); err != nil {
-		t.Fatal(err)
+	for _, m := range [][]byte{Manifest, identifier.Manifest} {
+		if err := datapack.Install(dir, m); err != nil {
+			t.Fatal(err)
+		}
 	}
 	return dir
 }
@@ -70,6 +73,7 @@ var batch = map[string]struct {
 	"checkPostalCodes":  {"values", []string{"value"}},
 	"lookupPostalCodes": {"values", []string{"value"}},
 	"parseAddresses":    {"values", []string{"value"}},
+	"extractContacts":   {"values", []string{"value"}},
 }
 
 func item(c map[string]any, keys []string) any {
@@ -279,6 +283,7 @@ var rejected = []struct {
 	{"lower-case country", "/postal-codes/check", map[string]any{"country": "es", "values": []string{"28013"}}},
 	{"country without postal codes", "/postal-codes/lookup", map[string]any{"country": "FR", "values": []string{"75001"}}},
 	{"address too long", "/addresses/parse", map[string]any{"country": "ES", "values": []string{strings.Repeat("a", 501)}}},
+	{"too many texts", "/contacts/extract", map[string]any{"country": "CN", "values": make([]string, 101)}},
 }
 
 func TestGearErrors(t *testing.T) {
@@ -306,6 +311,7 @@ func TestGearErrors(t *testing.T) {
 		"/postal-codes/check":  map[string]any{"country": "ES", "values": []string{"28013"}},
 		"/postal-codes/lookup": map[string]any{"country": "ES", "values": []string{"28013"}},
 		"/addresses/parse":     map[string]any{"country": "CN", "values": []string{"北京市"}},
+		"/contacts/extract":    map[string]any{"country": "CN", "values": []string{"张三 北京市"}},
 	} {
 		code, _, b := post(t, empty.URL+path, body)
 		var p map[string]any
@@ -313,6 +319,21 @@ func TestGearErrors(t *testing.T) {
 		if code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
 			t.Errorf("%s without data: %d %s", path, code, b)
 		}
+	}
+	own := t.TempDir()
+	if err := datapack.Install(own, Manifest); err != nil {
+		t.Fatal(err)
+	}
+	noPhones := serverWith(t, own, gearkit.Config{})
+	code, _, b := post(t, noPhones.URL+"/contacts/extract", map[string]any{"country": "CN", "values": []string{"张三 北京市"}})
+	if code != http.StatusOK {
+		t.Errorf("text without a phone candidate needs no phone data: %d %s", code, b)
+	}
+	code, _, b = post(t, noPhones.URL+"/contacts/extract", map[string]any{"country": "CN", "values": []string{"张三 13800138000"}})
+	var p map[string]any
+	_ = json.Unmarshal(b, &p)
+	if code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
+		t.Errorf("phones without identifier's data: %d %s", code, b)
 	}
 }
 

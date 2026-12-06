@@ -7,6 +7,7 @@ type OperationName = string
 
 const (
 	CheckPostalCodesOperation  OperationName = "CheckPostalCodes"
+	ExtractContactsOperation   OperationName = "ExtractContacts"
 	ListDivisionsOperation     OperationName = "ListDivisions"
 	LookupDivisionsOperation   OperationName = "LookupDivisions"
 	LookupPostalCodesOperation OperationName = "LookupPostalCodes"

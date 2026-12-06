@@ -186,6 +186,41 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/ParsedAddress'}
         default: {$ref: '#/components/responses/Problem'}
+  /contacts/extract:
+    post:
+      operationId: extractContacts
+      summary: Take the name, the telephone numbers and the address out of a text, as written on a parcel or an order
+      description: |
+        Telephone numbers are found and read by the identifier Gear (checkPhone, libphonenumber's rules) in the
+        request's country: each run of digits, spaces, hyphens, dots and parentheses (with a leading + or not) that
+        checkPhone reports valid is a number. Labels (姓名, 收货人, 电话, 手机, 地址; Nombre, Teléfono, Móvil,
+        Dirección ...) are dropped. The rest is cut at line breaks and at the separators of the country (CN:
+        whitespace and punctuation; ES: commas, semicolons, line breaks and a dash between spaces).
+        The name is a heuristic until a Gear reads personal names: CN a part of two to four Han characters that names
+        no division and does not end like an address (路, 号, 园, 区 ...); ES a part of one to five words without
+        digits, each starting with a capital letter or a particle (de, del, la, y), that is no street, no
+        municipality and no province. The first such part is the name.
+        The other parts, in their order, are the address, parsed as parseAddresses does.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ContactRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [country, version, results]
+                properties:
+                  country: {type: string}
+                  version: {type: string, description: Version of the country's division package used}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ContactResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -413,3 +448,37 @@ components:
         is not the municipality's).
         no_street: ES: no street was found.
       x-extensible-enum: [no_division, ambiguous_division, postal_code_mismatch, no_street]
+    ContactRequest:
+      type: object
+      required: [country, values]
+      properties:
+        country: {$ref: '#/components/schemas/DivisionCountry'}
+        date:
+          type: string
+          format: date
+          description: The date the division names are read at; today (UTC) when left out
+        values:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: {type: string, maxLength: 1000}
+    ContactResult:
+      type: object
+      required: [phones]
+      properties:
+        name: {type: string, description: The name as written; absent when no part reads as one (heuristic, see the operation)}
+        phones:
+          type: array
+          description: The telephone numbers in the order written
+          items: {$ref: '#/components/schemas/ContactPhone'}
+        address:
+          type: string
+          description: The text read as the address, its parts joined (CN without a separator, ES with ", "); absent when nothing is left
+        parsed: {$ref: '#/components/schemas/ParsedAddress'}
+    ContactPhone:
+      type: object
+      required: [text, normalized]
+      properties:
+        text: {type: string, description: The number as written}
+        normalized: {type: string, description: "E.164, as checkPhone of the identifier Gear gives it"}
+        type: {type: string, description: "The kind of number as checkPhone gives it (mobile, fixed_line ...)"}

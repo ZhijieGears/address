@@ -39,6 +39,136 @@ func (s *CheckPostalCodesOK) SetResults(val []PostalCheckResult) {
 	s.Results = val
 }
 
+// Ref: #/components/schemas/ContactPhone
+type ContactPhone struct {
+	// The number as written.
+	Text string `json:"text"`
+	// E.164, as checkPhone of the identifier Gear gives it.
+	Normalized string `json:"normalized"`
+	// The kind of number as checkPhone gives it (mobile, fixed_line ...).
+	Type OptString `json:"type"`
+}
+
+// GetText returns the value of Text.
+func (s *ContactPhone) GetText() string {
+	return s.Text
+}
+
+// GetNormalized returns the value of Normalized.
+func (s *ContactPhone) GetNormalized() string {
+	return s.Normalized
+}
+
+// GetType returns the value of Type.
+func (s *ContactPhone) GetType() OptString {
+	return s.Type
+}
+
+// SetText sets the value of Text.
+func (s *ContactPhone) SetText(val string) {
+	s.Text = val
+}
+
+// SetNormalized sets the value of Normalized.
+func (s *ContactPhone) SetNormalized(val string) {
+	s.Normalized = val
+}
+
+// SetType sets the value of Type.
+func (s *ContactPhone) SetType(val OptString) {
+	s.Type = val
+}
+
+// Ref: #/components/schemas/ContactRequest
+type ContactRequest struct {
+	Country DivisionCountry `json:"country"`
+	// The date the division names are read at; today (UTC) when left out.
+	Date   OptDate  `json:"date"`
+	Values []string `json:"values"`
+}
+
+// GetCountry returns the value of Country.
+func (s *ContactRequest) GetCountry() DivisionCountry {
+	return s.Country
+}
+
+// GetDate returns the value of Date.
+func (s *ContactRequest) GetDate() OptDate {
+	return s.Date
+}
+
+// GetValues returns the value of Values.
+func (s *ContactRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetCountry sets the value of Country.
+func (s *ContactRequest) SetCountry(val DivisionCountry) {
+	s.Country = val
+}
+
+// SetDate sets the value of Date.
+func (s *ContactRequest) SetDate(val OptDate) {
+	s.Date = val
+}
+
+// SetValues sets the value of Values.
+func (s *ContactRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// Ref: #/components/schemas/ContactResult
+type ContactResult struct {
+	// The name as written; absent when no part reads as one (heuristic.
+	Name OptString `json:"name"`
+	// The telephone numbers in the order written.
+	Phones []ContactPhone `json:"phones"`
+	// The text read as the address, its parts joined (CN without a separator, ES with ", "); absent when
+	// nothing is left.
+	Address OptString        `json:"address"`
+	Parsed  OptParsedAddress `json:"parsed"`
+}
+
+// GetName returns the value of Name.
+func (s *ContactResult) GetName() OptString {
+	return s.Name
+}
+
+// GetPhones returns the value of Phones.
+func (s *ContactResult) GetPhones() []ContactPhone {
+	return s.Phones
+}
+
+// GetAddress returns the value of Address.
+func (s *ContactResult) GetAddress() OptString {
+	return s.Address
+}
+
+// GetParsed returns the value of Parsed.
+func (s *ContactResult) GetParsed() OptParsedAddress {
+	return s.Parsed
+}
+
+// SetName sets the value of Name.
+func (s *ContactResult) SetName(val OptString) {
+	s.Name = val
+}
+
+// SetPhones sets the value of Phones.
+func (s *ContactResult) SetPhones(val []ContactPhone) {
+	s.Phones = val
+}
+
+// SetAddress sets the value of Address.
+func (s *ContactResult) SetAddress(val OptString) {
+	s.Address = val
+}
+
+// SetParsed sets the value of Parsed.
+func (s *ContactResult) SetParsed(val OptParsedAddress) {
+	s.Parsed = val
+}
+
 // Ref: #/components/schemas/Division
 type Division struct {
 	// National code.
@@ -507,6 +637,43 @@ func (s *DivisionResultStatus) UnmarshalText(data []byte) error {
 	}
 }
 
+type ExtractContactsOK struct {
+	Country string `json:"country"`
+	// Version of the country's division package used.
+	Version string          `json:"version"`
+	Results []ContactResult `json:"results"`
+}
+
+// GetCountry returns the value of Country.
+func (s *ExtractContactsOK) GetCountry() string {
+	return s.Country
+}
+
+// GetVersion returns the value of Version.
+func (s *ExtractContactsOK) GetVersion() string {
+	return s.Version
+}
+
+// GetResults returns the value of Results.
+func (s *ExtractContactsOK) GetResults() []ContactResult {
+	return s.Results
+}
+
+// SetCountry sets the value of Country.
+func (s *ExtractContactsOK) SetCountry(val string) {
+	s.Country = val
+}
+
+// SetVersion sets the value of Version.
+func (s *ExtractContactsOK) SetVersion(val string) {
+	s.Version = val
+}
+
+// SetResults sets the value of Results.
+func (s *ExtractContactsOK) SetResults(val []ContactResult) {
+	s.Results = val
+}
+
 type Level string
 
 type ListDivisionsOK struct {
@@ -844,6 +1011,52 @@ func (o OptLevel) Get() (v Level, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptLevel) Or(d Level) Level {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptParsedAddress returns new OptParsedAddress with value set to v.
+func NewOptParsedAddress(v ParsedAddress) OptParsedAddress {
+	return OptParsedAddress{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptParsedAddress is optional ParsedAddress.
+type OptParsedAddress struct {
+	Value ParsedAddress
+	Set   bool
+}
+
+// IsSet returns true if OptParsedAddress was set.
+func (o OptParsedAddress) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptParsedAddress) Reset() {
+	var v ParsedAddress
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptParsedAddress) SetTo(v ParsedAddress) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptParsedAddress) Get() (v ParsedAddress, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptParsedAddress) Or(d ParsedAddress) ParsedAddress {
 	if v, ok := o.Get(); ok {
 		return v
 	}

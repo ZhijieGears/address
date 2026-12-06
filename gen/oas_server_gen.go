@@ -19,6 +19,22 @@ type Handler interface {
 	//
 	// POST /postal-codes/check
 	CheckPostalCodes(ctx context.Context, req *PostalCheckRequest) (*CheckPostalCodesOK, error)
+	// ExtractContacts implements extractContacts operation.
+	//
+	// Telephone numbers are found and read by the identifier Gear (checkPhone, libphonenumber's rules) in
+	// the request's country: each run of digits, spaces, hyphens, dots and parentheses (with a leading +
+	// or not) that checkPhone reports valid is a number. Labels (姓名, 收货人, 电话, 手机,
+	// 地址; Nombre, Teléfono, Móvil, Dirección ...) are dropped. The rest is cut at line breaks and
+	// at the separators of the country (CN: whitespace and punctuation; ES: commas, semicolons, line
+	// breaks and a dash between spaces). The name is a heuristic until a Gear reads personal names: CN a
+	// part of two to four Han characters that names no division and does not end like an address (路,
+	// 号, 园, 区 ...); ES a part of one to five words without digits, each starting with a capital
+	// letter or a particle (de, del, la, y), that is no street, no municipality and no province. The first
+	// such part is the name. The other parts, in their order, are the address, parsed as parseAddresses
+	// does.
+	//
+	// POST /contacts/extract
+	ExtractContacts(ctx context.Context, req *ContactRequest) (*ExtractContactsOK, error)
 	// ListDivisions implements listDivisions operation.
 	//
 	// Each query gives the divisions in force on the date directly under parent (with level, only those of

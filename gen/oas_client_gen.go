@@ -38,6 +38,22 @@ type Invoker interface {
 	//
 	// POST /postal-codes/check
 	CheckPostalCodes(ctx context.Context, request *PostalCheckRequest) (*CheckPostalCodesOK, error)
+	// ExtractContacts invokes extractContacts operation.
+	//
+	// Telephone numbers are found and read by the identifier Gear (checkPhone, libphonenumber's rules) in
+	// the request's country: each run of digits, spaces, hyphens, dots and parentheses (with a leading +
+	// or not) that checkPhone reports valid is a number. Labels (姓名, 收货人, 电话, 手机,
+	// 地址; Nombre, Teléfono, Móvil, Dirección ...) are dropped. The rest is cut at line breaks and
+	// at the separators of the country (CN: whitespace and punctuation; ES: commas, semicolons, line
+	// breaks and a dash between spaces). The name is a heuristic until a Gear reads personal names: CN a
+	// part of two to four Han characters that names no division and does not end like an address (路,
+	// 号, 园, 区 ...); ES a part of one to five words without digits, each starting with a capital
+	// letter or a particle (de, del, la, y), that is no street, no municipality and no province. The first
+	// such part is the name. The other parts, in their order, are the address, parsed as parseAddresses
+	// does.
+	//
+	// POST /contacts/extract
+	ExtractContacts(ctx context.Context, request *ContactRequest) (*ExtractContactsOK, error)
 	// ListDivisions invokes listDivisions operation.
 	//
 	// Each query gives the divisions in force on the date directly under parent (with level, only those of
@@ -218,6 +234,99 @@ func (c *Client) sendCheckPostalCodes(ctx context.Context, request *PostalCheckR
 
 	stage = "DecodeResponse"
 	result, err := decodeCheckPostalCodesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ExtractContacts invokes extractContacts operation.
+//
+// Telephone numbers are found and read by the identifier Gear (checkPhone, libphonenumber's rules) in
+// the request's country: each run of digits, spaces, hyphens, dots and parentheses (with a leading +
+// or not) that checkPhone reports valid is a number. Labels (姓名, 收货人, 电话, 手机,
+// 地址; Nombre, Teléfono, Móvil, Dirección ...) are dropped. The rest is cut at line breaks and
+// at the separators of the country (CN: whitespace and punctuation; ES: commas, semicolons, line
+// breaks and a dash between spaces). The name is a heuristic until a Gear reads personal names: CN a
+// part of two to four Han characters that names no division and does not end like an address (路,
+// 号, 园, 区 ...); ES a part of one to five words without digits, each starting with a capital
+// letter or a particle (de, del, la, y), that is no street, no municipality and no province. The first
+// such part is the name. The other parts, in their order, are the address, parsed as parseAddresses
+// does.
+//
+// POST /contacts/extract
+func (c *Client) ExtractContacts(ctx context.Context, request *ContactRequest) (*ExtractContactsOK, error) {
+	res, err := c.sendExtractContacts(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendExtractContacts(ctx context.Context, request *ContactRequest) (res *ExtractContactsOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("extractContacts"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/contacts/extract"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ExtractContactsOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/contacts/extract"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeExtractContactsRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeExtractContactsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

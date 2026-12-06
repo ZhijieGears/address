@@ -12,6 +12,8 @@ import (
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/identifier/v3"
+	identifiergen "github.com/ZhijieGears/identifier/v3/gen"
 
 	"github.com/ZhijieGears/address/gen"
 	"github.com/ZhijieGears/address/ops"
@@ -33,6 +35,7 @@ type Gear struct {
 	divisions map[string]func() (loaded[*ops.Divisions], error)
 	postcodes map[string]func() (loaded[*datapack.Pack], error)
 	formats   func() (loaded[*ops.PostalFormats], error)
+	phones    func() (*identifier.Gear, error)
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -53,7 +56,9 @@ func unit[T any](units *gearkit.Units, data *datapack.Set, name string, build fu
 
 // New opens the Gear on a data directory. Its load units (launchpad docs/platform/performance.md section 2) are the
 // data packages: each country's divisions with the indexes derived from them, each country's postal codes, and
-// the postal code formats compiled from postalformat; all at start-up unless the config makes them lazy.
+// the postal code formats compiled from postalformat; and the identifier Gear (gear.yaml needs, launchpad
+// docs/platform/gears.md section 2.2) opened on the same directory, whose phonemeta package the setup installs
+// with this Gear's; all at start-up unless the config makes them lazy.
 func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	units := gearkit.NewUnits(c)
 	data, err := units.Data(dataDir, Manifest)
@@ -83,6 +88,10 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 			g.formats = unit(units, data, d.Name, ops.NewPostalFormats)
 		}
 	}
+	g.phones = gearkit.Unit(units, "identifier", func() (*identifier.Gear, error) {
+		id, _, err := identifier.New(dataDir, c)
+		return id, err
+	})
 	if err := units.Start(); err != nil {
 		return nil, nil, err
 	}
@@ -174,6 +183,46 @@ func (g *Gear) ParseAddresses(_ context.Context, req *gen.ParseRequest) (*gen.Pa
 	out := &gen.ParseAddressesOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Results: make([]gen.ParsedAddress, len(req.Values))}
 	for i, v := range req.Values {
 		out.Results[i] = d.Parse(v, day)
+	}
+	return out, nil
+}
+
+// phoneBatch is the maxItems of identifier's checkPhone values (identifier v3.3.0 contract/openapi.yaml).
+const phoneBatch = 1000
+
+func (g *Gear) ExtractContacts(ctx context.Context, req *gen.ContactRequest) (*gen.ExtractContactsOK, error) {
+	d, err := g.countryDivisions(req.Country, gen.OptLevel{})
+	if err != nil {
+		return nil, err
+	}
+	texts := make([]ops.ContactText, len(req.Values))
+	var values []string
+	for i, v := range req.Values {
+		texts[i] = ops.NewContactText(v)
+		values = append(values, texts[i].Texts()...)
+	}
+	phones := make([]ops.Phone, 0, len(values))
+	if len(values) > 0 {
+		id, err := g.phones()
+		if err != nil {
+			return nil, err
+		}
+		for chunk := range slices.Chunk(values, phoneBatch) {
+			res, err := id.CheckPhone(ctx, &identifiergen.PhoneCheckRequest{Country: identifiergen.NewOptString(string(req.Country)), Values: chunk})
+			if err != nil {
+				return nil, err
+			}
+			for _, r := range res.Results {
+				phones = append(phones, ops.Phone{Valid: r.Valid, Normalized: r.Normalized.Value, Type: string(r.Type.Value)})
+			}
+		}
+	}
+	day := g.day(req.Date)
+	out := &gen.ExtractContactsOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Results: make([]gen.ContactResult, len(req.Values))}
+	for i, t := range texts {
+		n := len(t.Texts())
+		out.Results[i] = d.Extract(t, phones[:n], day)
+		phones = phones[n:]
 	}
 	return out, nil
 }

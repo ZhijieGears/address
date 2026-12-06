@@ -52,7 +52,7 @@ var Parts = []Part{
 		Name: "行政区划：中国", Input: []string{"value"},
 		Candidates: []Candidate{
 			{Name: Own, Footprint: "own-divisions-cn", Prepare: owndivisions.Prepare, Run: owndivisions.Run},
-			{Name: "issue9/cnregion", Footprint: "cnregion", Prepare: cnregion.Prepare, Run: cnregion.Run, Same: true},
+			{Name: "issue9/cnregion", Footprint: "cnregion", Prepare: cnregion.Prepare, Run: cnregion.Run},
 		},
 		Check: lookupCheck,
 	},
@@ -64,9 +64,9 @@ var Parts = []Part{
 		Name: "邮政编码的格式", Input: []string{"value"},
 		Candidates: []Candidate{
 			{Name: Own, Footprint: "own-postalformat", Prepare: ownpostalformat.Prepare, Run: ownpostalformat.Run},
-			{Name: "Boostport/address", Footprint: "boostport", Prepare: boostport.Prepare, Run: boostport.Run, Same: true},
-			{Name: "bojanz/address", Footprint: "bojanz", Prepare: bojanz.Prepare, Run: bojanz.Run, Same: true},
-			{Name: "matriphe/postcode", Footprint: "matriphe", Prepare: matriphe.Prepare, Run: matriphe.Run, Same: true},
+			{Name: "Boostport/address", Footprint: "boostport", Prepare: boostport.Prepare, Run: boostport.Run},
+			{Name: "bojanz/address", Footprint: "bojanz", Prepare: bojanz.Prepare, Run: bojanz.Run},
+			{Name: "matriphe/postcode", Footprint: "matriphe", Prepare: matriphe.Prepare, Run: matriphe.Run},
 		},
 		Check: postalCheck,
 	},
@@ -74,16 +74,15 @@ var Parts = []Part{
 		Name: "邮政编码查询", Input: []string{"value"},
 		Candidates: []Candidate{
 			{Name: Own, Footprint: "own-postcodes", Prepare: ownpostcodes.Prepare, Run: ownpostcodes.Run},
-			{Name: "TerraTech/zipcodes", Footprint: "terratech", Prepare: terratech.Prepare, Run: terratech.Run, Same: true},
+			{Name: "TerraTech/zipcodes", Footprint: "terratech", Prepare: terratech.Prepare, Run: terratech.Run},
 		},
-		Check: postcodeCheck,
 	},
 	{
 		Name: "地址解析：中国", Input: []string{"value"},
 		Candidates: []Candidate{
 			{Name: Own, Footprint: "own-parse-cn", Prepare: ownparse.Prepare, Run: ownparse.Run},
-			{Name: "pupuk/addr", Footprint: "pupuk-addr", Prepare: pupukparse.Prepare, Run: pupukparse.Run, Same: true},
-			{Name: "ChrisMuir/address-parse-china", Footprint: "chrismuir", Prepare: chrismuir.Prepare, Run: chrismuir.Run, Same: true},
+			{Name: "pupuk/addr", Footprint: "pupuk-addr", Prepare: pupukparse.Prepare, Run: pupukparse.Run},
+			{Name: "ChrisMuir/address-parse-china", Footprint: "chrismuir", Prepare: chrismuir.Prepare, Run: chrismuir.Run},
 		},
 		Check: cnParseCheck,
 	},
@@ -95,7 +94,7 @@ var Parts = []Part{
 		Name: "拆出姓名、电话、地址：中国", Input: []string{"value"},
 		Candidates: []Candidate{
 			{Name: Own, Footprint: "own-contacts-cn", Prepare: owncontacts.Prepare, Run: owncontacts.Run},
-			{Name: "pupuk/addr", Footprint: "pupuk-addr-contacts", Prepare: pupukcontacts.Prepare, Run: pupukcontacts.Run, Same: true},
+			{Name: "pupuk/addr", Footprint: "pupuk-addr-contacts", Prepare: pupukcontacts.Prepare, Run: pupukcontacts.Run},
 		},
 		Check: contactCheck,
 	},

@@ -33,19 +33,24 @@ func Prepare(c map[string]any) any {
 	return input{cases.Param(c, "country"), cases.Normalized(c)}
 }
 
+// Run gives TerraTech/zipcodes v2.1.0's places in the contract's shape: it keeps GeoNames' place name, first
+// admin code and name and the coordinates (its ZipCodeLocation), so a place's admin holds the first level only.
 func Run(a any) any {
 	in, _ := a.(input)
 	z, ok := data()[in.country]
 	if !ok {
-		return map[string]any{"status": "no_country_data", "names": []string{}}
+		return map[string]any{"status": "no_country_data", "places": []any{}}
 	}
 	l, err := z.Lookup(in.code)
 	if errors.Is(err, zipcodes.ErrZipcodeNotFound) {
-		return map[string]any{"status": "unknown", "names": []string{}}
+		return map[string]any{"status": "unknown", "places": []any{}}
 	}
-	names := []string{}
+	places := []any{}
 	for _, p := range l {
-		names = append(names, p.PlaceName)
+		places = append(places, map[string]any{
+			"name": p.PlaceName, "admin": []any{map[string]any{"code": p.StateCode, "name": p.AdminName}},
+			"latitude": p.Lat, "longitude": p.Lon,
+		})
 	}
-	return map[string]any{"status": "found", "names": names}
+	return map[string]any{"status": "found", "places": places}
 }

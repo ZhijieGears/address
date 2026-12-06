@@ -127,22 +127,3 @@ func contactCheck(got any, k map[string]any) bool {
 	}, str(g, "mobile"))
 	return str(g, "name") == str(k, "name") && (mobile == phone || mobile == "0"+phone) && pupukDivisions(g, parsed["divisions"])
 }
-
-// postcodeCheck holds the Gear's own results to the whole case, and TerraTech/zipcodes v2.1.0, which keeps
-// GeoNames' place name, first admin name and coordinates, to the status and the names of the places in order.
-func postcodeCheck(got any, k map[string]any) bool {
-	if _, ok := got.(map[string]any); !ok {
-		return exact(got, k)
-	}
-	g := fields(got)
-	var want []string
-	l, _ := k["places"].([]any)
-	for _, p := range l {
-		m, _ := p.(map[string]any)
-		want = append(want, str(m, "name"))
-	}
-	var gotNames []string
-	n, _ := g["names"].([]string)
-	gotNames = append(gotNames, n...)
-	return str(g, "status") == str(k, "status") && slices.Equal(gotNames, want)
-}

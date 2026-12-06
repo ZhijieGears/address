@@ -134,10 +134,11 @@ functions:
         - {name: oriolgalceran/codigosINE, project: https://github.com/oriolgalceran/codigosINE, version: none, lang: other, license: none, fit: {extras: none, coverage: ES, released: none, commits: 0, license_use: none, deploy: 数据文件, vulns: none}, why: 只是省的 ISO 与 INE 对照，没有许可证；ISO 3166-2 已由 pycountry 核对}
   "各国邮政编码的格式与查询":
     - part: 邮政编码的格式
-      status: 进行中
+      status: 已选定
       data: [postalformat]
       note: 按国家查邮政编码合不合格式：先去掉两头的空白、连续的空白并成一个、转大写，再对 libaddressinput 的国家格式（整个匹配）与一级行政区的前缀（开头匹配）；没有邮政编码的国家报 no_postal_codes，元数据里没有的国家报 no_country_data。比较时别的候选只比合不合格（它们不分格式不对与不在那个行政区）
       refs: [{title: Google libaddressinput 的 countryinfo.txt, url: https://github.com/google/libaddressinput/blob/master/testdata/countryinfo.txt}, {title: UPU Postal addressing systems, url: https://www.upu.int/en/postal-solutions/programmes-services/addressing-solutions}]
+      rewrite: {condition: slow, why: 通过适配的另一个候选 Boostport/address 每个值约 52 µs，时间花在每次校验重新编译正则这一通用开销上；自己写的按 libaddressinput 的同一份数据、每个国家的正则第一次用到时编译一次，约 245 ns，用例全过}
       search:
         standard: [libaddressinput]
         complete: [libaddressinput, commerceguys/addressing]
@@ -146,8 +147,8 @@ functions:
         new: [matriphe/postcode, postal-code-checker]
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       candidates:
-        - {own: true, lang: go, cases: 16/16, ns: [248, 241], cpu: [310, 303], alloc: [115, 115], mem: [116776]}
-        - {name: Boostport/address, project: https://github.com/Boostport/address, version: v0.15.2, lang: go, license: Apache-2.0, roles: [measured, reference], fit: {extras: 整个地址的校验与按国家的格式化, coverage: 全世界（libaddressinput 的数据）, released: "2026-10-08", commits: 8, license_use: project, deploy: Go 库，进程内，纯 Go，数据编进程序, vulns: none}, cases: 16/16, ns: [54020, 49872], cpu: [131606, 126753], alloc: [111983, 111948], mem: [1696768], note: 每次校验都重新编译正则；它的 Validate 对没有格式的国家（AE、不是国家的代码）什么都算合格，对比程序先查它的 GetCountry 有没有格式}
+        - {own: true, lang: go, cases: 16/16, ns: [248, 241], cpu: [310, 303], alloc: [115, 115], mem: [116776], chosen: true}
+        - {name: Boostport/address, project: https://github.com/Boostport/address, version: v0.15.2, lang: go, license: Apache-2.0, roles: [measured, reference], fit: {extras: 整个地址的校验与按国家的格式化, coverage: 全世界（libaddressinput 的数据）, released: "2026-10-08", commits: 8, license_use: project, deploy: Go 库，进程内，纯 Go，数据编进程序, vulns: none}, cases: 16/16, ns: [54020, 49872], cpu: [131606, 126753], alloc: [111983, 111948], mem: [1696768], out: slower, why: 用例全过，但每个值约 52 µs、CPU 约 129 µs，是自己写的（约 245 ns）的两百倍上下，常驻内存 1.7 MB 对 117 KB：它每次校验都重新编译正则；它的 Validate 对没有格式的国家（AE、不是国家的代码）什么都算合格，对比程序先查它的 GetCountry 有没有格式}
         - {name: bojanz/address, project: https://github.com/bojanz/address, version: v1.4.2, lang: go, license: MIT, fit: {extras: 地址结构、按国家的格式化与区域列表, coverage: 全世界（CLDR 与 libaddressinput 整理）, released: "2026-11-02", commits: 46, license_use: project, deploy: Go 库，进程内，纯 Go，数据编进程序, vulns: none}, cases: 14/16, why: 用例 14/16（提交 dff13fa 的对比程序）：没有一级行政区的前缀（28013 当成 ES-B 的也合格）；GB 的格式不要求外码与内码之间的分隔，EC1Y8SY1 也算合格。缺的是数据，加一层适配补不上，不计时}
         - {name: libaddressinput, project: https://github.com/google/libaddressinput, version: none, lang: c_cpp, license: Apache-2.0, fit: {extras: 整个地址的校验、输入表单的字段与次序, coverage: 全世界, released: none, commits: 2, license_use: project, deploy: C++ 与 Java 库，要从 Google 的服务取数据或带一份, vulns: none}, why: 我们的格式数据就取自它的 countryinfo.txt（钉在一个提交），实现是对正则；要 C++ 或 Java，Go 里两个用它的数据的库已在比}
         - {name: google-i18n-address, project: https://github.com/mirumee/google-i18n-address, version: 3.1.1, lang: python, license: BSD-3-Clause, fit: {extras: 整个地址的校验与格式化, coverage: 全世界（libaddressinput 的数据）, released: "2024-09-04", commits: 0, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: 同一份 libaddressinput 数据的 Python 版本，近一年没有提交；Go 里同样的两个库已在比}

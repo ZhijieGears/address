@@ -10,8 +10,6 @@ github.com/ZhijieGears/gearkit/go v0.4.5 h1:Qgbqe8qqG3KNLU0vRYYnber6nUfRzNoyzfJq
 github.com/ZhijieGears/gearkit/go v0.4.5/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/ZhijieGears/identifier/v3 v3.3.1 h1:6Xho1/eBpIdhsh5RoIue6UTjOcKUuuhK6sEBLMIPaWQ=
 github.com/ZhijieGears/identifier/v3 v3.3.1/go.mod h1:bBC86Ucqz/b4AhP7NZ25A8bwSgYmbUUIxVbBIIOmPSw=
-github.com/bojanz/address v1.4.2 h1:gDdWeEQ5sDPLAMHrcEK6HVtYzfOT7egVH3+pghvEfqM=
-github.com/bojanz/address v1.4.2/go.mod h1:8QEyJyBDlDQYJqWSECCjAewogdItpS/2fYl6nMVuWSw=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
 github.com/dlclark/regexp2/v2 v2.13.3 h1:yaOp65mbYbiTPk4kYd3MLa35486bjjHC4PYxaojrRCY=
@@ -41,8 +39,6 @@ github.com/issue9/cnregion/v2 v2.2023.1 h1:IH00cE9oiLhFmgBZJ+9LHG3GTuoV3YLIjOgzm
 github.com/issue9/cnregion/v2 v2.2023.1/go.mod h1:dYzcp6MjnzOXcXFa23/qoLWUMLCIWEYWWVv3mSEPF58=
 github.com/issue9/errwrap v0.4.0 h1:tU2s1vsH6L+1oSWhsHt7oH+8pxEmyOw4lqB/lylKOPQ=
 github.com/issue9/errwrap v0.4.0/go.mod h1:L3dqdeTN+L/Uv9VW/QPsQLq61/xsnM4yZ1taj/gAxXE=
-github.com/matriphe/postcode v0.1.2 h1:L9Btgx5yTjwvs6oQXXMU4nfpAmFjCUklj2Kh0IUE7Jc=
-github.com/matriphe/postcode v0.1.2/go.mod h1:wliezJiaoQCXldiz0XKMdDJvrrjkbTsreJ10Q0VW5DY=
 github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
 github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
 github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=
@@ -57,8 +53,6 @@ github.com/shopspring/decimal v1.6.0 h1:DcTwjCj4tJPLuGZYsR9W0hyX9pQwMIkdo26Ig1T9
 github.com/shopspring/decimal v1.6.0/go.mod h1:gawqmDU56v4yIKSwfBSFip1HdCCXN8/+DMd9qYNcwME=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
-github.com/tidwall/jsonc v0.3.3 h1:RVQqL3xFfDkKKXIDsrBiVQiEpBtxoKbmMXONb2H/y2w=
-github.com/tidwall/jsonc v0.3.3/go.mod h1:dw+3CIxqHi+t8eFSpzzMlcVYxKp08UP5CD8/uSFCyJE=
 go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
 go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
 go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=

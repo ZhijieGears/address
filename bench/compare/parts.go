@@ -6,11 +6,9 @@ import (
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
-	"github.com/ZhijieGears/address/bench/adapt/bojanz"
 	"github.com/ZhijieGears/address/bench/adapt/boostport"
 	"github.com/ZhijieGears/address/bench/adapt/chrismuir"
 	"github.com/ZhijieGears/address/bench/adapt/cnregion"
-	"github.com/ZhijieGears/address/bench/adapt/matriphe"
 	"github.com/ZhijieGears/address/bench/adapt/owncontacts"
 	"github.com/ZhijieGears/address/bench/adapt/owndivisions"
 	"github.com/ZhijieGears/address/bench/adapt/ownparse"
@@ -65,8 +63,6 @@ var Parts = []Part{
 		Candidates: []Candidate{
 			{Name: Own, Footprint: "own-postalformat", Prepare: ownpostalformat.Prepare, Run: ownpostalformat.Run},
 			{Name: "Boostport/address", Footprint: "boostport", Prepare: boostport.Prepare, Run: boostport.Run},
-			{Name: "bojanz/address", Footprint: "bojanz", Prepare: bojanz.Prepare, Run: bojanz.Run},
-			{Name: "matriphe/postcode", Footprint: "matriphe", Prepare: matriphe.Prepare, Run: matriphe.Run},
 		},
 		Check: postalCheck,
 	},

@@ -62,8 +62,8 @@ func lookupCheck(got any, k map[string]any) bool {
 		slices.Equal(names(g["parents"]), names(k["parents"]))
 }
 
-// postalCheck holds the Gear's own results to the whole case, and Boostport/address v0.15.2 and bojanz/address
-// v1.4.2, which tell no reason, to whether the code is valid.
+// postalCheck holds the Gear's own results to the whole case, and Boostport/address v0.15.2, which tells no reason,
+// to whether the code is valid.
 func postalCheck(got any, k map[string]any) bool {
 	if _, ok := got.(map[string]any); !ok {
 		return exact(got, k)

@@ -12,9 +12,7 @@ require (
 	github.com/ZhijieGears/devkit/go v0.13.0
 	github.com/ZhijieGears/gearkit/go v0.4.5
 	github.com/ZhijieGears/identifier/v3 v3.3.1
-	github.com/bojanz/address v1.4.2
 	github.com/issue9/cnregion/v2 v2.2023.1
-	github.com/matriphe/postcode v0.1.2
 	github.com/pupuk/addr v0.0.3
 )
 
@@ -34,7 +32,6 @@ require (
 	github.com/ogen-go/ogen v1.27.0 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
-	github.com/tidwall/jsonc v0.3.3 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
 	go.opentelemetry.io/otel/log v1.47.0 // indirect

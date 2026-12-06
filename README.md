@@ -28,7 +28,7 @@
 
 已知的缺口：
 
-- 中国 2024 年起的变更没有：民政部网站上 2024 年以后的县以上代码不再是网页，只在“全国行政区划信息查询平台”的接口里；2020 年以前的表网址也不在网站上。
+- 中国 2024 年起的变更还没有：民政部网站上 2024 年以后的县以上代码不再是网页，只在“全国行政区划信息查询平台”（dmfw.mca.gov.cn）的接口 `xzqh/getVersionList`、`xzqh/getCodeList` 里，这里还没取到；2020 年以前的表网址也不在网站上。
 - 中国的后继不记：民政部的表只给每年的代码，不说撤销的区划并进了哪里（下城区撤销，没有写并进拱墅区）。
 - 中国的乡镇与村（国家统计局的统计用区划代码）没有：统计局的网页取不到（404）。
 
@@ -49,7 +49,14 @@
 
 ## 从一段文字里拆出姓名、电话、地址
 
-还没有做：电话号码要调 identifier Gear（清单的 `needs`），不在这里重写，而 gearkit 还没有调别的 Gear 的办法。
+`extractContacts` 从一段收件信息（快递单、订单上的“姓名 电话 地址”）里拆出姓名、电话与地址：
+
+- 电话由 identifier Gear 读（清单的 `needs`，契约主版本 3；在进程内经它的 Go 模块 `github.com/ZhijieGears/identifier/v3` 的公开接口调 `CheckPhone`，按 libphonenumber 的号码计划）：数字、空格、连字符、点与括号连成的一段（可带 +），整段或其中按空格分开的一节有效就是电话。identifier 没有“在文字里找号码”的操作（libphonenumber 的 findNumbers），所以找候选的这一步在这里做，判断仍由 identifier。
+- 去掉标签（姓名、收货人、电话、手机、地址；Nombre、Teléfono、Móvil、Dirección……），按国家的分隔切开：中国按空白与标点，西班牙按逗号、分号、换行与两边有空格的连字符。
+- 姓名在人名的 Gear 做出来以前是启发式：中国是两到四个汉字、不是区划名、末字不像地址（路、号、园、区……）的第一段；西班牙是一到五个不含数字的词、每个词大写开头或是 de、del、la、y 这类小词、不是街道、市镇或省的第一段。
+- 其余各段按原来的次序连起来（中国直接连，西班牙用“, ”），照 `parseAddresses` 解析。
+
+identifier 用它自己的数据包 `phonemeta`，与这个 Gear 的包装在同一个数据目录里（`needs` 带进来的 Gear 的数据一起装）；没装时文字里有电话候选的请求报 `gear.data_missing`，没有候选的照常回答。
 
 ## 数据
 
@@ -61,7 +68,7 @@
 | `postalformat` | `postalformat` | 每个国家的格式与一级行政区的前缀，快照 | Apache-2.0，libaddressinput（钉在一个提交） |
 | `postcodes` | `postcodes-country-CN`、`postcodes-country-ES` | 每行是一个邮政编码与它服务的地点，快照 | CC BY 4.0，署名 GeoNames |
 
-加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引、编译好的格式）是一个单位，默认在启动时加载，配置的 `lazy` 改成第一次用到时。
+加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引、编译好的格式）是一个单位，另加 `identifier`（打开 identifier Gear，它的单位由它自己管）；默认在启动时加载，配置的 `lazy` 改成第一次用到时。
 
 更新：在仓库根目录 `go run ./data/build fetch <表> data/<表>/sources` 取来源当天的文件，`go run ./data/build build <表> data/<表>/sources <输出目录>` 构建，`go run ./data/build list <表> <输出目录> https://github.com/ZhijieGears/address gear.yaml` 写进清单，再跑测试。数据包的发布标签是 `data/<表>/<版本>`，版本是最晚的取回日期。两个来源 `fetch` 可能取不到，这时用 `curl` 下载到来源目录，照同样的格式在 `sources.json` 记下文件名、网址、取回日期与 sha256：
 
@@ -79,7 +86,8 @@
 - 行政区划：中国比 `issue9/cnregion`（统计局 2009–2023 年的表，没有 ISO 3166-2，载入后常驻约 370 MB），用例 9/11；西班牙没有带 INE 代码与历史的库。两国的 ISO 3166-2 与 pycountry 26.2.16 全部对得上（中国 34 个、西班牙 69 个）。
 - 邮政编码的格式：比 `Boostport/address`（14/15，每次校验重新编译正则）与 `bojanz/address`（13/15，没有一级行政区的前缀），三者都用 libaddressinput 的数据。
 - 邮政编码查询：比的是数据来源；pgeocode 用同一份 GeoNames，西班牙的查得到与查不到一致，它不认中国。
-- 地址解析：中国比 `pupuk/addr`（7/15）与 jionlp（9/15，Python）；西班牙能用的都是 libpostal 一类的模型（默认模型 1.8 GB 载入内存），只给标签不给 INE 代码，没有参照，正确性由用例守住。
+- 地址解析：中国比 `pupuk/addr`（7/15）与 jionlp（9/15，Python）；西班牙能用的都是 libpostal 一类的模型（默认模型 1.8 GB 载入内存），只给标签不给 INE 代码，不装，没有参照，正确性由用例守住。
+- 拆出姓名、电话、地址：中国比 `pupuk/addr`（5/8：带空格的号码认不出，只有姓名与电话时认不出姓名）；西班牙没有拆收件信息的库，没有参照。
 
 ## 版本
 

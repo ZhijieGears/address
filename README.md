@@ -68,7 +68,7 @@ identifier 用它自己的数据包 `phonemeta`，与这个 Gear 的包装在同
 | `postalformat` | `postalformat` | 每个国家的格式与一级行政区的前缀，快照 | Apache-2.0，libaddressinput（钉在一个提交） |
 | `postcodes` | `postcodes-country-CN`、`postcodes-country-ES` | 每行是一个邮政编码与它服务的地点，快照 | CC BY 4.0，署名 GeoNames |
 
-加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引、编译好的格式）是一个单位，另加 `identifier`（打开 identifier Gear，它的单位由它自己管）；默认在启动时加载，配置的 `lazy` 改成第一次用到时。
+加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引、编译好的格式）是一个单位，另加 `contacts`（`extractContacts` 的正则）与 `identifier`（打开 identifier Gear，它的单位由它自己管）；默认在启动时加载，配置的 `lazy` 改成第一次用到时。
 
 更新：在仓库根目录 `go run ./data/build fetch <表> data/<表>/sources` 取来源当天的文件，`go run ./data/build build <表> data/<表>/sources <输出目录>` 构建，`go run ./data/build list <表> <输出目录> https://github.com/ZhijieGears/address gear.yaml` 写进清单，再跑测试。数据包的发布标签是 `data/<表>/<版本>`，版本是最晚的取回日期。两个来源 `fetch` 可能取不到，这时用 `curl` 下载到来源目录，照同样的格式在 `sources.json` 记下文件名、网址、取回日期与 sha256：
 

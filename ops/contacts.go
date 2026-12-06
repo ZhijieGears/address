@@ -10,8 +10,6 @@ import (
 	"github.com/ZhijieGears/address/gen"
 )
 
-var phoneRun = regexp.MustCompile(`\+?\d[\d \-.()]{5,22}\d`)
-
 type PhoneCandidate struct {
 	start, end int
 	Text       string
@@ -28,9 +26,23 @@ type ContactText struct {
 	Candidates []PhoneCandidate
 }
 
-func NewContactText(value string) ContactText {
+type ContactRules struct {
+	phoneRun, cnLabels, esLabels, cnSplit, esSplit *regexp.Regexp
+}
+
+func NewContactRules() *ContactRules {
+	return &ContactRules{
+		phoneRun: regexp.MustCompile(`\+?\d[\d \-.()]{5,22}\d`),
+		cnLabels: regexp.MustCompile(`(收货地址|详细地址|所在地区|收货人|收件人|联系人|联系电话|手机号码|手机号|姓名|电话|手机|固话|地址)\s*[:：]?`),
+		esLabels: regexp.MustCompile(`(?i)(tel[eé]fono|m[oó]vil|nombre|direcci[oó]n|tel|m[oó]v|dir)\s*[.:]`),
+		cnSplit:  regexp.MustCompile(`[\s,，;；、|:：]+`),
+		esSplit:  regexp.MustCompile(`\s*(?:[\n,;|]|\s[-–]\s)\s*`),
+	}
+}
+
+func (r *ContactRules) Text(value string) ContactText {
 	t := ContactText{text: halfWidth(value)}
-	for _, m := range phoneRun.FindAllStringIndex(t.text, -1) {
+	for _, m := range r.phoneRun.FindAllStringIndex(t.text, -1) {
 		c := PhoneCandidate{start: m[0], end: m[1], Text: t.text[m[0]:m[1]]}
 		if strings.Contains(c.Text, " ") {
 			at := m[0]
@@ -57,14 +69,7 @@ func (t ContactText) Texts() []string {
 	return out
 }
 
-var (
-	cnLabels = regexp.MustCompile(`(收货地址|详细地址|所在地区|收货人|收件人|联系人|联系电话|手机号码|手机号|姓名|电话|手机|固话|地址)\s*[:：]?`)
-	esLabels = regexp.MustCompile(`(?i)(tel[eé]fono|m[oó]vil|nombre|direcci[oó]n|tel|m[oó]v|dir)\s*[.:]`)
-	cnSplit  = regexp.MustCompile(`[\s,，;；、|:：]+`)
-	esSplit  = regexp.MustCompile(`\s*(?:[\n,;|]|\s[-–]\s)\s*`)
-)
-
-func (d *Divisions) Extract(t ContactText, phones []Phone, day int64) gen.ContactResult {
+func (d *Divisions) Extract(r *ContactRules, t ContactText, phones []Phone, day int64) gen.ContactResult {
 	out := gen.ContactResult{Phones: []gen.ContactPhone{}}
 	var b strings.Builder
 	at, i := 0, 0
@@ -96,9 +101,9 @@ func (d *Divisions) Extract(t ContactText, phones []Phone, day int64) gen.Contac
 	rest := b.String()
 	var parts []string
 	if d.country == "ES" {
-		parts = esSplit.Split(esLabels.ReplaceAllString(rest, "\n"), -1)
+		parts = r.esSplit.Split(r.esLabels.ReplaceAllString(rest, "\n"), -1)
 	} else {
-		parts = cnSplit.Split(cnLabels.ReplaceAllString(rest, "\n"), -1)
+		parts = r.cnSplit.Split(r.cnLabels.ReplaceAllString(rest, "\n"), -1)
 	}
 	parts = deleteBlank(parts)
 	name := -1

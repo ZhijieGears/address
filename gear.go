@@ -36,6 +36,7 @@ type Gear struct {
 	postcodes map[string]func() (loaded[*datapack.Pack], error)
 	formats   func() (loaded[*ops.PostalFormats], error)
 	phones    func() (*identifier.Gear, error)
+	contacts  func() (*ops.ContactRules, error)
 }
 
 var _ gen.Handler = (*Gear)(nil)
@@ -56,7 +57,7 @@ func unit[T any](units *gearkit.Units, data *datapack.Set, name string, build fu
 
 // New opens the Gear on a data directory. Its load units (launchpad docs/platform/performance.md section 2) are the
 // data packages: each country's divisions with the indexes derived from them, each country's postal codes, and
-// the postal code formats compiled from postalformat; and the identifier Gear (gear.yaml needs, launchpad
+// the postal code formats compiled from postalformat; the rules of extractContacts; and the identifier Gear (gear.yaml needs, launchpad
 // docs/platform/gears.md section 2.2) opened on the same directory, whose phonemeta package the setup installs
 // with this Gear's; all at start-up unless the config makes them lazy.
 func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
@@ -88,6 +89,7 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 			g.formats = unit(units, data, d.Name, ops.NewPostalFormats)
 		}
 	}
+	g.contacts = gearkit.Unit(units, "contacts", func() (*ops.ContactRules, error) { return ops.NewContactRules(), nil })
 	g.phones = gearkit.Unit(units, "identifier", func() (*identifier.Gear, error) {
 		id, _, err := identifier.New(dataDir, c)
 		return id, err
@@ -195,10 +197,14 @@ func (g *Gear) ExtractContacts(ctx context.Context, req *gen.ContactRequest) (*g
 	if err != nil {
 		return nil, err
 	}
+	rules, err := g.contacts()
+	if err != nil {
+		return nil, err
+	}
 	texts := make([]ops.ContactText, len(req.Values))
 	var values []string
 	for i, v := range req.Values {
-		texts[i] = ops.NewContactText(v)
+		texts[i] = rules.Text(v)
 		values = append(values, texts[i].Texts()...)
 	}
 	phones := make([]ops.Phone, 0, len(values))
@@ -221,7 +227,7 @@ func (g *Gear) ExtractContacts(ctx context.Context, req *gen.ContactRequest) (*g
 	out := &gen.ExtractContactsOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Results: make([]gen.ContactResult, len(req.Values))}
 	for i, t := range texts {
 		n := len(t.Texts())
-		out.Results[i] = d.Extract(t, phones[:n], day)
+		out.Results[i] = d.Extract(rules, t, phones[:n], day)
 		phones = phones[n:]
 	}
 	return out, nil

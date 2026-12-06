@@ -20,7 +20,8 @@ config:
       description: >-
         Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE);
         each data package is one unit with what is derived from it: divisions-country-<CC> (with the indexes of
-        listDivisions and parseAddresses), postcodes-country-<CC>, postalformat (with the compiled formats), and identifier (the identifier Gear
+        listDivisions and parseAddresses), postcodes-country-<CC>, postalformat (with the compiled formats), contacts (the
+        patterns of extractContacts), and identifier (the identifier Gear
         that extractContacts calls, with its own units).
 health: /healthz
 models: []

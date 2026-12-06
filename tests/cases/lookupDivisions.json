@@ -9,11 +9,13 @@
     "level": "province",
     "name": "北京市"
    },
+   "note": "CN province by national code",
    "params": {
     "country": "CN",
     "date": "2026-12-06"
    },
    "parents": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "status": "valid",
    "successors": [],
    "value": "110000"
@@ -36,6 +38,7 @@
      "name": "北京市"
     }
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "status": "valid",
    "successors": [],
    "value": "110108"
@@ -64,6 +67,7 @@
      "name": "杭州市"
     }
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
    "status": "withdrawn",
    "successors": [],
    "value": "330103"
@@ -86,6 +90,7 @@
      "name": "湖北省"
     }
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "status": "valid",
    "successors": [],
    "value": "429004"
@@ -114,6 +119,7 @@
      "name": "林芝市"
     }
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "status": "valid",
    "successors": [],
    "value": "540481"
@@ -123,6 +129,7 @@
     "country": "CN",
     "date": "2026-12-06"
    },
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "status": "unknown",
    "value": "999999"
   },
@@ -150,6 +157,7 @@
      "name": "杭州市"
     }
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
    "status": "not_yet_valid",
    "successors": [],
    "value": "330113"
@@ -178,6 +186,7 @@
      "name": "杭州市"
     }
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
    "status": "valid",
    "successors": [],
    "value": "330103"
@@ -206,6 +215,7 @@
      "name": "林芝市"
     }
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "status": "valid",
    "successors": [],
    "value": "540422"
@@ -223,6 +233,7 @@
     "key": "iso"
    },
    "parents": [],
+   "source": "https://www.iso.org/obp/ui/#iso:code:3166:CN",
    "status": "valid",
    "successors": [],
    "value": "CN-GD"
@@ -233,6 +244,7 @@
     "date": "2026-12-06",
     "key": "iso"
    },
+   "source": "https://www.iso.org/obp/ui/#iso:code:3166:CN",
    "status": "unknown",
    "value": "CN-XX"
   },
@@ -261,6 +273,7 @@
      "name": "Coruña, A"
     }
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/codmun14/14codmunmod.htm",
    "status": "withdrawn",
    "successors": [
     {
@@ -297,6 +310,7 @@
      "name": "Balears, Illes"
     }
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/codmun18/18codmunmod.htm",
    "status": "valid",
    "successors": [],
    "value": "07040"
@@ -320,6 +334,7 @@
      "name": "País Vasco"
     }
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm",
    "status": "valid",
    "successors": [],
    "value": "01"
@@ -330,6 +345,7 @@
     "level": "municipality",
     "name": "Madrid"
    },
+   "note": "ES municipality by national code",
    "params": {
     "country": "ES",
     "date": "2026-12-06"
@@ -348,6 +364,7 @@
      "name": "Madrid"
     }
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "status": "valid",
    "successors": [],
    "value": "28079"
@@ -377,6 +394,7 @@
      "name": "Alicante/Alacant"
     }
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/codmun23/23codmunmod.htm",
    "status": "valid",
    "successors": [],
    "value": "03014"
@@ -407,6 +425,7 @@
      "name": "Balears, Illes"
     }
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/codmun13/13codmunmod.htm",
    "status": "valid",
    "successors": [],
    "value": "07040"
@@ -436,6 +455,7 @@
      "name": "Granada"
     }
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/codmun15/15codmunmod.htm",
    "status": "not_yet_valid",
    "successors": [],
    "value": "18914"
@@ -453,6 +473,7 @@
     "level": "autonomous_community"
    },
    "parents": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm",
    "status": "valid",
    "successors": [],
    "value": "01"
@@ -463,6 +484,7 @@
     "date": "2026-12-06",
     "level": "autonomous_community"
    },
+   "source": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm",
    "status": "unknown",
    "value": "28"
   },
@@ -472,6 +494,7 @@
     "date": "2026-12-06",
     "level": "municipality"
    },
+   "source": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm",
    "status": "unknown",
    "value": "28"
   },
@@ -488,6 +511,7 @@
     "key": "iso"
    },
    "parents": [],
+   "source": "https://www.iso.org/obp/ui/#iso:code:3166:ES",
    "status": "valid",
    "successors": [],
    "value": "ES-MD"
@@ -512,6 +536,7 @@
      "name": "Madrid, Comunidad de"
     }
    ],
+   "source": "https://www.iso.org/obp/ui/#iso:code:3166:ES",
    "status": "valid",
    "successors": [],
    "value": "ES-M"

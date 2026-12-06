@@ -1,8 +1,9 @@
 {
  "operation": "lookupPostalCodes",
- "note": "GeoNames postal code files ES.zip and CN.zip (data/postcodes/sources): 28300 serves Aranjuez (INE 28013) and El Cortijo De San Isidro; GeoNames' CN file only has codes ending in 00 (its readme), so 100096 is unknown.",
+ "note": "GeoNames postal code files ES.zip and CN.zip (data/postcodes/sources): 28300 serves Aranjuez (INE 28013) and El Cortijo De San Isidro; GeoNames' CN file only has codes ending in 00 (its readme), so 100096 is unknown. The package holds the files of CN and ES only (data/postal.go postcodeCountries), so FR has no data although GeoNames offers FR.zip.",
  "cases": [
   {
+   "note": "ES code serving two places",
    "params": {
     "country": "ES"
    },
@@ -46,6 +47,7 @@
      "name": "El Cortijo De San Isidro"
     }
    ],
+   "source": "https://download.geonames.org/export/zip/ES.zip",
    "status": "found",
    "value": "28300"
   },
@@ -54,6 +56,7 @@
     "country": "ES"
    },
    "places": [],
+   "source": "https://download.geonames.org/export/zip/ES.zip",
    "status": "unknown",
    "value": "99999"
   },
@@ -82,6 +85,7 @@
      "name": "Shanghai"
     }
    ],
+   "source": "https://download.geonames.org/export/zip/CN.zip",
    "status": "found",
    "value": "200000"
   },
@@ -90,8 +94,19 @@
     "country": "CN"
    },
    "places": [],
+   "source": "https://download.geonames.org/export/zip/CN.zip",
    "status": "unknown",
    "value": "100096"
+  },
+  {
+   "note": "a country the postcodes package does not hold",
+   "params": {
+    "country": "FR"
+   },
+   "places": [],
+   "source": "https://download.geonames.org/export/zip/",
+   "status": "no_country_data",
+   "value": "75001"
   }
  ]
 }

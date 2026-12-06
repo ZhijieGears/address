@@ -963,6 +963,8 @@ func (s PostalCheckResultStatus) Validate() error {
 		return nil
 	case "no_postal_codes":
 		return nil
+	case "no_country_data":
+		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
@@ -975,8 +977,20 @@ func (s *PostalLookupRequest) Validate() error {
 
 	var failures []validate.FieldError
 	if err := func() error {
-		if err := s.Country.Validate(); err != nil {
-			return err
+		if err := (validate.String{
+			MinLength:     0,
+			MinLengthSet:  false,
+			MaxLength:     0,
+			MaxLengthSet:  false,
+			Email:         false,
+			Hostname:      false,
+			Regex:         regexMap["^[A-Z]{2}$"],
+			MinNumeric:    0,
+			MinNumericSet: false,
+			MaxNumeric:    0,
+			MaxNumericSet: false,
+		}).Validate(string(s.Country)); err != nil {
+			return errors.Wrap(err, "string")
 		}
 		return nil
 	}(); err != nil {
@@ -1039,17 +1053,6 @@ func (s *PostalLookupRequest) Validate() error {
 	return nil
 }
 
-func (s PostalLookupRequestCountry) Validate() error {
-	switch s {
-	case "CN":
-		return nil
-	case "ES":
-		return nil
-	default:
-		return errors.Errorf("invalid value: %v", s)
-	}
-}
-
 func (s *PostalLookupResult) Validate() error {
 	if s == nil {
 		return validate.ErrNilPointer
@@ -1106,6 +1109,8 @@ func (s PostalLookupResultStatus) Validate() error {
 	case "found":
 		return nil
 	case "unknown":
+		return nil
+	case "no_country_data":
 		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)

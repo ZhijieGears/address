@@ -22,6 +22,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "北京市西城区月坛南街57号"
   },
   {
@@ -49,6 +50,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "广东深圳南山区科技园"
   },
   {
@@ -71,6 +73,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "海淀区中关村大街1号"
   },
   {
@@ -83,6 +86,7 @@
    "problems": [
     "ambiguous_division"
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "朝阳区建国路88号"
   },
   {
@@ -110,6 +114,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "吉林省长春市朝阳区人民大街"
   },
   {
@@ -133,6 +138,7 @@
    },
    "postal_code": "200120",
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "上海市浦东新区世纪大道100号 邮编200120"
   },
   {
@@ -159,6 +165,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "湖北省恩施土家族苗族自治州恩施市"
   },
   {
@@ -185,6 +192,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "内蒙古呼和浩特市新城区"
   },
   {
@@ -201,6 +209,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "海南"
   },
   {
@@ -223,6 +232,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "杭州市下城区体育场路"
   },
   {
@@ -250,6 +260,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "广东省广州市天河区体育西路１０３号"
   },
   {
@@ -262,6 +273,7 @@
    "problems": [
     "no_division"
    ],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "某某路1号"
   },
   {
@@ -288,6 +300,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "中国浙江省杭州市西湖区"
   },
   {
@@ -315,6 +328,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "value": "新疆乌鲁木齐市天山区，解放北路"
   },
   {
@@ -343,6 +357,7 @@
     "date": "2020-06-01"
    },
    "problems": [],
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
    "value": "杭州市下城区体育场路"
   },
   {
@@ -372,6 +387,7 @@
    },
    "postal_code": "28050",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "de Manoteras",
    "street_type": "Avenida",
    "value": "Avenida de Manoteras, 50-52, 28050 Madrid"
@@ -405,6 +421,7 @@
    },
    "postal_code": "28013",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Mayor",
    "street_type": "Calle",
    "value": "C/ Mayor 5, 3º B, 28013 Madrid"
@@ -437,6 +454,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Alcalá",
    "street_type": "Calle",
    "value": "Calle Alcalá 45, 2º izda., Madrid"
@@ -468,6 +486,7 @@
    },
    "postal_code": "08002",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "de Sant Jaume",
    "street_type": "Plaza",
    "value": "Plaça de Sant Jaume 1, 08002 Barcelona"
@@ -498,6 +517,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "do Vilar",
    "street_type": "Calle",
    "value": "Rúa do Vilar 2, Santiago de Compostela (A Coruña)"
@@ -529,6 +549,7 @@
    },
    "postal_code": "48001",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Nagusia",
    "street_type": "Calle",
    "value": "Nagusia kalea 3, 48001 Bilbao"
@@ -560,6 +581,7 @@
    },
    "postal_code": "08017",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Diagonal",
    "street_type": "Avenida",
    "value": "Avda. Diagonal 640, 08017 Barcelona"
@@ -592,6 +614,7 @@
    "problems": [
     "no_street"
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "value": "28013 Madrid"
   },
   {
@@ -623,6 +646,7 @@
    "problems": [
     "postal_code_mismatch"
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Mayor",
    "street_type": "Calle",
    "value": "Calle Mayor 1, 08002 Madrid"
@@ -637,6 +661,7 @@
    "problems": [
     "ambiguous_division"
    ],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Real",
    "street_type": "Calle",
    "value": "Calle Real 3, Castejón"
@@ -667,6 +692,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Real",
    "street_type": "Calle",
    "value": "Calle Real 3, Castejón (Navarra)"
@@ -699,6 +725,7 @@
    },
    "postal_code": "03001",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/codmun23/23codmunmod.htm",
    "street": "Major",
    "street_type": "Calle",
    "value": "Carrer Major 1, 03001 Alacant"
@@ -729,6 +756,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Real",
    "street_type": "Calle",
    "value": "Calle Real 1, Las Rozas de Madrid"
@@ -760,6 +788,7 @@
    },
    "postal_code": "28013",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Mayor",
    "street_type": "Calle",
    "value": "Calle Mayor s/n, 28013 Madrid"
@@ -792,6 +821,7 @@
    },
    "postal_code": "28046",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "de la Castellana",
    "street_type": "Paseo",
    "value": "Paseo de la Castellana 259D, planta 12, 28046 Madrid"
@@ -825,6 +855,7 @@
    },
    "postal_code": "28005",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx",
    "street": "Toledo",
    "street_type": "Calle",
    "value": "Calle Toledo 10, bajo dcha., 28005 Madrid"
@@ -857,6 +888,7 @@
    },
    "postal_code": "07001",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/codmun18/18codmunmod.htm",
    "street": "Mayor",
    "street_type": "Calle",
    "value": "Calle Mayor 1, 07001 Palma de Mallorca"
@@ -890,6 +922,7 @@
    },
    "postal_code": "07001",
    "problems": [],
+   "source": "https://www.ine.es/daco/daco42/codmun/codmun18/18codmunmod.htm",
    "street": "Mayor",
    "street_type": "Calle",
    "value": "Calle Mayor 1, 07001 Palma de Mallorca"

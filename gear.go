@@ -33,7 +33,7 @@ type Gear struct {
 	now       func() time.Time
 	data      *datapack.Set
 	divisions map[string]func() (loaded[*ops.Divisions], error)
-	postcodes map[string]func() (loaded[*datapack.Pack], error)
+	postcodes func() (loaded[ops.Postcodes], error)
 	formats   func() (loaded[*ops.PostalFormats], error)
 	phones    func() (*identifier.Gear, error)
 	contacts  func() (*ops.ContactRules, error)
@@ -69,7 +69,6 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	g := &Gear{
 		now: time.Now, data: data,
 		divisions: map[string]func() (loaded[*ops.Divisions], error){},
-		postcodes: map[string]func() (loaded[*datapack.Pack], error){},
 	}
 	m, err := datapack.ParseManifest(Manifest)
 	if err != nil {
@@ -82,11 +81,10 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 			g.divisions[cc] = unit(units, data, d.Name, func(p *datapack.Pack) (*ops.Divisions, error) {
 				return ops.NewDivisions(cc, p), nil
 			})
-		case strings.HasPrefix(d.Name, datapack.CountryPackage("postcodes", "")):
-			cc := strings.TrimPrefix(d.Name, datapack.CountryPackage("postcodes", ""))
-			g.postcodes[cc] = unit(units, data, d.Name, func(p *datapack.Pack) (*datapack.Pack, error) { return p, nil })
+		case d.Name == "postcodes":
+			g.postcodes = unit(units, data, d.Name, func(p *datapack.Pack) (ops.Postcodes, error) { return ops.Postcodes{Pack: p}, nil })
 		case d.Name == "postalformat":
-			g.formats = unit(units, data, d.Name, ops.NewPostalFormats)
+			g.formats = unit(units, data, d.Name, func(p *datapack.Pack) (*ops.PostalFormats, error) { return ops.NewPostalFormats(p), nil })
 		}
 	}
 	g.contacts = gearkit.Unit(units, "contacts", func() (*ops.ContactRules, error) { return ops.NewContactRules(), nil })
@@ -134,7 +132,7 @@ func get[T any](load func() (loaded[T], error)) (T, error) {
 func (g *Gear) countryDivisions(country gen.DivisionCountry, level gen.OptLevel) (*ops.Divisions, error) {
 	load, ok := g.divisions[string(country)]
 	if !ok {
-		return nil, &requestError{"address.unknown_country", fmt.Sprintf("no divisions for country %s", country)}
+		return nil, fmt.Errorf("the contract's DivisionCountry %s has no divisions package in the manifest", country)
 	}
 	if level.Set && !slices.Contains(ops.Levels(string(country)), string(level.Value)) {
 		return nil, &requestError{"address.unknown_level", fmt.Sprintf("country %s has no level %s", country, level.Value)}
@@ -189,7 +187,7 @@ func (g *Gear) ParseAddresses(_ context.Context, req *gen.ParseRequest) (*gen.Pa
 	return out, nil
 }
 
-// phoneBatch is the maxItems of identifier's checkPhone values (identifier v3.3.0 contract/openapi.yaml).
+// phoneBatch is the maxItems of identifier's checkPhone values (identifier v3.3.1 contract/openapi.yaml).
 const phoneBatch = 1000
 
 func (g *Gear) ExtractContacts(ctx context.Context, req *gen.ContactRequest) (*gen.ExtractContactsOK, error) {
@@ -238,28 +236,23 @@ func (g *Gear) CheckPostalCodes(_ context.Context, req *gen.PostalCheckRequest) 
 	if err != nil {
 		return nil, err
 	}
-	if !f.Has(req.Country) {
-		return nil, &requestError{"address.unknown_country", fmt.Sprintf("no postal code format for country %s", req.Country)}
-	}
 	out := &gen.CheckPostalCodesOK{Version: f.Pack.Meta.Version, Results: make([]gen.PostalCheckResult, len(req.Values))}
 	for i, v := range req.Values {
-		out.Results[i] = f.Check(req.Country, strings.TrimSpace(req.Subdivision.Value), v)
+		if out.Results[i], err = f.Check(req.Country, strings.TrimSpace(req.Subdivision.Value), v); err != nil {
+			return nil, err
+		}
 	}
 	return out, nil
 }
 
 func (g *Gear) LookupPostalCodes(_ context.Context, req *gen.PostalLookupRequest) (*gen.LookupPostalCodesOK, error) {
-	load, ok := g.postcodes[string(req.Country)]
-	if !ok {
-		return nil, &requestError{"address.unknown_country", fmt.Sprintf("no postal codes for country %s", req.Country)}
-	}
-	p, err := get(load)
+	p, err := get(g.postcodes)
 	if err != nil {
 		return nil, err
 	}
-	out := &gen.LookupPostalCodesOK{Country: string(req.Country), Version: p.Meta.Version, Results: make([]gen.PostalLookupResult, len(req.Values))}
+	out := &gen.LookupPostalCodesOK{Country: req.Country, Version: p.Pack.Meta.Version, Results: make([]gen.PostalLookupResult, len(req.Values))}
 	for i, v := range req.Values {
-		if out.Results[i], err = ops.LookupPostal(p, v); err != nil {
+		if out.Results[i], err = p.LookupPostal(req.Country, v); err != nil {
 			return nil, err
 		}
 	}

@@ -34,7 +34,7 @@ type Invoker interface {
 	// subdivision. A value is trimmed, upper-cased and its runs of spaces made one before it is matched as
 	// a whole. With subdivision (ISO 3166-2), a code of the right format must also carry that
 	// subdivision's prefix where the metadata gives one. A country without postal codes in the metadata
-	// answers no_postal_codes for every value.
+	// answers no_postal_codes for every value, a country the metadata does not hold no_country_data.
 	//
 	// POST /postal-codes/check
 	CheckPostalCodes(ctx context.Context, request *PostalCheckRequest) (*CheckPostalCodesOK, error)
@@ -87,12 +87,13 @@ type Invoker interface {
 	LookupDivisions(ctx context.Context, request *DivisionLookupRequest) (*LookupDivisionsOK, error)
 	// LookupPostalCodes invokes lookupPostalCodes operation.
 	//
-	// From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org), split by
-	// country; a snapshot of the latest file, so places carry no dates. Each place has its name and the
-	// divisions GeoNames records for it, with GeoNames' own codes: ES gives the autonomous community (ISO
-	// 3166-2 without the country), the province (INE code) and the municipality (INE code); CN only the
-	// codes ending in 00 of each prefecture or county, with names in pinyin and the first four digits of
-	// the division code. Coordinates are GeoNames' approximate centre of the place.
+	// From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org) of the
+	// countries the postcodes package holds (CN, ES); a snapshot of the latest files, so places carry no
+	// dates. Each place has its name and the divisions GeoNames records for it, with GeoNames' own codes:
+	// ES gives the autonomous community (ISO 3166-2 without the country), the province (INE code) and the
+	// municipality (INE code); CN only the codes ending in 00 of each prefecture or county, with names in
+	// pinyin and the first four digits of the division code. Coordinates are GeoNames' approximate centre
+	// of the place.
 	//
 	// POST /postal-codes/lookup
 	LookupPostalCodes(ctx context.Context, request *PostalLookupRequest) (*LookupPostalCodesOK, error)
@@ -162,7 +163,7 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 // subdivision. A value is trimmed, upper-cased and its runs of spaces made one before it is matched as
 // a whole. With subdivision (ISO 3166-2), a code of the right format must also carry that
 // subdivision's prefix where the metadata gives one. A country without postal codes in the metadata
-// answers no_postal_codes for every value.
+// answers no_postal_codes for every value, a country the metadata does not hold no_country_data.
 //
 // POST /postal-codes/check
 func (c *Client) CheckPostalCodes(ctx context.Context, request *PostalCheckRequest) (*CheckPostalCodesOK, error) {
@@ -523,12 +524,13 @@ func (c *Client) sendLookupDivisions(ctx context.Context, request *DivisionLooku
 
 // LookupPostalCodes invokes lookupPostalCodes operation.
 //
-// From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org), split by
-// country; a snapshot of the latest file, so places carry no dates. Each place has its name and the
-// divisions GeoNames records for it, with GeoNames' own codes: ES gives the autonomous community (ISO
-// 3166-2 without the country), the province (INE code) and the municipality (INE code); CN only the
-// codes ending in 00 of each prefecture or county, with names in pinyin and the first four digits of
-// the division code. Coordinates are GeoNames' approximate centre of the place.
+// From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org) of the
+// countries the postcodes package holds (CN, ES); a snapshot of the latest files, so places carry no
+// dates. Each place has its name and the divisions GeoNames records for it, with GeoNames' own codes:
+// ES gives the autonomous community (ISO 3166-2 without the country), the province (INE code) and the
+// municipality (INE code); CN only the codes ending in 00 of each prefecture or county, with names in
+// pinyin and the first four digits of the division code. Coordinates are GeoNames' approximate centre
+// of the place.
 //
 // POST /postal-codes/lookup
 func (c *Client) LookupPostalCodes(ctx context.Context, request *PostalLookupRequest) (*LookupPostalCodesOK, error) {

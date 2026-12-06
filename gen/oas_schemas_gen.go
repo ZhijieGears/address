@@ -752,7 +752,7 @@ func (s *LookupDivisionsOK) SetResults(val []DivisionResult) {
 
 type LookupPostalCodesOK struct {
 	Country string `json:"country"`
-	// Version of the country's postal code package.
+	// Version of the postcodes package.
 	Version string               `json:"version"`
 	Results []PostalLookupResult `json:"results"`
 }
@@ -1339,9 +1339,11 @@ func (s *PostalCheckRequest) SetValues(val []string) {
 type PostalCheckResult struct {
 	// Valid: the format of the country (and the subdivision's prefix, when asked); malformed: not the
 	// format of the country; not_in_subdivision: the country's format but not the subdivision's prefix;
-	// no_postal_codes: the country has no postal codes.
+	// no_postal_codes: the country has no postal codes; no_country_data: the postalformat package has no
+	// data for the country.
 	Status PostalCheckResultStatus `json:"status"`
-	// The code trimmed.
+	// The code trimmed, upper-cased and with single spaces; present unless no_postal_codes or
+	// no_country_data.
 	Normalized OptString `json:"normalized"`
 }
 
@@ -1367,7 +1369,8 @@ func (s *PostalCheckResult) SetNormalized(val OptString) {
 
 // Valid: the format of the country (and the subdivision's prefix, when asked); malformed: not the
 // format of the country; not_in_subdivision: the country's format but not the subdivision's prefix;
-// no_postal_codes: the country has no postal codes.
+// no_postal_codes: the country has no postal codes; no_country_data: the postalformat package has no
+// data for the country.
 type PostalCheckResultStatus string
 
 const (
@@ -1375,6 +1378,7 @@ const (
 	PostalCheckResultStatusMalformed        PostalCheckResultStatus = "malformed"
 	PostalCheckResultStatusNotInSubdivision PostalCheckResultStatus = "not_in_subdivision"
 	PostalCheckResultStatusNoPostalCodes    PostalCheckResultStatus = "no_postal_codes"
+	PostalCheckResultStatusNoCountryData    PostalCheckResultStatus = "no_country_data"
 )
 
 // AllValues returns all PostalCheckResultStatus values.
@@ -1384,6 +1388,7 @@ func (PostalCheckResultStatus) AllValues() []PostalCheckResultStatus {
 		PostalCheckResultStatusMalformed,
 		PostalCheckResultStatusNotInSubdivision,
 		PostalCheckResultStatusNoPostalCodes,
+		PostalCheckResultStatusNoCountryData,
 	}
 }
 
@@ -1397,6 +1402,8 @@ func (s PostalCheckResultStatus) MarshalText() ([]byte, error) {
 	case PostalCheckResultStatusNotInSubdivision:
 		return []byte(s), nil
 	case PostalCheckResultStatusNoPostalCodes:
+		return []byte(s), nil
+	case PostalCheckResultStatusNoCountryData:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -1418,6 +1425,9 @@ func (s *PostalCheckResultStatus) UnmarshalText(data []byte) error {
 	case PostalCheckResultStatusNoPostalCodes:
 		*s = PostalCheckResultStatusNoPostalCodes
 		return nil
+	case PostalCheckResultStatusNoCountryData:
+		*s = PostalCheckResultStatusNoCountryData
+		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
 	}
@@ -1425,13 +1435,13 @@ func (s *PostalCheckResultStatus) UnmarshalText(data []byte) error {
 
 // Ref: #/components/schemas/PostalLookupRequest
 type PostalLookupRequest struct {
-	// ISO 3166-1 alpha-2 code; more countries are added as projects need them.
-	Country PostalLookupRequestCountry `json:"country"`
-	Values  []string                   `json:"values"`
+	// ISO 3166-1 alpha-2 code; the countries of the postcodes package.
+	Country string   `json:"country"`
+	Values  []string `json:"values"`
 }
 
 // GetCountry returns the value of Country.
-func (s *PostalLookupRequest) GetCountry() PostalLookupRequestCountry {
+func (s *PostalLookupRequest) GetCountry() string {
 	return s.Country
 }
 
@@ -1441,7 +1451,7 @@ func (s *PostalLookupRequest) GetValues() []string {
 }
 
 // SetCountry sets the value of Country.
-func (s *PostalLookupRequest) SetCountry(val PostalLookupRequestCountry) {
+func (s *PostalLookupRequest) SetCountry(val string) {
 	s.Country = val
 }
 
@@ -1450,50 +1460,10 @@ func (s *PostalLookupRequest) SetValues(val []string) {
 	s.Values = val
 }
 
-// ISO 3166-1 alpha-2 code; more countries are added as projects need them.
-type PostalLookupRequestCountry string
-
-const (
-	PostalLookupRequestCountryCN PostalLookupRequestCountry = "CN"
-	PostalLookupRequestCountryES PostalLookupRequestCountry = "ES"
-)
-
-// AllValues returns all PostalLookupRequestCountry values.
-func (PostalLookupRequestCountry) AllValues() []PostalLookupRequestCountry {
-	return []PostalLookupRequestCountry{
-		PostalLookupRequestCountryCN,
-		PostalLookupRequestCountryES,
-	}
-}
-
-// MarshalText implements encoding.TextMarshaler.
-func (s PostalLookupRequestCountry) MarshalText() ([]byte, error) {
-	switch s {
-	case PostalLookupRequestCountryCN:
-		return []byte(s), nil
-	case PostalLookupRequestCountryES:
-		return []byte(s), nil
-	default:
-		return nil, errors.Errorf("invalid value: %q", s)
-	}
-}
-
-// UnmarshalText implements encoding.TextUnmarshaler.
-func (s *PostalLookupRequestCountry) UnmarshalText(data []byte) error {
-	switch PostalLookupRequestCountry(data) {
-	case PostalLookupRequestCountryCN:
-		*s = PostalLookupRequestCountryCN
-		return nil
-	case PostalLookupRequestCountryES:
-		*s = PostalLookupRequestCountryES
-		return nil
-	default:
-		return errors.Errorf("invalid value: %q", data)
-	}
-}
-
 // Ref: #/components/schemas/PostalLookupResult
 type PostalLookupResult struct {
+	// Found; unknown: the country holds no such code; no_country_data: the postcodes package has no data
+	// for the country.
 	Status PostalLookupResultStatus `json:"status"`
 	Places []PostalPlace            `json:"places"`
 }
@@ -1518,11 +1488,14 @@ func (s *PostalLookupResult) SetPlaces(val []PostalPlace) {
 	s.Places = val
 }
 
+// Found; unknown: the country holds no such code; no_country_data: the postcodes package has no data
+// for the country.
 type PostalLookupResultStatus string
 
 const (
-	PostalLookupResultStatusFound   PostalLookupResultStatus = "found"
-	PostalLookupResultStatusUnknown PostalLookupResultStatus = "unknown"
+	PostalLookupResultStatusFound         PostalLookupResultStatus = "found"
+	PostalLookupResultStatusUnknown       PostalLookupResultStatus = "unknown"
+	PostalLookupResultStatusNoCountryData PostalLookupResultStatus = "no_country_data"
 )
 
 // AllValues returns all PostalLookupResultStatus values.
@@ -1530,6 +1503,7 @@ func (PostalLookupResultStatus) AllValues() []PostalLookupResultStatus {
 	return []PostalLookupResultStatus{
 		PostalLookupResultStatusFound,
 		PostalLookupResultStatusUnknown,
+		PostalLookupResultStatusNoCountryData,
 	}
 }
 
@@ -1539,6 +1513,8 @@ func (s PostalLookupResultStatus) MarshalText() ([]byte, error) {
 	case PostalLookupResultStatusFound:
 		return []byte(s), nil
 	case PostalLookupResultStatusUnknown:
+		return []byte(s), nil
+	case PostalLookupResultStatusNoCountryData:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -1553,6 +1529,9 @@ func (s *PostalLookupResultStatus) UnmarshalText(data []byte) error {
 		return nil
 	case PostalLookupResultStatusUnknown:
 		*s = PostalLookupResultStatusUnknown
+		return nil
+	case PostalLookupResultStatusNoCountryData:
+		*s = PostalLookupResultStatusNoCountryData
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)

@@ -79,6 +79,7 @@
    "query": {
     "parent": "330100"
    },
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
    "status": "valid"
   },
   {
@@ -158,6 +159,7 @@
    "query": {
     "parent": "330100"
    },
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
    "status": "valid"
   },
   {
@@ -169,6 +171,7 @@
    "query": {
     "parent": "999999"
    },
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "status": "unknown"
   },
   {
@@ -180,6 +183,7 @@
    "query": {
     "parent": "CN-HK"
    },
+   "source": "https://www.iso.org/obp/ui/#iso:code:3166:CN",
    "status": "valid"
   },
   {
@@ -394,6 +398,7 @@
     "date": "2026-12-06"
    },
    "query": {},
+   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
    "status": "valid"
   },
   {
@@ -412,6 +417,7 @@
    "query": {
     "parent": "ES-RI"
    },
+   "source": "https://www.iso.org/obp/ui/#iso:code:3166:ES",
    "status": "valid"
   },
   {
@@ -429,6 +435,7 @@
    "query": {
     "parent": "52"
    },
+   "source": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm",
    "status": "valid"
   },
   {
@@ -555,6 +562,7 @@
    "query": {
     "level": "autonomous_community"
    },
+   "source": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm",
    "status": "valid"
   },
   {
@@ -567,6 +575,7 @@
     "level": "municipality",
     "parent": "ES-MD"
    },
+   "source": "https://www.iso.org/obp/ui/#iso:code:3166:ES",
    "status": "valid"
   }
  ]

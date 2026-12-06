@@ -9,8 +9,10 @@ info:
     processed at all.
 
     Countries are ISO 3166-1 alpha-2 codes. The reference data are data packages released apart from the code
-    (gear.yaml data): administrative divisions and postal codes are split by country, so a deployment installs the
-    countries it uses; an operation on a country whose package is not installed fails with gear.data_missing.
+    (gear.yaml data). Administrative divisions are split by country (their licenses differ), so a deployment
+    installs the countries it uses; an operation on a country whose package is not installed fails with
+    gear.data_missing. The postal code formats and the postal codes are each one package for every country they
+    hold; a value of a country they do not hold answers no_country_data.
     Divisions carry their history: each period of a division has its code and name, and a request names the date
     it reads them at (today, UTC, when left out). Addresses are personal data: the Gear does not log the content of
     requests or responses.
@@ -99,7 +101,8 @@ paths:
         expression per country and, for some countries, the prefixes of each first-level subdivision. A value is
         trimmed, upper-cased and its runs of spaces made one before it is matched as a whole. With subdivision (ISO
         3166-2), a code of the right format must also carry that subdivision's prefix where the metadata gives one.
-        A country without postal codes in the metadata answers no_postal_codes for every value.
+        A country without postal codes in the metadata answers no_postal_codes for every value, a country the
+        metadata does not hold no_country_data.
       requestBody:
         required: true
         content:
@@ -124,8 +127,8 @@ paths:
       operationId: lookupPostalCodes
       summary: The places a postal code serves
       description: |
-        From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org), split by
-        country; a snapshot of the latest file, so places carry no dates. Each place has its name and the
+        From the GeoNames postal code files (CC BY 4.0; credit GeoNames, https://www.geonames.org) of the countries
+        the postcodes package holds (CN, ES); a snapshot of the latest files, so places carry no dates. Each place has its name and the
         divisions GeoNames records for it, with GeoNames' own codes: ES gives the autonomous community (ISO 3166-2
         without the country), the province (INE code) and the municipality (INE code); CN only the codes ending in
         00 of each prefecture or county, with names in pinyin and the first four digits of the division code.
@@ -145,7 +148,7 @@ paths:
                 required: [country, version, results]
                 properties:
                   country: {type: string}
-                  version: {type: string, description: Version of the country's postal code package}
+                  version: {type: string, description: Version of the postcodes package}
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/PostalLookupResult'}
@@ -229,7 +232,6 @@ components:
       description: |
         The request could not be processed (RFC 9457). Codes besides those of gearkit (gear.data_missing, 503, not
         retryable: the package of the country is not installed):
-        address.unknown_country (400, not retryable): the Gear has no data for that country in this operation;
         address.unknown_level (400, not retryable): the country has no such level.
       content:
         application/problem+json:
@@ -361,20 +363,21 @@ components:
       properties:
         status:
           type: string
-          enum: [valid, malformed, not_in_subdivision, no_postal_codes]
+          enum: [valid, malformed, not_in_subdivision, no_postal_codes, no_country_data]
           description: |
             valid: the format of the country (and the subdivision's prefix, when asked); malformed: not the format
             of the country; not_in_subdivision: the country's format but not the subdivision's prefix;
-            no_postal_codes: the country has no postal codes.
-        normalized: {type: string, description: The code trimmed, upper-cased and with single spaces; present unless no_postal_codes}
+            no_postal_codes: the country has no postal codes; no_country_data: the postalformat package has no
+            data for the country.
+        normalized: {type: string, description: 'The code trimmed, upper-cased and with single spaces; present unless no_postal_codes or no_country_data'}
     PostalLookupRequest:
       type: object
       required: [country, values]
       properties:
         country:
           type: string
-          enum: [CN, ES]
-          description: ISO 3166-1 alpha-2 code; more countries are added as projects need them
+          pattern: '^[A-Z]{2}$'
+          description: ISO 3166-1 alpha-2 code; the countries of the postcodes package
         values:
           type: array
           minItems: 1
@@ -386,7 +389,8 @@ components:
       properties:
         status:
           type: string
-          enum: [found, unknown]
+          enum: [found, unknown, no_country_data]
+          description: 'found; unknown: the country holds no such code; no_country_data: the postcodes package has no data for the country'
         places:
           type: array
           items: {$ref: '#/components/schemas/PostalPlace'}

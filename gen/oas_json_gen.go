@@ -3325,6 +3325,8 @@ func (s *PostalCheckResultStatus) Decode(d *jx.Decoder) error {
 		*s = PostalCheckResultStatusNotInSubdivision
 	case PostalCheckResultStatusNoPostalCodes:
 		*s = PostalCheckResultStatusNoPostalCodes
+	case PostalCheckResultStatusNoCountryData:
+		*s = PostalCheckResultStatusNoCountryData
 	default:
 		*s = PostalCheckResultStatus(v)
 	}
@@ -3356,7 +3358,7 @@ func (s *PostalLookupRequest) Encode(e *jx.Encoder) {
 func (s *PostalLookupRequest) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("country")
-		s.Country.Encode(e)
+		e.Str(s.Country)
 	}
 	{
 		e.FieldStart("values")
@@ -3385,7 +3387,9 @@ func (s *PostalLookupRequest) Decode(d *jx.Decoder) error {
 		case "country":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.Country.Decode(d); err != nil {
+				v, err := d.Str()
+				s.Country = string(v)
+				if err != nil {
 					return err
 				}
 				return nil
@@ -3464,46 +3468,6 @@ func (s *PostalLookupRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *PostalLookupRequest) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes PostalLookupRequestCountry as json.
-func (s PostalLookupRequestCountry) Encode(e *jx.Encoder) {
-	e.Str(string(s))
-}
-
-// Decode decodes PostalLookupRequestCountry from json.
-func (s *PostalLookupRequestCountry) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode PostalLookupRequestCountry to nil")
-	}
-	v, err := d.StrBytes()
-	if err != nil {
-		return err
-	}
-	// Try to use constant string.
-	switch PostalLookupRequestCountry(v) {
-	case PostalLookupRequestCountryCN:
-		*s = PostalLookupRequestCountryCN
-	case PostalLookupRequestCountryES:
-		*s = PostalLookupRequestCountryES
-	default:
-		*s = PostalLookupRequestCountry(v)
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s PostalLookupRequestCountry) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *PostalLookupRequestCountry) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -3649,6 +3613,8 @@ func (s *PostalLookupResultStatus) Decode(d *jx.Decoder) error {
 		*s = PostalLookupResultStatusFound
 	case PostalLookupResultStatusUnknown:
 		*s = PostalLookupResultStatusUnknown
+	case PostalLookupResultStatusNoCountryData:
+		*s = PostalLookupResultStatusNoCountryData
 	default:
 		*s = PostalLookupResultStatus(v)
 	}

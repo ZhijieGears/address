@@ -9,12 +9,15 @@ import (
 	"io"
 	"maps"
 	"os"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
+
+	"github.com/ZhijieGears/address/ops"
 )
 
 // libaddressinputCommit pins the version of https://github.com/google/libaddressinput whose address metadata is read.
@@ -79,6 +82,11 @@ var postalFormat = build.Recipe{
 		if err := sc.Err(); err != nil {
 			return meta, nil, err
 		}
+		for _, r := range rows {
+			if _, err := regexp.Compile(r.Values["zip"]); err != nil {
+				return meta, nil, fmt.Errorf("countryinfo.txt %s%s: %w", r.Values["country"], r.Values["iso"], err)
+			}
+		}
 		if len(rows) < 240 {
 			return meta, nil, fmt.Errorf("countryinfo.txt: only %d rows read", len(rows))
 		}
@@ -86,10 +94,11 @@ var postalFormat = build.Recipe{
 	},
 }
 
-// PostcodeColumns: a row per postal code; places is a JSON array of the places it serves, each [name, admin1
-// code, admin1 name, admin2 code, admin2 name, admin3 code, admin3 name, latitude, longitude] as GeoNames gives
-// them (https://download.geonames.org/export/zip/readme.txt), in the file's order.
-var PostcodeColumns = []string{"code", "places"}
+// PostcodeColumns: a row per country the package holds (country set) and a row per postal code (code set, as
+// ops.PostcodeKey gives it); places is a JSON array of the places a code serves, each [name, admin1 code, admin1
+// name, admin2 code, admin2 name, admin3 code, admin3 name, latitude, longitude] as GeoNames gives them
+// (https://download.geonames.org/export/zip/readme.txt), in the file's order.
+var PostcodeColumns = []string{"country", "code", "places"}
 
 // postcodeCountries are the countries whose postal code files (https://download.geonames.org/export/zip/) the
 // Gear releases.
@@ -97,9 +106,11 @@ var postcodeCountries = []string{"CN", "ES"}
 
 // postcodes reads the GeoNames postal code files, one per country (https://download.geonames.org/export/zip/, readme.txt:
 // tab-separated country, postal code, place name, admin name1, admin code1, admin name2, admin code2, admin name3,
-// admin code3, latitude, longitude, accuracy; CC BY 4.0). GeoNames keeps only the current codes, so each package is
-// a snapshot.
+// admin code3, latitude, longitude, accuracy; CC BY 4.0). GeoNames keeps only the current codes, so the package is
+// a snapshot. Every country has the same license and the whole table is under 8 MB (CN and ES 2026-12-05: 4.3 MB
+// as two packages), so it is one package (launchpad docs/platform/gears.md section 3.3).
 var postcodes = build.Recipe{
+	License: "CC-BY-4.0", Attribution: "GeoNames (https://www.geonames.org), CC BY 4.0",
 	Snapshot: true,
 	Sources: func(time.Time) map[string]string {
 		out := map[string]string{}
@@ -108,26 +119,19 @@ var postcodes = build.Recipe{
 		}
 		return out
 	},
-	Units: prefixed(datapack.CountryUnit, postcodeCountries),
-	Unit: func(unit string) build.Package {
-		cc := strings.TrimPrefix(unit, datapack.CountryUnit)
-		return build.Package{
-			License: "CC-BY-4.0", Attribution: "GeoNames (https://www.geonames.org), CC BY 4.0", Files: []string{cc + ".zip"},
-			Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
-				meta := datapack.Meta{Columns: PostcodeColumns, Keys: map[string][]string{"code": {"code"}}}
-				rows, err := geonamesPostcodes(sources, cc)
-				return meta, rows, err
-			},
+	Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+		meta := datapack.Meta{Columns: PostcodeColumns, Keys: map[string][]string{"country": {"country"}, "code": {"code"}}}
+		var rows []datapack.Row
+		for _, cc := range postcodeCountries {
+			r, err := geonamesPostcodes(sources, cc)
+			if err != nil {
+				return meta, nil, err
+			}
+			rows = append(rows, datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: map[string]string{"country": cc}})
+			rows = append(rows, r...)
 		}
+		return meta, rows, nil
 	},
-}
-
-func prefixed(prefix string, list []string) []string {
-	out := make([]string, len(list))
-	for i, s := range list {
-		out[i] = prefix + s
-	}
-	return out
 }
 
 func geonamesPostcodes(sources *os.Root, cc string) ([]datapack.Row, error) {
@@ -162,7 +166,7 @@ func geonamesPostcodes(sources *os.Root, cc string) ([]datapack.Row, error) {
 		if err != nil {
 			return nil, err
 		}
-		rows = append(rows, datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: map[string]string{"code": code, "places": string(j)}})
+		rows = append(rows, datapack.Row{From: datapack.OpenFrom, To: datapack.OpenTo, Values: map[string]string{"code": ops.PostcodeKey(cc, code), "places": string(j)}})
 	}
 	return rows, nil
 }

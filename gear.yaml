@@ -20,9 +20,9 @@ config:
       description: >-
         Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE);
         each data package is one unit with what is derived from it: divisions-country-<CC> (with the indexes of
-        listDivisions and parseAddresses), postcodes-country-<CC>, postalformat (with the compiled formats), contacts (the
-        patterns of extractContacts), and identifier (the identifier Gear
-        that extractContacts calls, with its own units).
+        listDivisions and parseAddresses), postcodes, postalformat (a country's format compiles on its first use),
+        contacts (the patterns of extractContacts), and identifier (the identifier Gear that extractContacts calls,
+        with its own units).
 health: /healthz
 models: []
 data:
@@ -50,20 +50,12 @@ data:
     sha256: be9226c753b4862ceb8f68adf53b93eb3a53778dc2c8b45edee387a5a2fbda68
     license: Apache-2.0
     attribution: "Address metadata of Google libaddressinput (https://github.com/google/libaddressinput), Apache License 2.0"
-  - name: postcodes-country-CN
+  - name: postcodes
     format: 1
     version: "2026.12.05"
-    release: https://github.com/ZhijieGears/address/releases/download/data/postcodes/2026.12.05/postcodes-country-CN.gpk
-    size: 320544
-    sha256: 11739520abb01a9024b632d30bf3a515d47c4bda239e914a21b1042027d7e8c6
-    license: CC-BY-4.0
-    attribution: "GeoNames (https://www.geonames.org), CC BY 4.0"
-  - name: postcodes-country-ES
-    format: 1
-    version: "2026.12.05"
-    release: https://github.com/ZhijieGears/address/releases/download/data/postcodes/2026.12.05/postcodes-country-ES.gpk
-    size: 3961946
-    sha256: fd0bd36100b57ccb1134b774eddf27e83b4570e4b36f57f44d3c3fc58680763f
+    release: https://github.com/ZhijieGears/address/releases/download/data/postcodes/2026.12.05/postcodes.gpk
+    size: 4376818
+    sha256: 25dd785555b282941197c1b5db272d81be85628dc13ab11715e6489571d4144e
     license: CC-BY-4.0
     attribution: "GeoNames (https://www.geonames.org), CC BY 4.0"
 provided: []

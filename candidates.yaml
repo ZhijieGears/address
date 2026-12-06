@@ -189,7 +189,7 @@ functions:
         new: none
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       candidates:
-        - {own: true, lang: go, cases: 8/8, uses: [github.com/ZhijieGears/identifier/v3 v3.3.0]}
+        - {own: true, lang: go, cases: 8/8, uses: [github.com/ZhijieGears/identifier/v3 v3.3.1]}
         - {name: pupuk/addr, project: https://github.com/pupuk/addr, version: v0.0.3, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 身份证号, coverage: CN, released: "2022-11-15", commits: 4, license_use: project, deploy: Go 库，进程内，纯 Go，区划表编进程序, vulns: none}, cases: 5/8, note: 带空格的号码（138 0013 8000、+86 138 0013 8000）认不出，还把号码的一段当成姓名；只有姓名与电话、没有地址时认不出姓名}
         - {name: zh-address-parse, project: https://github.com/ldwonday/zh-address-parse, version: 1.3.16, lang: javascript, license: MIT, fit: {extras: none, coverage: CN, released: "2023-03-31", commits: 0, license_use: project, deploy: npm 包，要 Node.js 运行时，经子进程或服务, vulns: none}, why: 与 pupuk/addr 同样按正则认手机号、按内置的区划表拆地址，近一年没有提交；同类里测 Go 的 pupuk/addr}
         - {name: akebe/address-parse, project: https://github.com/akebe/address-parse, version: 1.2.19, lang: javascript, license: MIT, fit: {extras: none, coverage: CN, released: "2021-12-30", commits: 0, license_use: project, deploy: npm 包，要 Node.js 运行时, vulns: none}, why: 同 zh-address-parse，最近一次发布在 2021 年}
@@ -217,7 +217,7 @@ functions:
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       no_reference: 没有拆西班牙语收件信息的库；libpostal 只切地址的标签（不拆姓名与电话），按维护者的决定不装；正确性由用例守住；没有可比的候选，不测
       candidates:
-        - {own: true, lang: go, cases: 5/5, uses: [github.com/ZhijieGears/identifier/v3 v3.3.0]}
+        - {own: true, lang: go, cases: 5/5, uses: [github.com/ZhijieGears/identifier/v3 v3.3.1]}
         - {name: libpostal, project: https://github.com/openvenues/libpostal, version: v1.1.4, lang: c_cpp, license: MIT, fit: {extras: 全世界的地址切分, coverage: 全世界（按 OpenStreetMap 训练）, released: "2025-10-18", commits: 1, license_use: project, deploy: C 库经 cgo 或服务；默认模型 1.8 GB（README），启动时整个载入内存, vulns: none}, why: 只切地址的标签，不拆姓名与电话；模型 1.8 GB，理由同地址解析：西班牙}
         - {name: phonenumbers, project: https://github.com/daviddrysdale/python-phonenumbers, version: 9.0.45, lang: python, license: Apache-2.0, fit: {extras: 全世界的号码计划, coverage: 全世界, released: "2026-12-04", commits: 99, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: PhoneNumberMatcher 只找电话，不拆姓名与地址；电话由 identifier 按同一份号码计划读}
         - {name: presidio, project: https://github.com/microsoft/presidio, version: 2.2.366, lang: python, license: MIT, fit: {extras: 个人信息的识别与脱敏，多语言, coverage: 多语言（西班牙语要 spaCy 的模型）, released: "2026-10-27", commits: 100, license_use: project, deploy: Python，要 spaCy 与西班牙语模型, vulns: none}, why: 靠 spaCy 的模型认姓名，属于以后的人名 Gear；地址还要另配 libpostal 或 deepparse}

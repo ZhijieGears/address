@@ -46,7 +46,7 @@ functions:
         best: {go: [gopostal], rust: [postal], c_cpp: [libpostal], python: [deepparse, pypostal], java: [komoot/photon], javascript: [pelias/parser]}
         new: [deepparse, manxeguin/lexaddr]
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
-      no_reference: 能当参照的都要几 GB 的模型（libpostal 默认模型 1.8 GB，deepparse 要 PyTorch 与预训练模型），且只给标签不给 INE 代码；按维护者的决定不为参照装 libpostal，正确性由用例守住
+      no_reference: 能当参照的库都要几 GB 的模型（libpostal 默认模型 1.8 GB，deepparse 要 PyTorch 与预训练模型），且只给标签不给 INE 代码，不为参照装 libpostal；参照用 Cartociudad 的服务，只拿用例里公开的地址在检查时手工查，不进 CI，不发请求里的数据；没有可比的候选，不测
       candidates:
         - {own: true, lang: go, cases: 18/18}
         - {name: libpostal, project: https://github.com/openvenues/libpostal, version: v1.1.4, lang: c_cpp, license: MIT, fit: {extras: 全世界的地址、街道名的展开与规范化, coverage: 全世界（按 OpenStreetMap 训练）, released: "2025-10-18", commits: 1, license_use: project, deploy: C 库经 cgo 或服务；默认模型 1.8 GB、Senzing 模型 2.2 GB（README），启动时整个载入内存, vulns: none}, why: 模型 1.8 GB 整个载入内存，是这个 Gear 全部数据包（约 5 MB）的几百倍；只切出 road、house_number、city、state 这类标签，不给 INE 代码与有效期，要再按市镇名对一遍 INE 的表——这一步就是我们的实现}
@@ -55,7 +55,7 @@ functions:
         - {name: postal, project: https://github.com/pnordahl/rust-postal, version: 0.2.6, lang: rust, license: MIT, fit: {extras: 同 libpostal, coverage: 同 libpostal, released: "2023-09-26", commits: 0, license_use: project, deploy: libpostal 的 Rust 绑定，带同样的 1.8 GB 模型, vulns: none}, why: libpostal 的绑定，理由同 libpostal}
         - {name: deepparse, project: https://github.com/GRAAL-Research/deepparse, version: 1.0.0, lang: python, license: MIT, fit: {extras: 多国地址的神经网络切分，可再训练, coverage: 训练集里的二十几个国家，含西班牙, released: "2026-11-02", commits: 126, license_use: project, deploy: Python 包，要 PyTorch 与预训练模型，经子进程或服务, vulns: none}, why: 要 PyTorch 与几百 MB 的模型，只切出街道、门牌、市镇、邮编这类标签，不给 INE 代码；市镇还要再对一遍 INE 的表}
         - {name: usaddress, project: https://github.com/datamade/usaddress, version: 0.5.16, lang: python, license: MIT, fit: {extras: 美国地址的条件随机场切分, coverage: US, released: "2025-08-07", commits: 0, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: 只做美国地址}
-        - {name: Cartociudad, project: https://github.com/IDEESpain/Cartociudad, version: v1.1.0, lang: javascript, license: EUPL-1.2, fit: {extras: 坐标、门牌级的地理编码, coverage: ES（IGN 的官方地址库）, released: "2026-11-19", commits: 6, license_use: project, deploy: 官方的 REST 服务，自建要 PostGIS 与 Cartociudad 的数据, vulns: none}, why: 西班牙官方的地理编码服务（IGN），是最权威的参照，但只能经网络调用或自建数据库；地址是个人信息，正式请求不能发出去。只用公开的用例做参照可以考虑，要不要用交给维护者}
+        - {name: Cartociudad, project: https://github.com/IDEESpain/Cartociudad, version: v1.1.0, lang: javascript, license: EUPL-1.2, fit: {extras: 坐标、门牌级的地理编码, coverage: ES（IGN 的官方地址库）, released: "2026-11-19", commits: 6, license_use: project, deploy: 官方的 REST 服务，自建要 PostGIS 与 Cartociudad 的数据, vulns: none}, why: 西班牙官方的地理编码服务（IGN），只能经网络调用或自建数据库，不能放进 Gear；作参照，只拿用例里公开的地址在检查时手工查，不进 CI，不发请求里的数据}
         - {name: pelias/parser, project: https://github.com/pelias/parser, version: v5.0.0, lang: javascript, license: MIT, fit: {extras: 多国地址的规则切分, coverage: 全世界, released: "2026-09-18", commits: 8, license_use: project, deploy: npm 包，要 Node.js, vulns: none}, why: 只切出街道、门牌、地点这类标签，不给 INE 代码；要 Node.js}
         - {name: manxeguin/lexaddr, project: https://github.com/manxeguin/lexaddr, lang: javascript, license: NOASSERTION, fit: {extras: 约 34 KB 的字节级模型, coverage: ES, released: none, commits: 20, license_use: none, deploy: TypeScript, vulns: none}, why: 许可证 GitHub 认不出（NOASSERTION），没有发布；只给标签}
         - {name: cartoway/addok-spain, project: https://github.com/cartoway/addok-spain, lang: python, license: MIT, fit: {extras: addok 地理编码器的西班牙插件, coverage: ES, released: none, commits: 0, license_use: project, deploy: 要 addok 与 Redis, vulns: none}, why: addok 的插件，要 Redis 与地址库；近一年没有提交}
@@ -215,7 +215,7 @@ functions:
         best: {go: none, rust: none, c_cpp: [libpostal], python: [phonenumbers, presidio], java: none, javascript: none}
         new: none
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
-      no_reference: 没有拆西班牙语收件信息的库；libpostal 只切地址的标签（不拆姓名与电话），按维护者的决定不装；正确性由用例守住
+      no_reference: 没有拆西班牙语收件信息的库；libpostal 只切地址的标签（不拆姓名与电话），按维护者的决定不装；正确性由用例守住；没有可比的候选，不测
       candidates:
         - {own: true, lang: go, cases: 5/5, uses: [github.com/ZhijieGears/identifier/v3 v3.3.0]}
         - {name: libpostal, project: https://github.com/openvenues/libpostal, version: v1.1.4, lang: c_cpp, license: MIT, fit: {extras: 全世界的地址切分, coverage: 全世界（按 OpenStreetMap 训练）, released: "2025-10-18", commits: 1, license_use: project, deploy: C 库经 cgo 或服务；默认模型 1.8 GB（README），启动时整个载入内存, vulns: none}, why: 只切地址的标签，不拆姓名与电话；模型 1.8 GB，理由同地址解析：西班牙}

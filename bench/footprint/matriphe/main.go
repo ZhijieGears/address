@@ -1,27 +1,8 @@
 package main
 
 import (
-	"strings"
-
-	"github.com/matriphe/postcode"
-
-	"github.com/ZhijieGears/devkit/go/bench"
-
-	"github.com/ZhijieGears/address/bench/cases"
+	"github.com/ZhijieGears/address/bench/adapt/matriphe"
+	"github.com/ZhijieGears/address/bench/footprint/measure"
 )
 
-func main() {
-	rules := map[string]*postcode.Postcode{}
-	bench.Footprint(func() []map[string]any { return cases.MustRead("checkPostalCodes.json", "") }, func(c map[string]any) {
-		cc := cases.Param(c, "country")
-		p, ok := rules[cc]
-		if !ok {
-			var err error
-			if p, err = postcode.In(cc); err != nil {
-				return
-			}
-			rules[cc] = p
-		}
-		p.IsValid(strings.ToUpper(cases.Value(c)))
-	})
-}
+func main() { measure.Run("邮政编码的格式", matriphe.Prepare, matriphe.Run) }

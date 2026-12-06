@@ -30,6 +30,7 @@
 
 - 中国暂时停在 2023 年年底：民政部网站上 2024 年以后的县以上代码不再是网页，只在“全国行政区划信息查询平台”（dmfw.mca.gov.cn）的接口 `xzqh/getVersionList`、`xzqh/getCodeList` 里；从本机取时 CDN 回 502，再取被工具的权限拦下，等能取到时再加，此前 2024 年以后变更的区划按 2023 年年底的样子回答；2020 年以前的表网址也不在网站上。
 - 中国的后继不记：民政部的表只给每年的代码，不说撤销的区划并进了哪里（下城区撤销，没有写并进拱墅区）。
+- 以上两条在 v0.1.0 之后一起补：中国的来源改成 `yescallop/areacodes`（CC0，1981 年以来每年的县以上代码与新旧代码的对应，2024 年以后来自民政部的新表与 dmfw 接口），构建时与民政部每年的表逐条核对，有不一致就构建失败。
 - 中国的乡镇与村（国家统计局的统计用区划代码）没有：统计局的网页取不到（404）。
 
 ## 邮政编码
@@ -79,15 +80,16 @@ identifier 用它自己的数据包 `phonemeta`，与这个 Gear 的包装在同
 
 ## 候选与选择
 
-用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）：每个候选一次处理一个用例，自己的实现也经 `Gear` 的操作一次一个值；常驻内存由 `bench/footprint/` 里每个候选单独的程序量，自己的实现按需加载，所以只算这个部分用到的包。别的语言按原生方式量的候选列在 `bench/native.yaml`（jionlp，`bench/native/`）。
+用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。`bench/` 是单独的模块，候选库不进这个 Gear 的依赖：每个部分的用例在 `bench/cases`，每个候选怎样调在 `bench/adapt/<候选>`（`Prepare` 把用例变成它的输入，在计时之外；计时的只有 `Run`，一次处理一个用例，自己的实现也经 `Gear` 的操作一次一个值），部分与比较的办法在 [`bench/compare/`](bench/compare/)；常驻内存由 `bench/footprint/` 里每个候选单独的程序量，自己的实现按需加载，所以只算这个部分用到的包。别的语言按原生方式量的候选列在 `bench/native.yaml`（jionlp，`bench/native/`）。
 
 还没有读数，每个部分的候选、用例通过数与没测的理由见 `candidates.yaml`。到目前的结论：
 
 - 行政区划：中国比 `issue9/cnregion`（统计局 2009–2023 年的表，没有 ISO 3166-2，载入后常驻约 370 MB），用例 9/11；按代码查名称的库（`jimyag/cn-idcard-area` 等）不给状态与有效期，不测。数据集 `yescallop/areacodes`（CC0）的 2020–2023 年与这里的数据逐条一致，只多出民政部表里没印代码的西沙区、南沙区；它还有 1981–2019、2024、2025 年与新旧代码的对应。西班牙没有带 INE 代码与历史的库。两国的 ISO 3166-2 与 pycountry 26.2.16 全部对得上（中国 34 个、西班牙 69 个）。
 - 邮政编码的格式：比 `Boostport/address`（14/15，每次校验重新编译正则）、`bojanz/address`（13/15，没有一级行政区的前缀）与 `matriphe/postcode`（14/15，没有一级行政区的前缀）。
 - 邮政编码查询：比 `TerraTech/zipcodes`（4/4，读同一份 GeoNames 文件，整个文件读进内存）；pgeocode 用同一份 GeoNames，西班牙的查得到与查不到一致，它不认中国。
-- 地址解析：中国比 `pupuk/addr`（7/15）、`ChrisMuir/address-parse-china`（11/15，只给省、市、县，不给详细地址）与 jionlp（9/15，Python）；西班牙能用的都是 libpostal 一类的模型（默认模型 1.8 GB 载入内存），只给标签不给 INE 代码，不装，没有参照，正确性由用例守住。
+- 地址解析：中国比 `pupuk/addr`（7/15）、`ChrisMuir/address-parse-china`（11/15，只给省、市、县，不给详细地址）与 jionlp（9/15，Python）；西班牙能用的库都是 libpostal 一类的模型（默认模型 1.8 GB 载入内存），只给标签不给 INE 代码，不装；参照用西班牙官方的地理编码服务 Cartociudad，只拿用例里公开的地址在检查时手工查，不进 CI，不发请求里的数据。
 - 拆出姓名、电话、地址：中国比 `pupuk/addr`（5/8：带空格的号码认不出，只有姓名与电话时认不出姓名）；西班牙没有拆收件信息的库，没有参照。
+- 只有自己的实现的部分（行政区划：西班牙、地址解析：西班牙、拆出姓名、电话、地址：西班牙）没有可比的候选，不测。
 
 ## 版本
 

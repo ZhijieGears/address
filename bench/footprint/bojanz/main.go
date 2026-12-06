@@ -1,17 +1,8 @@
 package main
 
 import (
-	"strings"
-
-	"github.com/bojanz/address"
-
-	"github.com/ZhijieGears/devkit/go/bench"
-
-	"github.com/ZhijieGears/address/bench/cases"
+	"github.com/ZhijieGears/address/bench/adapt/bojanz"
+	"github.com/ZhijieGears/address/bench/footprint/measure"
 )
 
-func main() {
-	bench.Footprint(func() []map[string]any { return cases.MustRead("checkPostalCodes.json", "") }, func(c map[string]any) {
-		address.GetFormat(cases.Param(c, "country")).CheckPostalCode(strings.ToUpper(cases.Value(c)))
-	})
-}
+func main() { measure.Run("邮政编码的格式", bojanz.Prepare, bojanz.Run) }

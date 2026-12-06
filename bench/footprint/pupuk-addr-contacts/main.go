@@ -1,13 +1,10 @@
 package main
 
 import (
-	"github.com/pupuk/addr"
-
-	"github.com/ZhijieGears/devkit/go/bench"
-
-	"github.com/ZhijieGears/address/bench/cases"
+	"github.com/ZhijieGears/address/bench/adapt/pupukcontacts"
+	"github.com/ZhijieGears/address/bench/footprint/measure"
 )
 
 func main() {
-	bench.Footprint(func() []map[string]any { return cases.MustRead("extractContacts.json", "CN") }, func(c map[string]any) { addr.Smart(cases.Value(c)) })
+	measure.Run("拆出姓名、电话、地址：中国", pupukcontacts.Prepare, pupukcontacts.Run)
 }

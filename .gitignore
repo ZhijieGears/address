@@ -1,2 +1,4 @@
 # go test -cpuprofile and -c leave the test binary here; it must not be committed.
 *.test
+# Python writes bench/native/__pycache__ when the native commands import harness.py.
+__pycache__/

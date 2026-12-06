@@ -1,13 +1,8 @@
 package main
 
 import (
-	"github.com/pupuk/addr"
-
-	"github.com/ZhijieGears/devkit/go/bench"
-
-	"github.com/ZhijieGears/address/bench/cases"
+	"github.com/ZhijieGears/address/bench/adapt/pupukparse"
+	"github.com/ZhijieGears/address/bench/footprint/measure"
 )
 
-func main() {
-	bench.Footprint(func() []map[string]any { return cases.MustRead("parseAddresses.json", "CN") }, func(c map[string]any) { addr.Smart(cases.Value(c)) })
-}
+func main() { measure.Run("地址解析：中国", pupukparse.Prepare, pupukparse.Run) }

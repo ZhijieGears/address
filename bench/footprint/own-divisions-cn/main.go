@@ -1,12 +1,8 @@
 package main
 
 import (
-	"github.com/ZhijieGears/devkit/go/bench"
-
-	"github.com/ZhijieGears/address/bench/cases"
-	"github.com/ZhijieGears/address/bench/own"
+	"github.com/ZhijieGears/address/bench/adapt/owndivisions"
+	"github.com/ZhijieGears/address/bench/footprint/measure"
 )
 
-func main() {
-	bench.Footprint(func() []map[string]any { return cases.MustRead("lookupDivisions.json", "CN") }, func(c map[string]any) { own.LookupDivision(c) })
-}
+func main() { measure.Run("行政区划：中国", owndivisions.Prepare, owndivisions.Run) }

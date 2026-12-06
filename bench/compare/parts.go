@@ -1,13 +1,27 @@
 package compare
 
 import (
-	"encoding/json"
 	"fmt"
-	"os"
-	"path/filepath"
-	"reflect"
 	"slices"
 	"strings"
+
+	"github.com/ZhijieGears/devkit/go/bench"
+
+	"github.com/ZhijieGears/address/bench/adapt/bojanz"
+	"github.com/ZhijieGears/address/bench/adapt/boostport"
+	"github.com/ZhijieGears/address/bench/adapt/chrismuir"
+	"github.com/ZhijieGears/address/bench/adapt/cnregion"
+	"github.com/ZhijieGears/address/bench/adapt/matriphe"
+	"github.com/ZhijieGears/address/bench/adapt/owncontacts"
+	"github.com/ZhijieGears/address/bench/adapt/owndivisions"
+	"github.com/ZhijieGears/address/bench/adapt/ownparse"
+	"github.com/ZhijieGears/address/bench/adapt/ownpostalformat"
+	"github.com/ZhijieGears/address/bench/adapt/ownpostcodes"
+	"github.com/ZhijieGears/address/bench/adapt/pupukcontacts"
+	"github.com/ZhijieGears/address/bench/adapt/pupukparse"
+	"github.com/ZhijieGears/address/bench/adapt/terratech"
+	"github.com/ZhijieGears/address/bench/cases"
+	"github.com/ZhijieGears/address/internal/casejson"
 )
 
 const Own = "自己写"
@@ -15,21 +29,82 @@ const Own = "自己写"
 type Candidate struct {
 	Name      string
 	Footprint string
-	Run       func(c map[string]any) any
+	Prepare   func(c map[string]any) any
+	Run       func(in any) any
 	Same      bool
+}
+
+func (c Candidate) Input(k map[string]any) any {
+	if c.Prepare == nil {
+		return k
+	}
+	return c.Prepare(k)
 }
 
 type Part struct {
 	Name       string
-	File       string
-	Select     func(c map[string]any) bool
 	Input      []string
 	Candidates []Candidate
-	Generate   func() []map[string]any
 	Check      func(got any, k map[string]any) bool
 }
 
-var Parts = parts()
+var Parts = []Part{
+	{
+		Name: "行政区划：中国", Input: []string{"value"},
+		Candidates: []Candidate{
+			{Name: Own, Footprint: "own-divisions-cn", Prepare: owndivisions.Prepare, Run: owndivisions.Run},
+			{Name: "issue9/cnregion", Footprint: "cnregion", Prepare: cnregion.Prepare, Run: cnregion.Run, Same: true},
+		},
+		Check: lookupCheck,
+	},
+	{
+		Name: "行政区划：西班牙", Input: []string{"value"},
+		Candidates: []Candidate{{Name: Own, Footprint: "own-divisions-es", Prepare: owndivisions.Prepare, Run: owndivisions.Run}},
+	},
+	{
+		Name: "邮政编码的格式", Input: []string{"value"},
+		Candidates: []Candidate{
+			{Name: Own, Footprint: "own-postalformat", Prepare: ownpostalformat.Prepare, Run: ownpostalformat.Run},
+			{Name: "Boostport/address", Footprint: "boostport", Prepare: boostport.Prepare, Run: boostport.Run, Same: true},
+			{Name: "bojanz/address", Footprint: "bojanz", Prepare: bojanz.Prepare, Run: bojanz.Run, Same: true},
+			{Name: "matriphe/postcode", Footprint: "matriphe", Prepare: matriphe.Prepare, Run: matriphe.Run, Same: true},
+		},
+		Check: postalCheck,
+	},
+	{
+		Name: "邮政编码查询", Input: []string{"value"},
+		Candidates: []Candidate{
+			{Name: Own, Footprint: "own-postcodes", Prepare: ownpostcodes.Prepare, Run: ownpostcodes.Run},
+			{Name: "TerraTech/zipcodes", Footprint: "terratech", Prepare: terratech.Prepare, Run: terratech.Run, Same: true},
+		},
+		Check: postcodeCheck,
+	},
+	{
+		Name: "地址解析：中国", Input: []string{"value"},
+		Candidates: []Candidate{
+			{Name: Own, Footprint: "own-parse-cn", Prepare: ownparse.Prepare, Run: ownparse.Run},
+			{Name: "pupuk/addr", Footprint: "pupuk-addr", Prepare: pupukparse.Prepare, Run: pupukparse.Run, Same: true},
+			{Name: "ChrisMuir/address-parse-china", Footprint: "chrismuir", Prepare: chrismuir.Prepare, Run: chrismuir.Run, Same: true},
+		},
+		Check: cnParseCheck,
+	},
+	{
+		Name: "地址解析：西班牙", Input: []string{"value"},
+		Candidates: []Candidate{{Name: Own, Footprint: "own-parse-es", Prepare: ownparse.Prepare, Run: ownparse.Run}},
+	},
+	{
+		Name: "拆出姓名、电话、地址：中国", Input: []string{"value"},
+		Candidates: []Candidate{
+			{Name: Own, Footprint: "own-contacts-cn", Prepare: owncontacts.Prepare, Run: owncontacts.Run},
+			{Name: "pupuk/addr", Footprint: "pupuk-addr-contacts", Prepare: pupukcontacts.Prepare, Run: pupukcontacts.Run, Same: true},
+		},
+		Check: contactCheck,
+	},
+	{
+		Name: "拆出姓名、电话、地址：西班牙", Input: []string{"value"},
+		Candidates: []Candidate{{Name: Own, Footprint: "own-contacts-es", Prepare: owncontacts.Prepare, Run: owncontacts.Run}},
+	},
+}
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {
@@ -51,47 +126,34 @@ func (p Part) OwnIndex() int {
 }
 
 func (p Part) Cases(root string) ([]map[string]any, error) {
-	b, err := os.ReadFile(filepath.Join(root, "tests", "cases", p.File))
+	src, err := cases.Of(p.Name)
 	if err != nil {
 		return nil, err
 	}
-	var f struct {
-		Cases []map[string]any `json:"cases"`
-	}
-	if err := json.Unmarshal(b, &f); err != nil {
-		return nil, fmt.Errorf("%s: %w", p.File, err)
-	}
-	var out []map[string]any
-	for _, c := range f.Cases {
-		if p.Select == nil || p.Select(c) {
-			out = append(out, c)
-		}
-	}
-	if len(out) == 0 {
-		return nil, fmt.Errorf("%s: no cases in %s", p.Name, p.File)
-	}
-	if p.Generate != nil {
-		out = append(out, p.Generate()...)
-	}
-	return out, nil
+	return src.Read(p.Name, root)
 }
 
-func (p Part) Passes(c Candidate, k map[string]any) (pass bool) {
+func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
+	out := make([]bench.Candidate, len(p.Candidates))
+	for i, c := range p.Candidates {
+		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+		for j, k := range cs {
+			in := c.Input(k)
+			out[i].Calls[j] = func() { c.Run(in) }
+			out[i].Pass[j] = p.Passes(c, in, k)
+		}
+	}
+	return out
+}
+
+func (p Part) Passes(c Candidate, in any, k map[string]any) (pass bool) {
 	defer func() {
 		if recover() != nil {
 			pass = false
 		}
 	}()
 	if p.Check != nil {
-		return p.Check(c.Run(k), k)
-	}
-	b, err := json.Marshal(c.Run(k))
-	if err != nil {
-		return false
-	}
-	var got any
-	if err := json.Unmarshal(b, &got); err != nil {
-		return false
+		return p.Check(c.Run(in), k)
 	}
 	want := map[string]any{}
 	for f, v := range k {
@@ -99,5 +161,5 @@ func (p Part) Passes(c Candidate, k map[string]any) (pass bool) {
 			want[f] = v
 		}
 	}
-	return reflect.DeepEqual(got, want)
+	return casejson.Equal(c.Run(in), want)
 }

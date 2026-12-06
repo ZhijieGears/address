@@ -1,15 +1,8 @@
 package main
 
 import (
-	apc "github.com/ChrisMuir/address-parse-china"
-
-	"github.com/ZhijieGears/devkit/go/bench"
-
-	"github.com/ZhijieGears/address/bench/cases"
+	"github.com/ZhijieGears/address/bench/adapt/chrismuir"
+	"github.com/ZhijieGears/address/bench/footprint/measure"
 )
 
-func main() {
-	bench.Footprint(func() []map[string]any { return cases.MustRead("parseAddresses.json", "CN") }, func(c map[string]any) {
-		apc.GeoLocate([]string{cases.Value(c)})
-	})
-}
+func main() { measure.Run("地址解析：中国", chrismuir.Prepare, chrismuir.Run) }

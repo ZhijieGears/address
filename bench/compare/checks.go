@@ -23,15 +23,7 @@ func fields(got any) map[string]any {
 	return m
 }
 
-func exact(got any, k map[string]any) bool {
-	want := map[string]any{}
-	for f, v := range k {
-		if f != "params" && f != "note" && f != "value" {
-			want[f] = v
-		}
-	}
-	return casejson.Equal(got, want)
-}
+func exact(got any, k map[string]any) bool { return casejson.Matches(got, k, []string{"value"}, nil) }
 
 func str(m map[string]any, keys ...string) string {
 	var v any = m

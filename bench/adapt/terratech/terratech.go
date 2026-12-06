@@ -35,7 +35,11 @@ func Prepare(c map[string]any) any {
 
 func Run(a any) any {
 	in, _ := a.(input)
-	l, err := data()[in.country].Lookup(in.code)
+	z, ok := data()[in.country]
+	if !ok {
+		return map[string]any{"status": "no_country_data", "names": []string{}}
+	}
+	l, err := z.Lookup(in.code)
 	if errors.Is(err, zipcodes.ErrZipcodeNotFound) {
 		return map[string]any{"status": "unknown", "names": []string{}}
 	}

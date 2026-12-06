@@ -10,7 +10,7 @@ import (
 )
 
 func Prepare(c map[string]any) any {
-	return &gen.PostalLookupRequest{Country: gen.PostalLookupRequestCountry(cases.Param(c, "country")), Values: []string{cases.Value(c)}}
+	return &gen.PostalLookupRequest{Country: cases.Param(c, "country"), Values: []string{cases.Value(c)}}
 }
 
 func Run(in any) any {

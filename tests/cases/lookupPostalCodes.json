@@ -1,6 +1,6 @@
 {
  "operation": "lookupPostalCodes",
- "note": "GeoNames postal code files ES.zip and CN.zip (data/postcodes/sources): 28300 serves Aranjuez (INE 28013) and El Cortijo De San Isidro; GeoNames' CN file only has codes ending in 00 (its readme), so 100096 is unknown. The package holds the files of CN and ES only (data/postal.go postcodeCountries), so FR has no data although GeoNames offers FR.zip.",
+ "note": "GeoNames postal code files ES.zip and CN.zip (data/postcodes/sources): 28300 serves Aranjuez (INE 28013) and El Cortijo De San Isidro; GeoNames' CN file only has codes ending in 00 (its readme), so 100096 is unknown. The package holds the files of CN and ES only (data/postal.go postcodeCountries), so FR has no data although GeoNames offers FR.zip. A level GeoNames leaves blank in both code and name is left out (230000 has no admin3); one with a code and no name stays (676200 has admin2 code 11288134 without a name).",
  "cases": [
   {
    "note": "ES code serving two places",
@@ -107,6 +107,62 @@
    "source": "https://download.geonames.org/export/zip/",
    "status": "no_country_data",
    "value": "75001"
+  },
+  {
+   "note": "CN code whose county has no admin2 name",
+   "params": {
+    "country": "CN"
+   },
+   "places": [
+    {
+     "name": "Jingdong Yi Autonomous County",
+     "admin": [
+      {
+       "code": "29",
+       "name": "Yunnan"
+      },
+      {
+       "code": "11288134",
+       "name": ""
+      },
+      {
+       "code": "11288134",
+       "name": "Jingdong Yi Autonomous County"
+      }
+     ],
+     "latitude": 25.2366,
+     "longitude": 99.2507
+    }
+   ],
+   "source": "https://download.geonames.org/export/zip/CN.zip",
+   "status": "found",
+   "value": "676200"
+  },
+  {
+   "note": "CN code without admin3",
+   "params": {
+    "country": "CN"
+   },
+   "places": [
+    {
+     "name": "Hefei",
+     "admin": [
+      {
+       "code": "01",
+       "name": "Anhui"
+      },
+      {
+       "code": "3401",
+       "name": "Hefei Shi"
+      }
+     ],
+     "latitude": 31.8639,
+     "longitude": 117.2808
+    }
+   ],
+   "source": "https://download.geonames.org/export/zip/CN.zip",
+   "status": "found",
+   "value": "230000"
   }
  ]
 }

@@ -9,6 +9,7 @@ import (
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/identifier/v3"
 
 	"github.com/ZhijieGears/address"
 	"github.com/ZhijieGears/address/gen"
@@ -25,8 +26,10 @@ var gear = sync.OnceValue(func() *address.Gear {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		panic(err)
 	}
-	if err := datapack.Install(dir, address.Manifest); err != nil {
-		panic(err)
+	for _, m := range [][]byte{address.Manifest, identifier.Manifest} {
+		if err := datapack.Install(dir, m); err != nil {
+			panic(err)
+		}
 	}
 	g, _, err := address.New(dir, gearkit.LoadModes()["lazy"])
 	if err != nil {
@@ -82,6 +85,16 @@ func LookupPostalCode(c map[string]any) *gen.PostalLookupResult {
 
 func ParseAddress(c map[string]any) *gen.ParsedAddress {
 	out, err := gear().ParseAddresses(context.Background(), &gen.ParseRequest{
+		Country: gen.DivisionCountry(cases.Param(c, "country")), Date: date(c), Values: []string{cases.Value(c)},
+	})
+	if err != nil {
+		panic(err)
+	}
+	return &out.Results[0]
+}
+
+func ExtractContact(c map[string]any) *gen.ContactResult {
+	out, err := gear().ExtractContacts(context.Background(), &gen.ContactRequest{
 		Country: gen.DivisionCountry(cases.Param(c, "country")), Date: date(c), Values: []string{cases.Value(c)},
 	})
 	if err != nil {

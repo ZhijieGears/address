@@ -7,6 +7,7 @@ import (
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/identifier/v3"
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
@@ -38,5 +39,10 @@ func installed() (string, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}
-	return dir, datapack.Install(dir, address.Manifest)
+	for _, m := range [][]byte{address.Manifest, identifier.Manifest} {
+		if err := datapack.Install(dir, m); err != nil {
+			return "", err
+		}
+	}
+	return dir, nil
 }

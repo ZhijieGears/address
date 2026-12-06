@@ -61,6 +61,18 @@ func parts() []Part {
 			Check: cnParseCheck,
 		},
 		{
+			Name: "拆出姓名、电话、地址：中国", File: "extractContacts.json", Select: country("CN"), Input: []string{"value"},
+			Candidates: []Candidate{
+				{Name: Own, Footprint: "own-contacts-cn", Run: func(c map[string]any) any { return own.ExtractContact(c) }},
+				{Name: "pupuk/addr", Footprint: "pupuk-addr-contacts", Run: pupukContacts, Same: true},
+			},
+			Check: contactCheck,
+		},
+		{
+			Name: "拆出姓名、电话、地址：西班牙", File: "extractContacts.json", Select: country("ES"), Input: []string{"value"},
+			Candidates: []Candidate{{Name: Own, Footprint: "own-contacts-es", Run: func(c map[string]any) any { return own.ExtractContact(c) }}},
+		},
+		{
 			Name: "地址解析：西班牙", File: "parseAddresses.json", Select: country("ES"), Input: []string{"value"},
 			Candidates: []Candidate{{Name: Own, Footprint: "own-parse-es", Run: parse}},
 		},
@@ -222,17 +234,22 @@ func pupukParse(c map[string]any) any {
 	return map[string]any{"province": a.Province, "city": a.City, "county": a.Region, "street": a.Street}
 }
 
-// cnParseCheck holds the Gear's own results to the whole case, and pupuk/addr to the names of the province, the
-// prefecture and the county and to the detail. pupuk/addr v0.0.3 names a municipality as province by its short name (北京)
-// and as city by its full name, and keeps the county's name at the start of the street, so a name counts if it
-// starts the expected one, a municipality's city is the province, and the county's name is cut from the street.
+// cnParseCheck holds the Gear's own results to the whole case, and pupuk/addr v0.0.3 to the divisions (see
+// pupukDivisions) and to the detail; pupuk/addr keeps the county's name at the start of the street, so it is cut.
 func cnParseCheck(got any, k map[string]any) bool {
 	if _, ok := got.(map[string]any); !ok {
 		return exact(got, k)
 	}
 	g := fields(got)
+	return pupukDivisions(g, k["divisions"]) && strings.TrimPrefix(str(g, "street"), str(g, "county")) == str(k, "detail")
+}
+
+// pupukDivisions compares the province, city and county pupuk/addr v0.0.3 gives with the expected divisions. It
+// names a municipality as province by its short name (北京) and as city by its full name, so a name counts if it
+// starts the expected one and a municipality's city is the province.
+func pupukDivisions(g map[string]any, divisions any) bool {
 	want := map[string]string{}
-	l, _ := k["divisions"].([]any)
+	l, _ := divisions.([]any)
 	for _, d := range l {
 		m, _ := d.(map[string]any)
 		want[str(m, "level")] = str(m, "name")
@@ -242,7 +259,33 @@ func cnParseCheck(got any, k map[string]any) bool {
 		city = want["province"]
 	}
 	same := func(got, want string) bool { return got == want || got != "" && strings.HasPrefix(want, got) }
-	street := strings.TrimPrefix(str(g, "street"), str(g, "county"))
-	return same(str(g, "province"), want["province"]) && same(str(g, "city"), city) && str(g, "county") == want["county"] &&
-		street == str(k, "detail")
+	return same(str(g, "province"), want["province"]) && same(str(g, "city"), city) && str(g, "county") == want["county"]
+}
+
+func pupukContacts(c map[string]any) any {
+	a := addr.Smart(cases.Value(c))
+	return map[string]any{"name": a.Name, "mobile": a.Mobile, "province": a.Province, "city": a.City, "county": a.Region}
+}
+
+// contactCheck holds the Gear's own results to the whole case, and pupuk/addr v0.0.3 to the name, the first
+// telephone number (its digits, the national number with or without the trunk prefix 0) and the divisions; its street keeps parts of the name and labels, so the
+// detail is not compared.
+func contactCheck(got any, k map[string]any) bool {
+	if _, ok := got.(map[string]any); !ok {
+		return exact(got, k)
+	}
+	g := fields(got)
+	phone := ""
+	if l, _ := k["phones"].([]any); len(l) > 0 {
+		m, _ := l[0].(map[string]any)
+		phone = strings.TrimPrefix(str(m, "normalized"), "+86")
+	}
+	parsed, _ := k["parsed"].(map[string]any)
+	mobile := strings.Map(func(r rune) rune {
+		if r < '0' || r > '9' {
+			return -1
+		}
+		return r
+	}, str(g, "mobile"))
+	return str(g, "name") == str(k, "name") && (mobile == phone || mobile == "0"+phone) && pupukDivisions(g, parsed["divisions"])
 }

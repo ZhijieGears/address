@@ -35,9 +35,9 @@
 
 ## 邮政编码
 
-`checkPostalCodes` 按国家查格式：去掉两头的空白、连续的空白并成一个、转大写，给出规范化的写法与 `valid`、`malformed`、`not_in_subdivision`（给了 ISO 3166-2 的一级行政区而前缀不合）或 `no_postal_codes`（这个国家不用邮政编码）。格式来自 Google libaddressinput 的地址元数据，覆盖全世界。
+`checkPostalCodes` 按国家查格式：去掉两头的空白、连续的空白并成一个、转大写，给出规范化的写法与 `valid`、`malformed`、`not_in_subdivision`（给了 ISO 3166-2 的一级行政区而前缀不合）、`no_postal_codes`（这个国家不用邮政编码）或 `no_country_data`（元数据里没有这个国家）。格式来自 Google libaddressinput 的地址元数据，覆盖全世界。
 
-`lookupPostalCodes` 查一个邮政编码服务的地点：名称、各级行政区的代码与名称、坐标，来自 GeoNames 的邮政编码文件。GeoNames 的中国文件只有末两位是 00 的编码（它的 readme），所以中国大多查不到。
+`lookupPostalCodes` 查一个邮政编码服务的地点：名称、各级行政区的代码与名称、坐标，来自 GeoNames 的邮政编码文件，现在有中国与西班牙；别的国家回答 `no_country_data`（没有这个国家的数据）。GeoNames 的中国文件只有末两位是 00 的编码（它的 readme），所以中国大多查不到。
 
 ## 地址解析
 
@@ -61,35 +61,43 @@ identifier 用它自己的数据包 `phonemeta`，与这个 Gear 的包装在同
 
 ## 数据
 
-三张表，都不用模型与基础服务；装了哪些包由部署决定，没装的只让用到它的操作报 `gear.data_missing`（503）。
+三张表，都不用模型与基础服务；装了哪些包由部署决定，没装的只让用到它的操作报 `gear.data_missing`（503）。行政区划按国家拆，因为两国的许可不同；邮政编码的格式与邮政编码各是一个整包（都在 8 MB 以内、各国同一个许可），mmap 打开、在排好序的行上直接查，加载时不为全表建索引：一个国家的格式在第一次用到时编译。
 
 | 表 | 包 | 内容 | 许可 |
 | --- | --- | --- | --- |
 | `divisions` | `divisions-country-CN`、`divisions-country-ES` | 每行是一个区划的一段有效期 | 中国：公有领域（国家机关的文件不受著作权保护，著作权法第五条）；西班牙：CC BY 4.0，署名 INE |
 | `postalformat` | `postalformat` | 每个国家的格式与一级行政区的前缀，快照 | Apache-2.0，libaddressinput（钉在一个提交） |
-| `postcodes` | `postcodes-country-CN`、`postcodes-country-ES` | 每行是一个邮政编码与它服务的地点，快照 | CC BY 4.0，署名 GeoNames |
+| `postcodes` | `postcodes` | 每个国家一行，每个邮政编码一行（它服务的地点），快照；现在有 CN、ES | CC BY 4.0，署名 GeoNames |
 
-加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引、编译好的格式）是一个单位，另加 `contacts`（`extractContacts` 的正则）与 `identifier`（打开 identifier Gear，它的单位由它自己管）；默认在启动时加载，配置的 `lazy` 改成第一次用到时。
+加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引）是一个单位，另加 `contacts`（`extractContacts` 的正则）与 `identifier`（打开 identifier Gear，它的单位由它自己管）；默认在启动时加载，配置的 `lazy` 改成第一次用到时。
 
 更新：在仓库根目录 `go run ./data/build fetch <表> data/<表>/sources` 取来源当天的文件，`go run ./data/build build <表> data/<表>/sources <输出目录>` 构建，`go run ./data/build list <表> <输出目录> https://github.com/ZhijieGears/address gear.yaml` 写进清单，再跑测试。数据包的发布标签是 `data/<表>/<版本>`，版本是最晚的取回日期。两个来源 `fetch` 可能取不到，这时用 `curl` 下载到来源目录，照同样的格式在 `sources.json` 记下文件名、网址、取回日期与 sha256：
 
 - `www.mca.gov.cn` 在有的网络里解析不到：用别的 DNS 查到地址，`curl --resolve www.mca.gov.cn:443:<地址>`。
 - `www.ine.es` 不发 FNMT 的中间证书：把 `http://www.cert.fnmt.es/certs/ACCOMP.crt` 转成 PEM，与系统的根证书合成一份给 `curl --cacert`。
 
-民政部再发新一年的表时，在 `data/divisions.go` 的 `mcaLists` 加上它的网址；INE 发新一年的代码表（1 月 1 日的状态）与上一年的市镇变更时，改 `ineLatestList` 并在来源里加那一年的变更页。
+民政部再发新一年的表时，在 `data/divisions.go` 的 `mcaLists` 加上它的网址；INE 发新一年的代码表（1 月 1 日的状态）与上一年的市镇变更时，改 `ineLatestList` 并在来源里加那一年的变更页。GeoNames 加一个国家时，在 `data/postal.go` 的 `postcodeCountries` 加上它（整个包超过 8 MB 时改成按国家拆）。
+
+跟随的上游与多久对照一次（每部分都是自己的实现，跟随的是数据来源与标准）：
+
+| 部分 | 上游 | 多久对照 |
+| --- | --- | --- |
+| 行政区划、地址解析、拆出姓名电话地址：中国 | 民政部每年的县以上行政区划代码；GB/T 2260、GB/T 3304 | 每年一次，民政部发布上一年的表之后 |
+| 行政区划、地址解析、拆出姓名电话地址：西班牙 | INE 每年 1 月 1 日的市镇代码表与上一年的市镇变更；ISO 3166-2:ES | 每年一次，INE 发布新一年的表之后 |
+| 邮政编码的格式 | libaddressinput 的 `countryinfo.txt`（钉在一个提交） | 每半年一次，对照上游的提交 |
+| 邮政编码查询 | GeoNames 的邮政编码文件 | 每半年一次 |
+| 拆出姓名、电话、地址的电话 | identifier Gear（libphonenumber 的号码计划） | 跟 identifier 的版本 |
 
 ## 候选与选择
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。`bench/` 是单独的模块，候选库不进这个 Gear 的依赖：每个部分的用例在 `bench/cases`，每个候选怎样调在 `bench/adapt/<候选>`（`Prepare` 把用例变成它的输入，在计时之外；计时的只有 `Run`，一次处理一个用例，自己的实现也经 `Gear` 的操作一次一个值），部分与比较的办法在 [`bench/compare/`](bench/compare/)；常驻内存由 `bench/footprint/` 里每个候选单独的程序量，自己的实现按需加载，所以只算这个部分用到的包。别的语言按原生方式量的候选列在 `bench/native.yaml`（jionlp，`bench/native/`）。
 
-还没有读数，每个部分的候选、用例通过数与没测的理由见 `candidates.yaml`。到目前的结论：
+只在至少两个候选通过适配（用例全过、没有硬性缺陷，自己的实现也算一个）时计时（launchpad `docs/platform/gears.md` 2.3 节）。各部分的候选、用例通过数与理由见 `candidates.yaml`，结论：
 
-- 行政区划：中国比 `issue9/cnregion`（统计局 2009–2023 年的表，没有 ISO 3166-2，载入后常驻约 370 MB），用例 9/11；按代码查名称的库（`jimyag/cn-idcard-area` 等）不给状态与有效期，不测。数据集 `yescallop/areacodes`（CC0）的 2020–2023 年与这里的数据逐条一致，只多出民政部表里没印代码的西沙区、南沙区；它还有 1981–2019、2024、2025 年与新旧代码的对应。西班牙没有带 INE 代码与历史的库。两国的 ISO 3166-2 与 pycountry 26.2.16 全部对得上（中国 34 个、西班牙 69 个）。
-- 邮政编码的格式：比 `Boostport/address`（14/15，每次校验重新编译正则）、`bojanz/address`（13/15，没有一级行政区的前缀）与 `matriphe/postcode`（14/15，没有一级行政区的前缀）。
-- 邮政编码查询：比 `TerraTech/zipcodes`（4/4，读同一份 GeoNames 文件，整个文件读进内存）；pgeocode 用同一份 GeoNames，西班牙的查得到与查不到一致，它不认中国。
-- 地址解析：中国比 `pupuk/addr`（7/15）、`ChrisMuir/address-parse-china`（11/15，只给省、市、县，不给详细地址）与 jionlp（9/15，Python）；西班牙能用的库都是 libpostal 一类的模型（默认模型 1.8 GB 载入内存），只给标签不给 INE 代码，不装；参照用西班牙官方的地理编码服务 Cartociudad，只拿用例里公开的地址在检查时手工查，不进 CI，不发请求里的数据。
-- 拆出姓名、电话、地址：中国比 `pupuk/addr`（5/8：带空格的号码认不出，只有姓名与电话时认不出姓名）；西班牙没有拆收件信息的库，没有参照。
-- 只有自己的实现的部分（行政区划：西班牙、地址解析：西班牙、拆出姓名、电话、地址：西班牙）没有可比的候选，不测。
+- 计时的只有邮政编码的格式：`Boostport/address` 加一层适配（没有格式的国家先查它的 `GetCountry`）后用例全过，与自己的实现比；还没有读数。`bojanz/address` 与 `matriphe/postcode` 没有一级行政区的前缀，缺的是数据，不计时。
+- 其余部分都只有自己的实现用例全过，适配已定，不计时，只量加载的读数：现成的库按一个时点的区划表匹配名称，不给民政部或 INE 代码的有效期，不能按日期读（行政区划、地址解析、拆出姓名电话地址）；`TerraTech/zipcodes` 丢掉 GeoNames 第二、三级的行政区（邮政编码查询）；西班牙的地址只有几 GB 的模型一类的库，只给标签不给 INE 代码。
+- 数据集 `yescallop/areacodes`（CC0）的 2020–2023 年与这里从民政部建的数据逐条一致，另有 1981–2019、2024、2025 年与新旧代码的对应，是补中国的缺口的来源（上面“行政区划”一节）。两国的 ISO 3166-2 与 pycountry 26.2.16 全部对得上。
+- 什么时候重看：上游的表更新时（上面的对照周期）跑一遍用例；新出现能按日期读区划、或给 INE 代码的库时，加进候选再比。
 
 ## 版本
 

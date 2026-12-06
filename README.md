@@ -83,10 +83,10 @@ identifier 用它自己的数据包 `phonemeta`，与这个 Gear 的包装在同
 
 还没有读数，每个部分的候选、用例通过数与没测的理由见 `candidates.yaml`。到目前的结论：
 
-- 行政区划：中国比 `issue9/cnregion`（统计局 2009–2023 年的表，没有 ISO 3166-2，载入后常驻约 370 MB），用例 9/11；西班牙没有带 INE 代码与历史的库。两国的 ISO 3166-2 与 pycountry 26.2.16 全部对得上（中国 34 个、西班牙 69 个）。
-- 邮政编码的格式：比 `Boostport/address`（14/15，每次校验重新编译正则）与 `bojanz/address`（13/15，没有一级行政区的前缀），三者都用 libaddressinput 的数据。
-- 邮政编码查询：比的是数据来源；pgeocode 用同一份 GeoNames，西班牙的查得到与查不到一致，它不认中国。
-- 地址解析：中国比 `pupuk/addr`（7/15）与 jionlp（9/15，Python）；西班牙能用的都是 libpostal 一类的模型（默认模型 1.8 GB 载入内存），只给标签不给 INE 代码，不装，没有参照，正确性由用例守住。
+- 行政区划：中国比 `issue9/cnregion`（统计局 2009–2023 年的表，没有 ISO 3166-2，载入后常驻约 370 MB），用例 9/11；按代码查名称的库（`jimyag/cn-idcard-area` 等）不给状态与有效期，不测。数据集 `yescallop/areacodes`（CC0）的 2020–2023 年与这里的数据逐条一致，只多出民政部表里没印代码的西沙区、南沙区；它还有 1981–2019、2024、2025 年与新旧代码的对应。西班牙没有带 INE 代码与历史的库。两国的 ISO 3166-2 与 pycountry 26.2.16 全部对得上（中国 34 个、西班牙 69 个）。
+- 邮政编码的格式：比 `Boostport/address`（14/15，每次校验重新编译正则）、`bojanz/address`（13/15，没有一级行政区的前缀）与 `matriphe/postcode`（14/15，没有一级行政区的前缀）。
+- 邮政编码查询：比 `TerraTech/zipcodes`（4/4，读同一份 GeoNames 文件，整个文件读进内存）；pgeocode 用同一份 GeoNames，西班牙的查得到与查不到一致，它不认中国。
+- 地址解析：中国比 `pupuk/addr`（7/15）、`ChrisMuir/address-parse-china`（11/15，只给省、市、县，不给详细地址）与 jionlp（9/15，Python）；西班牙能用的都是 libpostal 一类的模型（默认模型 1.8 GB 载入内存），只给标签不给 INE 代码，不装，没有参照，正确性由用例守住。
 - 拆出姓名、电话、地址：中国比 `pupuk/addr`（5/8：带空格的号码认不出，只有姓名与电话时认不出姓名）；西班牙没有拆收件信息的库，没有参照。
 
 ## 版本

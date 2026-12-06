@@ -12,8 +12,8 @@ functions:
         standard: none
         complete: [jionlp]
         used: [jionlp, cpca]
-        best: {go: [pupuk/addr], rust: none, c_cpp: [libpostal], python: [jionlp], java: none, javascript: [zh-address-parse]}
-        new: none
+        best: {go: [pupuk/addr, ChrisMuir/address-parse-china], rust: [cpca（Rust）], c_cpp: [libpostal], python: [jionlp], java: [alotuser/smart-parse-address], javascript: [zh-address-parse]}
+        new: [cpca（Rust）, MGeo]
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       candidates:
         - {own: true, lang: go, cases: 15/15}
@@ -23,6 +23,16 @@ functions:
         - {name: zh-address-parse, project: https://github.com/ldwonday/zh-address-parse, version: 1.3.16, lang: javascript, license: MIT, fit: {extras: 同时拆出姓名、电话、邮编, coverage: CN, released: "2023-03-31", commits: 0, license_use: project, deploy: npm 包，要 Node.js 运行时，经子进程或服务, vulns: none}, why: 与 pupuk/addr 同样按内置的区划表与正则拆，近一年没有提交；同类里测 Go 的 pupuk/addr}
         - {name: akebe/address-parse, project: https://github.com/akebe/address-parse, version: 1.2.19, lang: javascript, license: MIT, fit: {extras: 同时拆出姓名、电话、邮编, coverage: CN, released: "2021-12-30", commits: 0, license_use: project, deploy: npm 包，要 Node.js 运行时, vulns: none}, why: 同 zh-address-parse，最近一次发布在 2021 年}
         - {name: libpostal, project: https://github.com/openvenues/libpostal, version: v1.1.4, lang: c_cpp, license: MIT, fit: {extras: 全世界的地址、街道名的展开与规范化, coverage: 全世界（按 OpenStreetMap 训练）, released: "2025-10-18", commits: 1, license_use: project, deploy: C 库经 cgo 或服务；默认模型 1.8 GB（README），启动时整个载入内存, vulns: none}, why: 只把地址切成 state、city、road 这类标签，不给区划代码与有效期，中文地址要再对一遍区划表；模型 1.8 GB 载入内存，是这个 Gear 全部数据包（约 5 MB）的几百倍}
+        - {name: ChrisMuir/address-parse-china, project: https://github.com/ChrisMuir/address-parse-china, version: v0.1.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 省、市、县的统计局代码, coverage: CN, released: "2024-03-25", commits: 14, license_use: project, deploy: Go 库，进程内，纯 Go，区划表（modood 的统计局数据）编进程序, vulns: none}, cases: 11/15, note: 只给省、市、县的简称（广东、深圳、南山），不给详细地址；同名的县取第一个}
+        - {name: cpca-linch, project: https://pypi.org/project/cpca-linch/, version: 0.5.2, lang: python, license: MIT, fit: {extras: 同 cpca, coverage: CN, released: "2026-09-09", commits: 0, license_use: project, deploy: Python 包，要 pandas, vulns: none}, why: cpca 的维护分支，同样按词典匹配；同类里测 jionlp}
+        - {name: cpca（Rust）, project: https://github.com/laofahai/cpca-rs, version: 0.3.0, lang: rust, license: MIT, fit: {extras: 同 cpca, coverage: CN, released: "2026-09-10", commits: 17, license_use: project, deploy: Rust crate, vulns: none}, why: cpca 的 Rust 移植，同样按词典匹配；要 Rust 的交付形态，同类里已测 Go 的两个与 jionlp}
+        - {name: shibing624/addressparser, project: https://github.com/shibing624/addressparser, version: 0.2.4, lang: python, license: MIT, fit: {extras: 地址热力图, coverage: CN, released: "2022-08-08", commits: 0, license_use: project, deploy: Python 包, vulns: none}, why: cpca 的改写，最近一次发布在 2022 年}
+        - {name: alotuser/smart-parse-address, project: https://github.com/alotuser/smart-parse-address, version: 1.8.2, lang: java, license: MIT, fit: {extras: 同时拆出姓名、电话, coverage: CN, released: "2026-12-02", commits: 19, license_use: project, deploy: Java 库，要 JVM, vulns: none}, why: 与 pupuk/addr 同类的正则加区划表；要 JVM，同类里测 Go 的}
+        - {name: KanshanOS/address-parse, project: https://github.com/KanshanOS/address-parse, lang: java, license: Apache-2.0, fit: {extras: 同时拆出姓名、电话, coverage: CN, released: none, commits: 0, license_use: project, deploy: Java 库, vulns: none}, why: 同上，近一年没有提交}
+        - {name: Apex-Origin/cnaddr, project: https://github.com/Apex-Origin/cnaddr, lang: javascript, license: MIT, fit: {extras: 乡镇一级、姓名、手机、身份证、邮编, coverage: CN, released: none, commits: 3, license_use: project, deploy: TypeScript 库，没有发布到 npm, vulns: none}, why: 同类的正则加区划表，没有发布；要 Node.js}
+        - {name: address-smart-parse, project: https://www.npmjs.com/package/address-smart-parse, version: 4.0.3, lang: javascript, license: ISC, fit: {extras: 同时拆出姓名、电话, coverage: CN, released: "2026-07-29", commits: 10, license_use: project, deploy: npm 包，要 Node.js, vulns: none}, why: smartParsePro 的发布版，同类的正则加区划表；要 Node.js}
+        - {name: MGeo, project: https://modelscope.cn/models/iic/mgeo_geographic_elements_tagging_chinese_base, lang: python, license: Apache-2.0, fit: {extras: 地址要素的细粒度标注、地址匹配, coverage: CN, released: none, commits: 0, license_use: project, deploy: ModelScope 模型，要 PyTorch 与推理, vulns: none}, why: 要推理的模型，属于模型类的 Gear；只给要素标签，不给区划代码与有效期}
+        - {name: 阿里云地址标准化, project: https://www.aliyun.com/product/addresspurification, lang: other, fit: {extras: 地址纠错、补全、坐标, coverage: CN, released: none, commits: 0, license_use: none, deploy: 收费的云服务, vulns: none}, why: 收费的云服务，地址是个人信息，要发到外部}
     - part: 地址解析：西班牙
       status: 进行中
       country: ES
@@ -30,11 +40,11 @@ functions:
       note: 一段西班牙地址拆成自治区、省、市镇（INE 的代码与名称，带有效期）、5 位邮政编码、街道类型（按书写的缩写表展开，C/ 读成 Calle）、街道名、门牌号、楼层与门；市镇名可以是 INE 名称的任一写法（双语名的任一半、“Coruña, A”与“A Coruña”、去掉重音），邮政编码的前两位就是省，与写出的省不合时报 postal_code_mismatch。以前或以后的名称读成现在同一个代码的市镇（Palma de Mallorca 读成 Palma）
       refs: [{title: INE Relación de municipios y sus códigos por provincias, url: https://www.ine.es/daco/daco42/codmun/codmunmapa.htm}, {title: INE Variaciones de los municipios de España desde 1842, url: https://www.ine.es/intercensal/}, {title: Correos 邮政编码与省的对应, url: https://www.correos.es/es/es/herramientas/codigos-postales}]
       search:
-        standard: none
+        standard: [Cartociudad]
         complete: [libpostal]
-        used: [libpostal]
-        best: {go: [gopostal], rust: [postal], c_cpp: [libpostal], python: [deepparse, pypostal], java: none, javascript: none}
-        new: [deepparse]
+        used: [libpostal, komoot/photon]
+        best: {go: [gopostal], rust: [postal], c_cpp: [libpostal], python: [deepparse, pypostal], java: [komoot/photon], javascript: [pelias/parser]}
+        new: [deepparse, manxeguin/lexaddr]
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       no_reference: 能当参照的都要几 GB 的模型（libpostal 默认模型 1.8 GB，deepparse 要 PyTorch 与预训练模型），且只给标签不给 INE 代码；按维护者的决定不为参照装 libpostal，正确性由用例守住
       candidates:
@@ -45,6 +55,12 @@ functions:
         - {name: postal, project: https://github.com/pnordahl/rust-postal, version: 0.2.6, lang: rust, license: MIT, fit: {extras: 同 libpostal, coverage: 同 libpostal, released: "2023-09-26", commits: 0, license_use: project, deploy: libpostal 的 Rust 绑定，带同样的 1.8 GB 模型, vulns: none}, why: libpostal 的绑定，理由同 libpostal}
         - {name: deepparse, project: https://github.com/GRAAL-Research/deepparse, version: 1.0.0, lang: python, license: MIT, fit: {extras: 多国地址的神经网络切分，可再训练, coverage: 训练集里的二十几个国家，含西班牙, released: "2026-11-02", commits: 126, license_use: project, deploy: Python 包，要 PyTorch 与预训练模型，经子进程或服务, vulns: none}, why: 要 PyTorch 与几百 MB 的模型，只切出街道、门牌、市镇、邮编这类标签，不给 INE 代码；市镇还要再对一遍 INE 的表}
         - {name: usaddress, project: https://github.com/datamade/usaddress, version: 0.5.16, lang: python, license: MIT, fit: {extras: 美国地址的条件随机场切分, coverage: US, released: "2025-08-07", commits: 0, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: 只做美国地址}
+        - {name: Cartociudad, project: https://github.com/IDEESpain/Cartociudad, version: v1.1.0, lang: javascript, license: EUPL-1.2, fit: {extras: 坐标、门牌级的地理编码, coverage: ES（IGN 的官方地址库）, released: "2026-11-19", commits: 6, license_use: project, deploy: 官方的 REST 服务，自建要 PostGIS 与 Cartociudad 的数据, vulns: none}, why: 西班牙官方的地理编码服务（IGN），是最权威的参照，但只能经网络调用或自建数据库；地址是个人信息，正式请求不能发出去。只用公开的用例做参照可以考虑，要不要用交给维护者}
+        - {name: pelias/parser, project: https://github.com/pelias/parser, version: v5.0.0, lang: javascript, license: MIT, fit: {extras: 多国地址的规则切分, coverage: 全世界, released: "2026-09-18", commits: 8, license_use: project, deploy: npm 包，要 Node.js, vulns: none}, why: 只切出街道、门牌、地点这类标签，不给 INE 代码；要 Node.js}
+        - {name: manxeguin/lexaddr, project: https://github.com/manxeguin/lexaddr, lang: javascript, license: NOASSERTION, fit: {extras: 约 34 KB 的字节级模型, coverage: ES, released: none, commits: 20, license_use: none, deploy: TypeScript, vulns: none}, why: 许可证 GitHub 认不出（NOASSERTION），没有发布；只给标签}
+        - {name: cartoway/addok-spain, project: https://github.com/cartoway/addok-spain, lang: python, license: MIT, fit: {extras: addok 地理编码器的西班牙插件, coverage: ES, released: none, commits: 0, license_use: project, deploy: 要 addok 与 Redis, vulns: none}, why: addok 的插件，要 Redis 与地址库；近一年没有提交}
+        - {name: komoot/photon, project: https://github.com/komoot/photon, version: 1.3.0, lang: java, license: Apache-2.0, fit: {extras: OpenStreetMap 的全文地理编码, coverage: 全世界, released: "2026-08-07", commits: 100, license_use: project, deploy: Java 服务，要 OpenSearch 索引（几十 GB）, vulns: none}, why: 地理编码服务，要大索引；不给 INE 代码}
+        - {name: node-postal, project: https://github.com/openvenues/node-postal, version: 1.3.0, lang: javascript, license: MIT, fit: {extras: 同 libpostal, coverage: 同 libpostal, released: "2025-06-02", commits: 0, license_use: project, deploy: libpostal 的 Node.js 绑定，带同样的 1.8 GB 模型, vulns: none}, why: libpostal 的绑定，理由同 libpostal}
   "各国行政区划代码与历史变更（ISO 3166-2，各国自己的区划码，例如中国的区划码与统计区划）":
     - part: 行政区划：中国
       status: 进行中
@@ -54,10 +70,10 @@ functions:
       refs: [{title: 民政部 中华人民共和国县以上行政区划代码, url: https://www.mca.gov.cn/n156/n186/index.html}, {title: GB/T 2260 中华人民共和国行政区划代码, url: https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=C9C488FD717AFDCD52157F41C3302C6D}, {title: ISO 3166-2:CN, url: https://www.iso.org/obp/ui/#iso:code:3166:CN}, {title: pycountry 26.2.16（核对 ISO 3166-2 的参照）, url: https://pypi.org/project/pycountry/}]
       search:
         standard: none
-        complete: [issue9/cnregion, AreaCity-JsSpider-StatsGov]
-        used: [Administrative-divisions-of-China]
-        best: {go: [issue9/cnregion], rust: none, c_cpp: none, python: [pycountry], java: none, javascript: [Administrative-divisions-of-China]}
-        new: none
+        complete: [yescallop/areacodes, "@cndiv/source-history"]
+        used: [Administrative-divisions-of-China, province-city-china, mumuy/data_location]
+        best: {go: [issue9/cnregion], rust: [yescallop/areacodes], c_cpp: none, python: [lizy14/division-changes], java: none, javascript: ["@cndiv/source-history"]}
+        new: [jimyag/cn-idcard-area]
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       data_sources: [{for: CN, title: 民政部 2020–2023 年中华人民共和国县以上行政区划代码, url: https://www.mca.gov.cn/n156/n186/index.html}]
       candidates:
@@ -67,6 +83,18 @@ functions:
         - {name: ppmoon/gbt2260, project: https://github.com/ppmoon/gbt2260, version: v1.3.2, lang: go, license: MIT, fit: {extras: none, coverage: CN, released: "2020-07-06", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, why: 只有一个年份的 GB/T 2260 表，没有历史，最近一次发布在 2020 年}
         - {name: Administrative-divisions-of-China, project: https://github.com/modood/Administrative-divisions-of-China, version: 2.7.0, lang: javascript, license: WTFPL, fit: {extras: 乡镇与村两级, coverage: CN, released: "2023-09-13", commits: 1, license_use: project, deploy: JSON 与 CSV 数据加一个爬虫, vulns: none}, why: 只是国家统计局一个年份的数据文件，没有历史；作为数据与 cnregion 同源，cnregion 已带历年的版本}
         - {name: AreaCity-JsSpider-StatsGov, project: https://github.com/xiangyuecn/AreaCity-JsSpider-StatsGov, version: 2025.251231.260403, lang: javascript, license: MIT, fit: {extras: 乡镇一级、坐标与边界, coverage: CN, released: "2026-04-03", commits: 1, license_use: project, deploy: CSV 与 JSON 数据加一个爬虫, vulns: none}, why: 一个年份的数据文件（统计局加民政部，再加高德与腾讯地图的数据），没有历史；只当数据来源考虑——它的 2025 年数据混进了地图公司的数据，来源不可核对}
+        - {name: yescallop/areacodes, project: https://github.com/yescallop/areacodes, lang: rust, license: CC0-1.0, roles: [reference], fit: {extras: 1981–2025 年每年的县以上代码与新旧代码对应（后继）, coverage: CN, released: none, commits: 6, license_use: project, deploy: 数据文件（CSV、JSON）加 Rust 的整理工具, vulns: none}, why: 是数据集，不是查询的实现：它的 2020–2023 年与我们从民政部原表建的数据逐条一致（每年约 3210 个代码，名称全同），只多出民政部表里没印代码的 460302 西沙区、460303 南沙区（它的勘误按 2024 年民政部补的代码追加）；它另有 1981–2019、2024、2025 年与后继，2024、2025 年来自民政部的新表与 dmfw 接口。能不能改用它做中国的数据来源交给维护者定}
+        - {name: lizy14/division-changes, project: https://github.com/lizy14/division-changes, lang: python, license: MIT, fit: {extras: 身份证号前 6 位查出生地与现在的对应地, coverage: CN, released: none, commits: 11, license_use: project, deploy: Python 包（从 GitHub 安装），要 Python 运行时, vulns: none}, why: 历史沿革数据只到 2022 年底，县级以上、1984 年起；按身份证号查，不给 ISO 3166-2 与按日期的状态}
+        - {name: "@cndiv/source-history", project: https://github.com/tonyc726/china-administrative-division, version: 0.2.1, lang: javascript, license: MIT, fit: {extras: 五级区划、1980–2026 年、2024 年起按民政部法令推演, coverage: CN, released: "2026-07-04", commits: 100, license_use: project, deploy: npm 包，要 Node.js 与 better-sqlite3，数据先下载成 SQLite, vulns: none}, why: 2024 年起的数据是从 2023 年统计局快照按法令推演加社区补丁，不是民政部公布的表；要 Node.js 与 SQLite，查询经子进程或服务}
+        - {name: jimyag/cn-idcard-area, project: https://github.com/jimyag/cn-idcard-area, version: v0.2.0, lang: go, license: MIT, fit: {extras: 身份证号的地区码, coverage: CN, released: "2026-11-06", commits: 10, license_use: project, deploy: Go 库，进程内，纯 Go，数据嵌进程序, vulns: none}, why: Lookup 只给代码最近一次的省、市、县名称，已撤销的代码也照样给出、不标状态，没有有效期、不能按日期查，也没有 ISO 3166-2；不能回答我们的状态，不测}
+        - {name: bujnlc8/region-cn, project: https://github.com/bujnlc8/region-cn, version: 0.1.12, lang: rust, license: MIT, fit: {extras: none, coverage: CN, released: "2024-09-29", commits: 0, license_use: project, deploy: Rust crate，进程内需 Rust 交付形态, vulns: none}, why: 只按 6 位代码查名称（含已废止的代码），不给状态与有效期；近一年没有提交}
+        - {name: cn/GB2260, project: https://github.com/cn/GB2260, lang: python, license: none, fit: {extras: GB/T 2260 各版本的表, coverage: CN, released: none, commits: 0, license_use: none, deploy: 数据文件, vulns: none}, why: 没有许可证，不能用；最后一次推送在 2023 年}
+        - {name: slightlee/regions-data, project: https://github.com/slightlee/regions-data, version: v1.0.4, lang: python, license: MIT, fit: {extras: 乡镇一级、SQLite 与 JSON, coverage: CN, released: "2026-11-09", commits: 14, license_use: project, deploy: 数据文件, vulns: none}, why: 一个时点的快照（同步于 2026 年 11 月），没有历史}
+        - {name: province-city-china, project: https://github.com/uiwjs/province-city-china, version: 9.0.0, lang: javascript, license: MIT, fit: {extras: 乡镇一级, coverage: CN, released: "2026-10-09", commits: 14, license_use: project, deploy: npm 包的数据文件, vulns: none}, why: 一个时点的快照，没有历史}
+        - {name: mumuy/data_location, project: https://github.com/mumuy/data_location, lang: javascript, license: MIT, fit: {extras: 乡镇一级、联动选择, coverage: CN, released: none, commits: 30, license_use: project, deploy: 数据文件, vulns: none}, why: 一个时点的快照，没有历史}
+        - {name: cn-division, project: https://www.npmjs.com/package/cn-division, version: 2026.0.1, lang: javascript, license: MIT, fit: {extras: none, coverage: CN, released: "2026-09-02", commits: 0, license_use: project, deploy: npm 包, vulns: none}, why: 一个时点的快照，没有历史}
+        - {name: zoningjs, project: https://www.npmjs.com/package/zoningjs, version: 3.2025.0, lang: javascript, license: MIT, fit: {extras: none, coverage: CN, released: "2026-08-16", commits: 0, license_use: project, deploy: npm 包, vulns: none}, why: 一个年份（2025）的快照，没有历史}
+        - {name: "@frg2089/gb-t_2260", project: https://www.npmjs.com/package/@frg2089/gb-t_2260, version: 0.2025.3, lang: javascript, license: MIT AND CC-BY-4.0, fit: {extras: none, coverage: CN, released: "2026-11-13", commits: 0, license_use: project, deploy: npm 包, vulns: none}, why: 一个年份（2025）的快照，没有历史}
     - part: 行政区划：西班牙
       status: 进行中
       country: ES
@@ -75,15 +103,22 @@ functions:
       refs: [{title: INE Relación de municipios y sus códigos por provincias, url: https://www.ine.es/daco/daco42/codmun/codmunmapa.htm}, {title: INE Relación de comunidades autónomas y provincias, url: https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm}, {title: ISO 3166-2:ES, url: https://www.iso.org/obp/ui/#iso:code:3166:ES}, {title: pycountry 26.2.16（核对 ISO 3166-2 的参照）, url: https://pypi.org/project/pycountry/}]
       search:
         standard: none
-        complete: [pycountry]
+        complete: [alertapublica/territorios-es]
         used: [pycountry]
-        best: {go: none, rust: none, c_cpp: none, python: [pycountry], java: none, javascript: none}
-        new: none
+        best: {go: none, rust: none, c_cpp: none, python: [pycountry, alertapublica/territorios-es], java: [futesat/spain-reverse-geocoder-java], javascript: ["@doncicuto/es-municipalities"]}
+        new: [alertapublica/territorios-es]
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       data_sources: [{for: ES, title: INE 2026 年市镇代码表与 2001–2026 年市镇变更, url: https://www.ine.es/daco/daco42/codmun/codmunmapa.htm}]
       candidates:
         - {own: true, lang: go, cases: 12/12}
         - {name: pycountry, project: https://github.com/pycountry/pycountry, version: 26.2.16, lang: python, license: LGPL-2.1-only, roles: [reference], fit: {extras: 全世界的 ISO 3166-2, coverage: 全世界（自治区与省）, released: "2026-02-17", commits: 35, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: 只有 ISO 3166-2 的自治区与省，没有 INE 代码、市镇与历史；拿来核对 ISO 3166-2——它列的西班牙 69 个代码查我们的数据全部 valid、名称对得上（它给西班牙语或当地语的一种写法，INE 给冠词后置的写法与双语名）}
+        - {name: franvillamil/muniSpain, project: https://github.com/franvillamil/muniSpain, lang: r, license: none, fit: {extras: 市镇的合并与拆分换算, coverage: ES, released: none, commits: 0, license_use: none, deploy: R 包, vulns: none}, why: 没有许可证；R，最后一次推送在 2024 年}
+        - {name: rOpenSpain/mapSpain, project: https://github.com/rOpenSpain/mapSpain, version: v1.3.0, lang: r, license: GPL-3.0, fit: {extras: 边界与地图、INE 与 ISO 3166-2 对照, coverage: ES, released: "2026-11-18", commits: 100, license_use: none, deploy: R 包, vulns: none}, why: R 包，GPL-3.0；只有当前的代码与边界，没有市镇历史}
+        - {name: codeforspain/ds-organizacion-administrativa, project: https://github.com/codeforspain/ds-organizacion-administrativa, lang: other, license: none, fit: {extras: none, coverage: ES, released: none, commits: 4, license_use: none, deploy: 数据文件, vulns: none}, why: 没有许可证；一个时点的列表}
+        - {name: alertapublica/territorios-es, project: https://github.com/alertapublica/territorios-es, version: v0.4.0, lang: python, license: MIT, fit: {extras: 岛、司法区、AEMET 区、各语言名称、Catastro 与 NUTS 等编码、市镇首府坐标, coverage: ES, released: "2026-11-12", commits: 100, license_use: project, deploy: Python 与 JavaScript 小库加数据文件，不在 PyPI, vulns: none}, why: 当前的区划与多种编码，没有带日期的市镇变更；更多的编码与语言名称是我们没做的，可作以后加字段时的来源}
+        - {name: futesat/spain-reverse-geocoder-java, project: https://github.com/futesat/spain-reverse-geocoder-java, version: spain-reverse-geocoder-java-1.1.0, lang: java, license: MIT, fit: {extras: 坐标反查市镇, coverage: ES, released: "2026-04-16", commits: 7, license_use: project, deploy: Java 库, vulns: none}, why: 做的是坐标反查，不是按代码查区划}
+        - {name: "@doncicuto/es-municipalities", project: https://www.npmjs.com/package/@doncicuto/es-municipalities, version: 1.0.0, lang: javascript, license: MIT, fit: {extras: none, coverage: ES, released: "2021-03-14", commits: 0, license_use: project, deploy: npm 包, vulns: none}, why: 2021 年的快照，没有历史}
+        - {name: oriolgalceran/codigosINE, project: https://github.com/oriolgalceran/codigosINE, lang: other, license: none, fit: {extras: none, coverage: ES, released: none, commits: 0, license_use: none, deploy: 数据文件, vulns: none}, why: 只是省的 ISO 与 INE 对照，没有许可证；ISO 3166-2 已由 pycountry 核对}
   "各国邮政编码的格式与查询":
     - part: 邮政编码的格式
       status: 进行中
@@ -92,10 +127,10 @@ functions:
       refs: [{title: Google libaddressinput 的 countryinfo.txt, url: https://github.com/google/libaddressinput/blob/master/testdata/countryinfo.txt}, {title: UPU Postal addressing systems, url: https://www.upu.int/en/postal-solutions/programmes-services/addressing-solutions}]
       search:
         standard: [libaddressinput]
-        complete: [libaddressinput]
+        complete: [libaddressinput, commerceguys/addressing]
         used: [postcode-validator]
-        best: {go: [bojanz/address, Boostport/address], rust: none, c_cpp: [libaddressinput], python: [google-i18n-address], java: [libaddressinput], javascript: [postcode-validator]}
-        new: none
+        best: {go: [bojanz/address, Boostport/address, matriphe/postcode], rust: [postcode-validator（Rust）], c_cpp: [libaddressinput], python: [google-i18n-address], java: [libaddressinput], javascript: [postcode-validator]}
+        new: [matriphe/postcode, postal-code-checker]
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       candidates:
         - {own: true, lang: go, cases: 15/15}
@@ -105,6 +140,16 @@ functions:
         - {name: google-i18n-address, project: https://github.com/mirumee/google-i18n-address, version: 3.1.1, lang: python, license: BSD-3-Clause, fit: {extras: 整个地址的校验与格式化, coverage: 全世界（libaddressinput 的数据）, released: "2024-09-04", commits: 0, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: 同一份 libaddressinput 数据的 Python 版本，近一年没有提交；Go 里同样的两个库已在比}
         - {name: postcode-validator, project: https://github.com/melwynfurtado/postcode-validator, version: 3.13.3, lang: javascript, license: MIT, fit: {extras: none, coverage: 两百多个国家, released: "2026-12-05", commits: 113, license_use: project, deploy: npm 包，要 Node.js 运行时，经子进程或服务, vulns: none}, why: 一个国家一个正则、没有行政区的前缀，与我们的做法一样；要 Node.js，对一个正则跨进程不值得}
         - {name: postal-codes-js, project: https://github.com/Cimpress-MCP/postal-codes-js, version: 2.5.2, lang: javascript, license: Apache-2.0, fit: {extras: none, coverage: 两百多个国家, released: "2020-09-24", commits: 0, license_use: project, deploy: npm 包，要 Node.js 运行时, vulns: none}, why: 同 postcode-validator，最近一次发布在 2020 年}
+        - {name: matriphe/postcode, project: https://github.com/matriphe/postcode, version: v0.1.2, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 规范化与显示格式, coverage: 两百多个国家, released: "2026-10-22", commits: 33, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, cases: 14/15, note: 没有一级行政区的前缀}
+        - {name: adrg/postcode, project: https://github.com/adrg/postcode, version: v0.1.0, lang: go, license: MIT, fit: {extras: none, coverage: 不分国家, released: "2020-10-14", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, why: Validate 不收国家，只查通用的字符与长度，答不了按国家的格式}
+        - {name: commerceguys/addressing, project: https://github.com/commerceguys/addressing, version: v2.3.3, lang: other, license: MIT, fit: {extras: 整个地址的校验与格式化、行政区列表, coverage: 全世界（CLDR 与 libaddressinput）, released: "2026-11-17", commits: 58, license_use: project, deploy: PHP 库, vulns: none}, why: PHP；同一份 libaddressinput 数据，Go 里用它的库已在比}
+        - {name: Shopify/worldwide, project: https://github.com/Shopify/worldwide, version: v3.1.0, lang: other, license: NOASSERTION, fit: {extras: 地址字段、格式化、多语言名称, coverage: 全世界, released: "2026-12-01", commits: 100, license_use: none, deploy: Ruby gem, vulns: none}, why: Ruby；许可证 GitHub 认不出（NOASSERTION），没有核对能不能用}
+        - {name: postal-code-checker, project: https://www.npmjs.com/package/postal-code-checker, version: 2.4.0, lang: javascript, license: MIT, fit: {extras: none, coverage: 全世界, released: "2026-12-04", commits: 0, license_use: project, deploy: npm 包，要 Node.js, vulns: none}, why: 一个国家一个正则，与我们的做法一样；要 Node.js，对一个正则跨进程不值得}
+        - {name: postal-code, project: https://github.com/klebs6/klebs-general, version: 0.3.0, lang: rust, license: MIT, fit: {extras: none, coverage: 少数国家, released: "2025-05-20", commits: 0, license_use: project, deploy: Rust crate, vulns: none}, why: 只覆盖少数国家，近一年没有发布}
+        - {name: postcode-validator（Rust）, project: https://github.com/hey-jj/postcode-validator, version: 0.1.0, lang: rust, license: MIT, fit: {extras: none, coverage: 全世界, released: "2026-07-01", commits: 0, license_use: project, deploy: Rust crate, vulns: none}, why: 一个国家一个正则，与我们的做法一样；要 Rust 的交付形态}
+        - {name: tringify/address-atlas, project: https://github.com/tringify/address-atlas, version: v0.1.10, lang: python, license: MIT, fit: {extras: 地址格式、行政区、多语言标签, coverage: 全世界, released: "2026-11-29", commits: 4, license_use: project, deploy: Python 包, vulns: none}, why: 同样来自 libaddressinput 与 CLDR 的数据，Python；Go 里同类已在比}
+        - {name: d4l-data4life/postalcodes, project: https://github.com/d4l-data4life/postalcodes, version: v0.4.6, lang: javascript, license: NOASSERTION, fit: {extras: none, coverage: 全世界, released: "2026-05-13", commits: 30, license_use: none, deploy: npm 包, vulns: none}, why: 许可证 GitHub 认不出（NOASSERTION）；一个国家一个正则}
+        - {name: axlon/laravel-postal-code-validation, project: https://github.com/axlon/laravel-postal-code-validation, version: v3.11.1, lang: other, license: MIT, fit: {extras: Laravel 的校验规则, coverage: 全世界, released: "2026-11-21", commits: 30, license_use: project, deploy: PHP，Laravel, vulns: none}, why: PHP 与 Laravel 的校验规则，格式同样来自 libaddressinput 一类的表}
     - part: 邮政编码查询
       status: 进行中
       data: [postcodes]
@@ -114,13 +159,21 @@ functions:
         standard: none
         complete: [pgeocode]
         used: [pgeocode]
-        best: {go: none, rust: none, c_cpp: none, python: [pgeocode], java: none, javascript: none}
-        new: none
+        best: {go: [TerraTech/zipcodes], rust: none, c_cpp: none, python: [pgeocode], java: none, javascript: ["@tombcato/china-zipcode-data"]}
+        new: [codecruz/spain-postal-codes]
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       data_sources: [{for: CN, title: GeoNames CN.zip, url: https://download.geonames.org/export/zip/CN.zip}, {for: ES, title: GeoNames ES.zip, url: https://download.geonames.org/export/zip/ES.zip}]
       candidates:
         - {own: true, lang: go, cases: 4/4}
         - {name: pgeocode, project: https://github.com/symerio/pgeocode, version: 0.5.0, lang: python, license: BSD-3-Clause, roles: [reference], fit: {extras: 两个邮政编码之间的距离, coverage: GeoNames 里的八十几个国家，不含 CN, released: "2024-04-13", commits: 1, license_use: project, deploy: Python 包，要 Python 运行时与 pandas，运行时从 GeoNames 下载数据, vulns: none}, why: 同一份 GeoNames 数据，一个邮政编码的几个地点并成一个（坐标取平均）；不认 CN。拿来核对西班牙的查得到与查不到：28013、08002、07001 查得到，99999 查不到，与我们的一致}
+        - {name: TerraTech/zipcodes, project: https://github.com/TerraTech/zipcodes, version: v2.1.0, lang: go, license: MIT, roles: [measured, reference], fit: {extras: 两个邮政编码之间的距离、半径内的邮政编码, coverage: GeoNames 的任一国家, released: "2024-09-19", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go，启动时把 GeoNames 的文本文件整个读进 map, vulns: none}, cases: 4/4, note: 只留地点名、一级行政区名与坐标；用 Gear 构建 postcodes 的同一份 GeoNames 文件}
+        - {name: ngrash/geozip, project: https://github.com/ngrash/geozip, version: v0.3.1, lang: go, license: MIT, fit: {extras: 从 GeoNames 下载, coverage: GeoNames, released: "2023-12-21", commits: 0, license_use: project, deploy: Go 库，进程内，纯 Go, vulns: none}, why: 只下载与逐行解析 GeoNames 的文件，没有查询}
+        - {name: midwire/free_zipcode_data, project: https://github.com/midwire/free_zipcode_data, version: v1.2.1, lang: other, license: MIT, fit: {extras: SQLite 与 CSV, coverage: GeoNames 的国家, released: none, commits: 27, license_use: project, deploy: Ruby 的导出工具, vulns: none}, why: 把 GeoNames 导成 SQLite 与 CSV 的 Ruby 工具，不是查询的实现，数据同源}
+        - {name: codecruz/spain-postal-codes, project: https://github.com/codecruz/spain-postal-codes, version: 1.0.1, lang: python, license: MIT, fit: {extras: 邮政编码对应 INE 市镇代码, coverage: ES, released: "2026-11-08", commits: 18, license_use: project, deploy: CSV 加 npm 与 Python 包, vulns: none}, why: 按 INE 数据把邮政编码对到市镇代码；可作西班牙邮政编码与 INE 市镇对应的来源，查询本身只是一张表}
+        - {name: inigoflores/ds-codigos-postales-ine-es, project: https://github.com/inigoflores/ds-codigos-postales-ine-es, lang: other, license: none, fit: {extras: 邮政编码对应 INE 市镇代码, coverage: ES, released: none, commits: 1, license_use: none, deploy: 数据文件, vulns: none}, why: 没有许可证}
+        - {name: gisce/codigospostales, project: https://github.com/gisce/codigospostales, version: 1.0.0, lang: python, license: AGPL-3.0, fit: {extras: 邮政编码对应 INE 代码, coverage: ES, released: "2026-05-28", commits: 6, license_use: blueprint, deploy: Python 生成工具与数据, vulns: none}, why: AGPL-3.0，只能当蓝本}
+        - {name: Abysstutu/china-postcode-offline, project: https://github.com/Abysstutu/china-postcode-offline, lang: javascript, license: MIT, fit: {extras: 中国的邮政编码与地区, coverage: CN, released: none, commits: 3, license_use: project, deploy: 数据文件加 JavaScript, vulns: none}, why: 来源没有写明的中国邮编表，没有发布；GeoNames 的中国文件只有末两位 00 的编码，这类表是补中国的可能来源，来源可靠性要先核对}
+        - {name: "@tombcato/china-zipcode-data", project: https://www.npmjs.com/package/@tombcato/china-zipcode-data, version: 1.0.3, lang: javascript, license: MIT, fit: {extras: 中国的邮政编码与地区, coverage: CN, released: "2026-12-05", commits: 0, license_use: project, deploy: npm 包的数据, vulns: none}, why: 同上，来源要先核对}
   "从一段文字里拆出姓名、电话、地址":
     - part: 拆出姓名、电话、地址：中国
       status: 进行中
@@ -129,10 +182,10 @@ functions:
       note: 一段收件信息里拆出姓名、电话与地址。电话交给 identifier Gear 的 checkPhone（经 needs，按 libphonenumber 的规则）：数字、空格、连字符、点与括号连成的一段，checkPhone 认作有效的就是电话；去掉“收货人”“电话”“地址”这类标签，按空白与标点切开；姓名在人名 Gear 做出来以前是启发式：两到四个汉字、不是区划名、末字不像地址（路、号、园、区……）的第一段；其余各段连起来按地址解析读。比较时 pupuk/addr 只比姓名、第一个电话与省、地、县的名称
       refs: [{title: Google libphonenumber（identifier 的电话规则）, url: https://github.com/google/libphonenumber}, {title: 民政部 中华人民共和国县以上行政区划代码, url: https://www.mca.gov.cn/n156/n186/index.html}]
       search:
-        standard: none
-        complete: [zh-address-parse]
-        used: [zh-address-parse]
-        best: {go: [pupuk/addr], rust: none, c_cpp: none, python: [jionlp], java: none, javascript: [zh-address-parse]}
+        standard: [libphonenumber]
+        complete: [zh-address-parse, address-smart-parse]
+        used: [address-smart-parse, zh-address-parse]
+        best: {go: [pupuk/addr], rust: none, c_cpp: [libphonenumber], python: [jionlp], java: [alotuser/smart-parse-address], javascript: [address-smart-parse]}
         new: none
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       candidates:
@@ -142,6 +195,13 @@ functions:
         - {name: akebe/address-parse, project: https://github.com/akebe/address-parse, version: 1.2.19, lang: javascript, license: MIT, fit: {extras: none, coverage: CN, released: "2021-12-30", commits: 0, license_use: project, deploy: npm 包，要 Node.js 运行时, vulns: none}, why: 同 zh-address-parse，最近一次发布在 2021 年}
         - {name: jionlp, project: https://github.com/dongrixinyu/JioNLP, version: 1.5.33, lang: python, license: Apache-2.0, fit: {extras: 电话号码的归属地与运营商, coverage: CN, released: "2026-11-27", commits: 32, license_use: project, deploy: Python 包，要 Python 运行时，经子进程或服务, vulns: none}, why: 有 extract_phone_number 与 parse_location，没有拆姓名；电话按自己的正则认，不按 libphonenumber 的号码计划}
         - {name: phonenumbers, project: https://github.com/daviddrysdale/python-phonenumbers, version: 9.0.45, lang: python, license: Apache-2.0, fit: {extras: 全世界的号码计划, coverage: 全世界, released: "2026-12-04", commits: 99, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: libphonenumber 的 PhoneNumberMatcher 只找电话，不拆姓名与地址；电话按同一份号码计划由 identifier 读，Go 的 nyaruka/phonenumbers v1.8.1 没有实现 PhoneNumberMatcher（NewPhoneNumberMatcher 是空的）}
+        - {name: smartParsePro, project: https://github.com/wzc570738205/smartParsePro, lang: javascript, license: none, fit: {extras: 街道一级, coverage: CN, released: none, commits: 10, license_use: none, deploy: JavaScript, vulns: none}, why: 没有许可证；发布版是 address-smart-parse}
+        - {name: address-smart-parse, project: https://www.npmjs.com/package/address-smart-parse, version: 4.0.3, lang: javascript, license: ISC, fit: {extras: 街道一级, coverage: CN, released: "2026-07-29", commits: 10, license_use: project, deploy: npm 包，要 Node.js, vulns: none}, why: 与 pupuk/addr 同类的正则加区划表；要 Node.js，同类里测 Go 的}
+        - {name: pupuk/address, project: https://github.com/pupuk/address, lang: other, license: MIT, fit: {extras: 身份证号、座机区号, coverage: CN, released: none, commits: 0, license_use: project, deploy: PHP, vulns: none}, why: pupuk/addr 的 PHP 原版}
+        - {name: alotuser/smart-parse-address, project: https://github.com/alotuser/smart-parse-address, version: 1.8.2, lang: java, license: MIT, fit: {extras: 同时拆出姓名、电话, coverage: CN, released: "2026-12-02", commits: 19, license_use: project, deploy: Java 库，要 JVM, vulns: none}, why: 同类的正则加区划表，要 JVM；同类里测 Go 的}
+        - {name: PaddleNLP UIE, project: https://github.com/PaddlePaddle/PaddleNLP, version: 2.8.1, lang: python, license: Apache-2.0, fit: {extras: 开放域的信息抽取，有快递单的例子, coverage: CN, released: "2024-06-20", commits: 11, license_use: project, deploy: 要 PaddlePaddle 与模型推理, vulns: none}, why: 要推理的模型；姓名识别以后由人名的 Gear 做}
+        - {name: HanLP, project: https://github.com/hankcs/HanLP, version: 2.1.7, lang: python, license: Apache-2.0, fit: {extras: 命名实体识别等全套中文处理, coverage: CN, released: "2026-10-25", commits: 14, license_use: project, deploy: 要 PyTorch 或 TensorFlow 与模型, vulns: none}, why: 要推理的模型；姓名识别以后由人名的 Gear 做}
+        - {name: libphonenumber, project: https://github.com/google/libphonenumber, version: v9.0.45, lang: c_cpp, license: Apache-2.0, fit: {extras: 全世界的号码计划、PhoneNumberMatcher, coverage: 全世界, released: "2026-12-04", commits: 100, license_use: project, deploy: C++ 与 Java 库, vulns: none}, why: 电话的标准实现；号码由 identifier 按它的元数据读（needs），找号码的 PhoneNumberMatcher 在 Go 里没有实现（nyaruka/phonenumbers 的是空的）}
     - part: 拆出姓名、电话、地址：西班牙
       status: 进行中
       country: ES
@@ -149,10 +209,10 @@ functions:
       note: 同中国的做法，按逗号、分号、换行与两边有空格的连字符切开；姓名是启发式：一到五个不含数字的词，每个词大写开头或是 de、del、la、y 这类小词，不是街道、市镇或省的第一段；其余各段用逗号连起来按地址解析读
       refs: [{title: Google libphonenumber（identifier 的电话规则）, url: https://github.com/google/libphonenumber}, {title: INE Relación de municipios y sus códigos por provincias, url: https://www.ine.es/daco/daco42/codmun/codmunmapa.htm}]
       search:
-        standard: none
+        standard: [libphonenumber]
         complete: [libpostal]
-        used: [libpostal]
-        best: {go: none, rust: none, c_cpp: [libpostal], python: [phonenumbers], java: none, javascript: none}
+        used: [libpostal, presidio]
+        best: {go: none, rust: none, c_cpp: [libpostal], python: [phonenumbers, presidio], java: none, javascript: none}
         new: none
         sources: [pkg.go.dev, crates.io, PyPI, npm, Maven Central, GitHub, kb知识库]
       no_reference: 没有拆西班牙语收件信息的库；libpostal 只切地址的标签（不拆姓名与电话），按维护者的决定不装；正确性由用例守住
@@ -160,3 +220,5 @@ functions:
         - {own: true, lang: go, cases: 5/5, uses: [github.com/ZhijieGears/identifier/v3 v3.3.0]}
         - {name: libpostal, project: https://github.com/openvenues/libpostal, version: v1.1.4, lang: c_cpp, license: MIT, fit: {extras: 全世界的地址切分, coverage: 全世界（按 OpenStreetMap 训练）, released: "2025-10-18", commits: 1, license_use: project, deploy: C 库经 cgo 或服务；默认模型 1.8 GB（README），启动时整个载入内存, vulns: none}, why: 只切地址的标签，不拆姓名与电话；模型 1.8 GB，理由同地址解析：西班牙}
         - {name: phonenumbers, project: https://github.com/daviddrysdale/python-phonenumbers, version: 9.0.45, lang: python, license: Apache-2.0, fit: {extras: 全世界的号码计划, coverage: 全世界, released: "2026-12-04", commits: 99, license_use: project, deploy: Python 包，要 Python 运行时, vulns: none}, why: PhoneNumberMatcher 只找电话，不拆姓名与地址；电话由 identifier 按同一份号码计划读}
+        - {name: presidio, project: https://github.com/microsoft/presidio, version: 2.2.366, lang: python, license: MIT, fit: {extras: 个人信息的识别与脱敏，多语言, coverage: 多语言（西班牙语要 spaCy 的模型）, released: "2026-10-27", commits: 100, license_use: project, deploy: Python，要 spaCy 与西班牙语模型, vulns: none}, why: 靠 spaCy 的模型认姓名，属于以后的人名 Gear；地址还要另配 libpostal 或 deepparse}
+        - {name: libphonenumber, project: https://github.com/google/libphonenumber, version: v9.0.45, lang: c_cpp, license: Apache-2.0, fit: {extras: 全世界的号码计划、PhoneNumberMatcher, coverage: 全世界, released: "2026-12-04", commits: 100, license_use: project, deploy: C++ 与 Java 库, vulns: none}, why: 电话由 identifier 按它的元数据读（needs）}

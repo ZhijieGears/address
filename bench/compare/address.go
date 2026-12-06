@@ -10,9 +10,12 @@ import (
 	"time"
 
 	boostport "github.com/Boostport/address"
+	apc "github.com/ChrisMuir/address-parse-china"
+	"github.com/TerraTech/zipcodes/v2"
 	bojanz "github.com/bojanz/address"
 	"github.com/issue9/cnregion/v2"
 	cnregiondata "github.com/issue9/cnregion/v2/data"
+	"github.com/matriphe/postcode"
 	"github.com/pupuk/addr"
 
 	"github.com/ZhijieGears/address/bench/cases"
@@ -45,18 +48,24 @@ func parts() []Part {
 				{Name: Own, Footprint: "own-postalformat", Run: func(c map[string]any) any { return own.CheckPostalCode(c) }},
 				{Name: "Boostport/address", Footprint: "boostport", Run: boostportCheck, Same: true},
 				{Name: "bojanz/address", Footprint: "bojanz", Run: bojanzCheck, Same: true},
+				{Name: "matriphe/postcode", Footprint: "matriphe", Run: matripheCheck, Same: true},
 			},
 			Check: postalCheck,
 		},
 		{
 			Name: "邮政编码查询", File: "lookupPostalCodes.json", Input: []string{"value"},
-			Candidates: []Candidate{{Name: Own, Footprint: "own-postcodes", Run: func(c map[string]any) any { return own.LookupPostalCode(c) }}},
+			Candidates: []Candidate{
+				{Name: Own, Footprint: "own-postcodes", Run: func(c map[string]any) any { return own.LookupPostalCode(c) }},
+				{Name: "TerraTech/zipcodes", Footprint: "terratech", Run: terratechLookup, Same: true},
+			},
+			Check: postcodeCheck,
 		},
 		{
 			Name: "地址解析：中国", File: "parseAddresses.json", Select: country("CN"), Input: []string{"value"},
 			Candidates: []Candidate{
 				{Name: Own, Footprint: "own-parse-cn", Run: parse},
 				{Name: "pupuk/addr", Footprint: "pupuk-addr", Run: pupukParse, Same: true},
+				{Name: "ChrisMuir/address-parse-china", Footprint: "chrismuir", Run: chrisMuirParse, Same: true},
 			},
 			Check: cnParseCheck,
 		},
@@ -234,19 +243,24 @@ func pupukParse(c map[string]any) any {
 	return map[string]any{"province": a.Province, "city": a.City, "county": a.Region, "street": a.Street}
 }
 
-// cnParseCheck holds the Gear's own results to the whole case, and pupuk/addr v0.0.3 to the divisions (see
-// pupukDivisions) and to the detail; pupuk/addr keeps the county's name at the start of the street, so it is cut.
+// cnParseCheck holds the Gear's own results to the whole case, pupuk/addr v0.0.3 to the divisions (see
+// pupukDivisions) and to the detail (it keeps the county's name at the start of the street, so it is cut), and
+// ChrisMuir/address-parse-china v0.1.0, which gives no detail, to the divisions only.
 func cnParseCheck(got any, k map[string]any) bool {
 	if _, ok := got.(map[string]any); !ok {
 		return exact(got, k)
 	}
 	g := fields(got)
+	if _, ok := g["street"]; !ok {
+		return pupukDivisions(g, k["divisions"])
+	}
 	return pupukDivisions(g, k["divisions"]) && strings.TrimPrefix(str(g, "street"), str(g, "county")) == str(k, "detail")
 }
 
-// pupukDivisions compares the province, city and county pupuk/addr v0.0.3 gives with the expected divisions. It
-// names a municipality as province by its short name (北京) and as city by its full name, so a name counts if it
-// starts the expected one and a municipality's city is the province.
+// pupukDivisions compares the province, city and county pupuk/addr v0.0.3 or ChrisMuir/address-parse-china v0.1.0
+// gives with the expected divisions. They name divisions by short names (北京, 深圳, 南山) and a municipality's city
+// by its full name or as 辖区 (from 市辖区 of the National Bureau of Statistics' tables), so a name counts if it starts
+// the expected one, and a municipality's city is the province or 辖区.
 func pupukDivisions(g map[string]any, divisions any) bool {
 	want := map[string]string{}
 	l, _ := divisions.([]any)
@@ -259,7 +273,8 @@ func pupukDivisions(g map[string]any, divisions any) bool {
 		city = want["province"]
 	}
 	same := func(got, want string) bool { return got == want || got != "" && strings.HasPrefix(want, got) }
-	return same(str(g, "province"), want["province"]) && same(str(g, "city"), city) && str(g, "county") == want["county"]
+	municipality := want["prefecture"] == "" && want["county"] != "" && (str(g, "city") == "辖区" || str(g, "city") == "市辖区")
+	return same(str(g, "province"), want["province"]) && (municipality || same(str(g, "city"), city)) && same(str(g, "county"), want["county"])
 }
 
 func pupukContacts(c map[string]any) any {
@@ -288,4 +303,82 @@ func contactCheck(got any, k map[string]any) bool {
 		return r
 	}, str(g, "mobile"))
 	return str(g, "name") == str(k, "name") && (mobile == phone || mobile == "0"+phone) && pupukDivisions(g, parsed["divisions"])
+}
+
+func chrisMuirParse(c map[string]any) any {
+	l := apc.GeoLocate([]string{cases.Value(c)})[0]
+	return map[string]any{"province": l.Province, "city": l.City, "county": l.County}
+}
+
+var matripheRules sync.Map
+
+// matripheCheck checks the code with the country's rule of matriphe/postcode v0.1.2 (one Postcode per country, made
+// once as a caller would keep it); it has no rules per subdivision.
+func matripheCheck(c map[string]any) any {
+	cc := cases.Param(c, "country")
+	v, ok := matripheRules.Load(cc)
+	if !ok {
+		p, err := postcode.In(cc)
+		if err != nil {
+			return map[string]any{"status": "no_postal_codes"}
+		}
+		v, _ = matripheRules.LoadOrStore(cc, p)
+	}
+	if p, _ := v.(*postcode.Postcode); p.IsValid(normalized(c)) {
+		return map[string]any{"status": "valid"}
+	}
+	return map[string]any{"status": "invalid"}
+}
+
+// terratechData loads TerraTech/zipcodes v2.1.0 from the GeoNames files the Gear's postcodes table is built from
+// (data/postcodes/sources), one dataset per country as its NewByCountry reads them.
+var terratechData = sync.OnceValue(func() map[string]zipcodes.Zipcodes {
+	out := map[string]zipcodes.Zipcodes{}
+	for _, cc := range []string{"CN", "ES"} {
+		z, err := zipcodes.NewByCountry(geonamesFile(cc), cc)
+		if err != nil {
+			panic(err)
+		}
+		out[cc] = z
+	}
+	return out
+})
+
+func terratechLookup(c map[string]any) any {
+	l, err := terratechData()[cases.Param(c, "country")].Lookup(normalized(c))
+	if errors.Is(err, zipcodes.ErrZipcodeNotFound) {
+		return map[string]any{"status": "unknown", "names": []string{}}
+	}
+	names := []string{}
+	for _, p := range l {
+		names = append(names, p.PlaceName)
+	}
+	return map[string]any{"status": "found", "names": names}
+}
+
+// postcodeCheck holds the Gear's own results to the whole case, and TerraTech/zipcodes v2.1.0, which keeps
+// GeoNames' place name, first admin name and coordinates, to the status and the names of the places in order.
+func postcodeCheck(got any, k map[string]any) bool {
+	if _, ok := got.(map[string]any); !ok {
+		return exact(got, k)
+	}
+	g := fields(got)
+	var want []string
+	l, _ := k["places"].([]any)
+	for _, p := range l {
+		m, _ := p.(map[string]any)
+		want = append(want, str(m, "name"))
+	}
+	var gotNames []string
+	n, _ := g["names"].([]string)
+	gotNames = append(gotNames, n...)
+	return str(g, "status") == str(k, "status") && slices.Equal(gotNames, want)
+}
+
+func geonamesFile(cc string) string {
+	p, err := cases.GeonamesFile(cases.Root(), cc)
+	if err != nil {
+		panic(err)
+	}
+	return p
 }

@@ -1,0 +1,21 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 9343527; 2026-12-06T08:56:04Z
+# parts: 邮政编码的格式; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/address/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/邮政编码的格式/c0-12                    	  324115	       115.0 B/value	         3.063 allocs/value	       302.9 cpu-ns/value	       240.6 ns/value
+BenchmarkParts/邮政编码的格式/c0-12                    	  307173	       115.0 B/value	         3.063 allocs/value	       317.1 cpu-ns/value	       250.9 ns/value
+BenchmarkParts/邮政编码的格式/c0-12                    	  303600	       115.3 B/value	         3.063 allocs/value	       315.9 cpu-ns/value	       254.7 ns/value
+BenchmarkParts/邮政编码的格式/c0-12                    	  290444	       115.1 B/value	         3.063 allocs/value	       300.9 cpu-ns/value	       240.1 ns/value
+BenchmarkParts/邮政编码的格式/c0-12                    	  293233	       115.0 B/value	         3.063 allocs/value	       300.2 cpu-ns/value	       239.4 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1419	    111916 B/value	       594.8 allocs/value	    127904 cpu-ns/value	     52282 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1414	    111950 B/value	       594.8 allocs/value	    128777 cpu-ns/value	     52481 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1420	    111958 B/value	       594.8 allocs/value	    126753 cpu-ns/value	     49872 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1490	    111948 B/value	       594.8 allocs/value	    125262 cpu-ns/value	     48793 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1533	    111884 B/value	       594.8 allocs/value	    124997 cpu-ns/value	     48903 ns/value
+PASS
+ok  	github.com/ZhijieGears/address/bench/compare	11.864s
+# other programs used 0.92 cores during the round

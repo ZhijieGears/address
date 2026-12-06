@@ -1,0 +1,59 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 9343527; 2026-12-06T08:55:51Z
+# parts: 邮政编码的格式; load: true; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/address/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/邮政编码的格式/c0-12                    	  279231	       115.2 B/value	         3.063 allocs/value	       322.3 cpu-ns/value	       257.1 ns/value
+BenchmarkParts/邮政编码的格式/c0-12                    	  319861	       115.1 B/value	         3.063 allocs/value	       310.3 cpu-ns/value	       246.1 ns/value
+BenchmarkParts/邮政编码的格式/c0-12                    	  332800	       115.2 B/value	         3.063 allocs/value	       314.5 cpu-ns/value	       251.4 ns/value
+BenchmarkParts/邮政编码的格式/c0-12                    	  266601	       115.0 B/value	         3.063 allocs/value	       310.3 cpu-ns/value	       247.9 ns/value
+BenchmarkParts/邮政编码的格式/c0-12                    	  324084	       115.3 B/value	         3.063 allocs/value	       306.4 cpu-ns/value	       244.8 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1150	    111983 B/value	       594.8 allocs/value	    131606 cpu-ns/value	     55724 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1322	    112008 B/value	       594.8 allocs/value	    130117 cpu-ns/value	     53129 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1452	    111981 B/value	       594.8 allocs/value	    131878 cpu-ns/value	     54068 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1315	    111979 B/value	       594.8 allocs/value	    131888 cpu-ns/value	     54020 ns/value
+BenchmarkParts/邮政编码的格式/c1-12                    	    1418	    112020 B/value	       594.8 allocs/value	    129053 cpu-ns/value	     52534 ns/value
+PASS
+ok  	github.com/ZhijieGears/address/bench/compare	11.845s
+footprint baseline heap_bytes 527176
+footprint own-postalformat heap_bytes 643952
+footprint boostport heap_bytes 2223944
+load-all ns 15728077 cpu 18630000 heap_bytes 1968416
+load-all ns 13461295 cpu 15906000 heap_bytes 1979376
+load-all ns 12933184 cpu 15337000 heap_bytes 1968608
+load-all ns 14624722 cpu 17191000 heap_bytes 1968384
+load-all ns 13093035 cpu 15953000 heap_bytes 1979440
+load-unit contacts ns 107645 cpu 226000 heap_bytes 19080
+load-unit contacts ns 141642 cpu 157000 heap_bytes 24656
+load-unit contacts ns 159511 cpu 382000 heap_bytes 24656
+load-unit contacts ns 83261 cpu 94000 heap_bytes 19064
+load-unit contacts ns 79879 cpu 99000 heap_bytes 19096
+load-unit divisions-country-CN ns 3411599 cpu 3661000 heap_bytes 587928
+load-unit divisions-country-CN ns 3557926 cpu 4249000 heap_bytes 582048
+load-unit divisions-country-CN ns 2561677 cpu 2711000 heap_bytes 581888
+load-unit divisions-country-CN ns 3378936 cpu 3579000 heap_bytes 582368
+load-unit divisions-country-CN ns 2506473 cpu 2997000 heap_bytes 581888
+load-unit divisions-country-ES ns 10569317 cpu 11671000 heap_bytes 1231408
+load-unit divisions-country-ES ns 9839398 cpu 10912000 heap_bytes 1230976
+load-unit divisions-country-ES ns 9778628 cpu 11240000 heap_bytes 1231152
+load-unit divisions-country-ES ns 10617081 cpu 12102000 heap_bytes 1236728
+load-unit divisions-country-ES ns 8496782 cpu 9997000 heap_bytes 1236728
+load-unit identifier ns 186801 cpu 296000 heap_bytes 6032
+load-unit identifier ns 163300 cpu 175000 heap_bytes 6048
+load-unit identifier ns 127374 cpu 138000 heap_bytes 6016
+load-unit identifier ns 169941 cpu 235000 heap_bytes 6080
+load-unit identifier ns 164794 cpu 264000 heap_bytes 6016
+load-unit postalformat ns 171167 cpu 360000 heap_bytes 22192
+load-unit postalformat ns 174698 cpu 296000 heap_bytes 16264
+load-unit postalformat ns 102389 cpu 146000 heap_bytes 22160
+load-unit postalformat ns 106676 cpu 116000 heap_bytes 16440
+load-unit postalformat ns 176180 cpu 325000 heap_bytes 16600
+load-unit postcodes ns 199139 cpu 219000 heap_bytes 16296
+load-unit postcodes ns 133101 cpu 138000 heap_bytes 16328
+load-unit postcodes ns 168342 cpu 311000 heap_bytes 10432
+load-unit postcodes ns 97879 cpu 208000 heap_bytes 21936
+load-unit postcodes ns 183289 cpu 199000 heap_bytes 21776
+# other programs used 1.22 cores during the round

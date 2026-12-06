@@ -1,4 +1,4 @@
-"""Native benchmark loop for devkit v0.12.5 gearbench (bench/native.yaml): prints "value <ns> <cpu-ns> <B>" per
+"""Native benchmark loop for devkit v0.12.6 gearbench (bench/native.yaml): prints "value <ns> <cpu-ns> <B>" per
 sample, "mem <bytes>" when GEARBENCH_MEM=1 and "cases <passed>/<total>". Allocations come from tracemalloc. A case
 passes when check(result, case) holds, as the part's Check in compare does for the Go candidates."""
 import gc

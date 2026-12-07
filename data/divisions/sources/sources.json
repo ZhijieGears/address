@@ -1,9 +1,15 @@
 [
  {
+  "file": "areacodes-result.csv",
+  "url": "https://raw.githubusercontent.com/yescallop/areacodes/master/result.csv",
+  "retrieved": "2026-12-07",
+  "sha256": "3958825fc7b97a3d4d9053c67a95d79f424830698c2919824d45ec6092478026"
+ },
+ {
   "file": "ine-ccaa-provincia.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "416af8d5188868b39b87c35882a8c6f8a925581b8baf79cd116cc9492606f469"
+  "retrieved": "2026-12-07",
+  "sha256": "01f8dcb12a3c5b3979856c2c60acb31cfb3fb9fda9aa489c8bb68fc56b4b3444"
  },
  {
   "file": "ine-diccionario26.xlsx",
@@ -14,181 +20,157 @@
  {
   "file": "ine-mod-2001.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun01/01codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "8c16201984bccfede4e08649e09d3a406683f59c89078bbbf97f3c4038cdb72e"
+  "retrieved": "2026-12-07",
+  "sha256": "f864d980d60394cb9ed14c223634ea0fa2b2acc49812f776237891b0808e6980"
  },
  {
   "file": "ine-mod-2002.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun02/02codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "cb3167b8c2dfb6f0dcd842ea384dbb0ec7470149848ab6d3cc2756e58f513e76"
+  "retrieved": "2026-12-07",
+  "sha256": "85b4ad6ed8e45f521520967b52e3cbadcd52f8a8d80d3ceb8396f16bc64b552f"
  },
  {
   "file": "ine-mod-2003.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun03/03codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "2029633c1ee7eb6870ef26cf960604a305ba4a2900f70f6b7f8d970c6c144069"
+  "retrieved": "2026-12-07",
+  "sha256": "ed6cfab09a679ca5c3be73f31b8423ee8d277c19a2697c3538b50873e800504c"
  },
  {
   "file": "ine-mod-2004.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun04/04codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "2b3998f6ea1dae26f8874781483e96a8e8fa91642f97763d9d57f161c7fbab6f"
+  "retrieved": "2026-12-07",
+  "sha256": "6d1dbe3bb4e376644956d3ef41a298765512670843623b90d399ea16ccef8e86"
  },
  {
   "file": "ine-mod-2005.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun05/05codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "ddb6580ed05cdcbb35f643ce66d30cf02bfad64f22fe54aafe440b297bbd3fe7"
+  "retrieved": "2026-12-07",
+  "sha256": "ed1ca0bfa69d3fabe5f828a4c16d5496c94f098184ee66522030a36090f8b358"
  },
  {
   "file": "ine-mod-2006.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun06/06codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "8a8b149cc8d7c45b3bc0af3c6f6410ace4c3ec4596101bca2d7df5db1ec61eb1"
+  "retrieved": "2026-12-07",
+  "sha256": "060979fac040f98f869f4c1ea756af8778c05f01ee655f282ab17b74bfd34213"
  },
  {
   "file": "ine-mod-2007.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun07/07codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "5b7a3b8a4d38cb956fdf2056da63a9787fee4be8867ced08b9d6db43986f01a5"
+  "retrieved": "2026-12-07",
+  "sha256": "abccc577b759b8c7fa1dfb35e9f832ca5c893c3e3d7250e2461646be25569e24"
  },
  {
   "file": "ine-mod-2008.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun08/08codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "cca8fe6fc8bfa3b962d8e092e4afbcbaa03581714d0157e507341e48520955fa"
+  "retrieved": "2026-12-07",
+  "sha256": "05a60dca723ee47defc816077378999e08e14e0f1eb2ecb4bb551494b4568c35"
  },
  {
   "file": "ine-mod-2009.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun09/09codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "225be553b9fa4de59f0d67f827e83e3add95d72c0df98f15b4b61e6d7bb779b2"
+  "retrieved": "2026-12-07",
+  "sha256": "215c7805377a7f07e3980f2abc46d39a76970851d2fe8cc23f35cd8f1a720e42"
  },
  {
   "file": "ine-mod-2010.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun10/10codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "24557746e81de275794950bd671eadd76411494742aced5cff1d87458f881531"
+  "retrieved": "2026-12-07",
+  "sha256": "cfaef16b3ce5001e92398a66167ff7d8fa7725c5e165cb815850207cbf6d3d3f"
  },
  {
   "file": "ine-mod-2011.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun11/11codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "80e9a57dfd838ca88f53f39ea73220eccd56f0ba39c48d37874abf23cbe841ef"
+  "retrieved": "2026-12-07",
+  "sha256": "9a205027e43b08e70b081cb8289dc845073341696ce4b384096b5cefe6f1f4f9"
  },
  {
   "file": "ine-mod-2012.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun12/12codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "56ea6b744f84f3c4de81cf6e136fd51e446905c35a239f13e11eda5af15aff0e"
+  "retrieved": "2026-12-07",
+  "sha256": "bf638e231c38e9c716dcdf0845cc4e635b0a2dce36544cda1c03368e382fbb41"
  },
  {
   "file": "ine-mod-2013.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun13/13codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "4ceff2b75a766093e2d07e968d7c48f864987a688e2f3558957fb2338817d9b3"
+  "retrieved": "2026-12-07",
+  "sha256": "74b950f6a27003af33cd4cc5930738fe88955e5c9b6589bf9be0b0a02cdb2c44"
  },
  {
   "file": "ine-mod-2014.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun14/14codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "3a7f7a635b00b203239c19ea0acb435c7ff0bcb6015f0f39faae17bfc9d111c3"
+  "retrieved": "2026-12-07",
+  "sha256": "b1a246712a8afe33feb55a7f28e6cdee097d19cfdde0a17d5ab38d90c347cabc"
  },
  {
   "file": "ine-mod-2015.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun15/15codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "0b1fcb5d0dde097dc4d8ff4f4ed499fd0a30c30860b389d998665701ce1145f6"
+  "retrieved": "2026-12-07",
+  "sha256": "88fed8cd86990b2d5a68c9f5e3e0e9339dfb999d944fb09334dbc8f0d73370bc"
  },
  {
   "file": "ine-mod-2016.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun16/16codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "22c48550591ba1e36ec44cc88c4ddbf4d12da14cc5db24c19dd4ee592f0afddf"
+  "retrieved": "2026-12-07",
+  "sha256": "b515e994fa36d89fd777773b142e74ed494bd7a8a41ab4bddacb5d8065539134"
  },
  {
   "file": "ine-mod-2017.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun17/17codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "e35ed7ffded5acee57b6efa549547a8745e00b7812fac61be337f8d9713ed1e6"
+  "retrieved": "2026-12-07",
+  "sha256": "fd6f75da9b7b4c3e885a293eb86a3de588224bd1a21e02929afa9f4c19f9f66f"
  },
  {
   "file": "ine-mod-2018.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun18/18codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "36e3a5412412946209580c5482fe8eb2cb72b6a960dcea0a1f17b6f6f02de797"
+  "retrieved": "2026-12-07",
+  "sha256": "c0b69934de666ce42248393627b137d122a6ae6940e1e97466b710dd352eab29"
  },
  {
   "file": "ine-mod-2019.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun19/19codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "466f8000e18577acb3af474a28a5016bea741aded4f84996a55cf8c195369718"
+  "retrieved": "2026-12-07",
+  "sha256": "e4591ea41f9341aa52b7084ea6e07bb1fc584ef5ea5b85d59453addf08bf14ff"
  },
  {
   "file": "ine-mod-2020.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun20/20codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "7bdb40934e94b9c608c9aca3ef45277883aa6e1cdfc5eb5808888c546f5cea57"
+  "retrieved": "2026-12-07",
+  "sha256": "1481a331c1e4d515df3080688fc87a48f1e622a0162fbc403789e7e313c05199"
  },
  {
   "file": "ine-mod-2021.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun21/21codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "fb1f5341bc2ae76c450a01e9e090444069fa12a4b6c643ad489afb9fc8f77e71"
+  "retrieved": "2026-12-07",
+  "sha256": "fecb32052f7f1bc0e09a5732a1b4bad1494f9412bd04ee15f7e0db0743cc2390"
  },
  {
   "file": "ine-mod-2022.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun22/22codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "dca02efce8ee235a0aafe8c1e0b6d57c1a35c2daf0f5ce77a43d31cc7b0912a5"
+  "retrieved": "2026-12-07",
+  "sha256": "6552667816c15d248ee15b6808a0d7c9eaa2f5af09844e4fb8dffdacda45a305"
  },
  {
   "file": "ine-mod-2023.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun23/23codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "25f4140a09af98f728df9168411e304b1c510a7bcf1e22d7b77d6c685c93e207"
+  "retrieved": "2026-12-07",
+  "sha256": "cca91c825abe84adf2e9a5ca98aff818627fa217806600e4a4f0851152c34ebb"
  },
  {
   "file": "ine-mod-2024.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun24/24codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "87d7538dec3ab9f4b49172d6901218a0be5416e2c34cf8bba7788bca2e000400"
+  "retrieved": "2026-12-07",
+  "sha256": "d3fae61f86a9d4f10f8fc2f270b8af3e827dac199d9f2961ce4cb20ef5beafb6"
  },
  {
   "file": "ine-mod-2025.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun25/25codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "23878f65993bad85ab707ddcf9069ab4781f4ca120fabeed164e373a79f549bf"
+  "retrieved": "2026-12-07",
+  "sha256": "2070ac2950a378994d97633c67e827417e86e8ac1eff9e619f8eac312750145c"
  },
  {
   "file": "ine-mod-2026.htm",
   "url": "https://www.ine.es/daco/daco42/codmun/codmun26/26codmunmod.htm",
-  "retrieved": "2026-12-05",
-  "sha256": "58e58d61d1b6e386cddf5a695a59c1353cb36bf09b8c087d9868d7ad0e640b00"
- },
- {
-  "file": "mca-2020.html",
-  "url": "https://www.mca.gov.cn/mzsj/xzqh/2020/20201201.html",
-  "retrieved": "2026-12-05",
-  "sha256": "67dc75e8626f24a4dd5341f9f4c3023976b1d03b0555116342abf837ffc9a4b2"
- },
- {
-  "file": "mca-2021.html",
-  "url": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
-  "retrieved": "2026-12-05",
-  "sha256": "e38fb8a4ec54be6491d69ee69c53990e19b9978a9c878583302f916eabca8f1d"
- },
- {
-  "file": "mca-2022.html",
-  "url": "https://www.mca.gov.cn/mzsj/xzqh/2022/202201xzqh.html",
-  "retrieved": "2026-12-05",
-  "sha256": "7a1df37454454784f23c3248b2287e5eddd3ae1a924c5dd1350079dc04a56e56"
- },
- {
-  "file": "mca-2023.html",
-  "url": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
-  "retrieved": "2026-12-05",
-  "sha256": "4909c8bc2384429a5da76c954c13bc3c7dec4bf2153b4a6dabaf0d1ce332771f"
+  "retrieved": "2026-12-07",
+  "sha256": "d63b51cc4fa44eb061bd18093c9f9196ba46a12d40d71c1b75645884c876415b"
  }
 ]

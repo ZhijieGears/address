@@ -1,6 +1,6 @@
 {
  "operation": "lookupDivisions",
- "note": "CN: the Ministry of Civil Affairs' lists of codes above township level at the end of 2020 to 2023 (data/divisions/sources/mca-*.html): 下城区 330103 is in the 2020 list and not in 2021's, 临平区 330113 new in 2021's; 米林县 540422 became 米林市 540481 in the 2023 list; 仙桃市 429004 lies directly under 湖北省. ES: INE's lists of changes (data/divisions/sources/ine-mod-*.htm): Cesuras 15026 merged into Oza-Cesuras 15902 on 2013-07-17 (2014 list); Palma 07040 was renamed Palma (2009 list, no date: 2008-01-01), Palma de Mallorca on 2012-07-16 and Palma on 2017-01-30; Valderrubio 18914 was created with effect 2014-04-08 (2015 list); Alicante/Alacant 03014 became Alacant/Alicante on 2022-03-30 (2023 list). Two-digit ES codes are provinces unless the level is autonomous_community (INE table of communities and provinces).",
+ "note": "CN: the Ministry of Civil Affairs' lists of codes above township level at the end of 2020 to 2023 (https://www.mca.gov.cn/mzsj/xzqh/), and for the start years before 2020 and the successors yescallop/areacodes' table (data/divisions/sources/areacodes-result.csv): 下城区 330103 is in the 2020 list and not in 2021's, 拱墅区 330105 took it over (新代码), 临平区 330113 new in 2021's; 米林县 540422 became 米林市 540481 in the 2023 list; 仙桃市 429004 lies directly under 湖北省; a start year after 1981, areacodes' first, gives valid_from. ES: INE's lists of changes (data/divisions/sources/ine-mod-*.htm): Cesuras 15026 merged into Oza-Cesuras 15902 on 2013-07-17 (2014 list); Palma 07040 was renamed Palma (2009 list, no date: 2008-01-01), Palma de Mallorca on 2012-07-16 and Palma on 2017-01-30; Valderrubio 18914 was created with effect 2014-04-08 (2015 list); Alicante/Alacant 03014 became Alacant/Alicante on 2022-03-30 (2023 list). Two-digit ES codes are provinces unless the level is autonomous_community (INE table of communities and provinces).",
  "cases": [
   {
    "division": {
@@ -48,7 +48,8 @@
     "code": "330103",
     "level": "county",
     "name": "下城区",
-    "valid_to": "2021-01-01"
+    "valid_to": "2021-01-01",
+    "valid_from": "1983-01-01"
    },
    "params": {
     "country": "CN",
@@ -67,16 +68,24 @@
      "name": "杭州市"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "status": "withdrawn",
-   "successors": [],
+   "successors": [
+    {
+     "code": "330105",
+     "level": "county",
+     "name": "拱墅区",
+     "valid_from": "1983-01-01"
+    }
+   ],
    "value": "330103"
   },
   {
    "division": {
     "code": "429004",
     "level": "county",
-    "name": "仙桃市"
+    "name": "仙桃市",
+    "valid_from": "1994-01-01"
    },
    "params": {
     "country": "CN",
@@ -90,7 +99,7 @@
      "name": "湖北省"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "status": "valid",
    "successors": [],
    "value": "429004"
@@ -116,10 +125,11 @@
     {
      "code": "540400",
      "level": "prefecture",
-     "name": "林芝市"
+     "name": "林芝市",
+     "valid_from": "2015-01-01"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "status": "valid",
    "successors": [],
    "value": "540481"
@@ -167,7 +177,8 @@
     "code": "330103",
     "level": "county",
     "name": "下城区",
-    "valid_to": "2021-01-01"
+    "valid_to": "2021-01-01",
+    "valid_from": "1983-01-01"
    },
    "params": {
     "country": "CN",
@@ -186,7 +197,7 @@
      "name": "杭州市"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "status": "valid",
    "successors": [],
    "value": "330103"
@@ -196,7 +207,8 @@
     "code": "540422",
     "level": "county",
     "name": "米林县",
-    "valid_to": "2023-01-01"
+    "valid_to": "2023-01-01",
+    "valid_from": "2015-01-01"
    },
    "params": {
     "country": "CN",
@@ -212,10 +224,11 @@
     {
      "code": "540400",
      "level": "prefecture",
-     "name": "林芝市"
+     "name": "林芝市",
+     "valid_from": "2015-01-01"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "status": "valid",
    "successors": [],
    "value": "540422"

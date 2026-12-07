@@ -1,60 +1,70 @@
 {
  "operation": "listDivisions",
- "note": "CN: 杭州市 330100 in the Ministry's lists at the end of 2020 and of 2021 (下城区 and 江干区 left, 临平区 and 钱塘区 came in 2021); the Ministry lists no divisions under 香港特别行政区. ES: INE's table of autonomous communities and provinces and its list of municipalities of 2026 (Melilla, 52001, the only municipality of province 52). The provinces of La Rioja are listed under its ISO code ES-RI; an autonomous community has provinces directly under it, not municipalities.",
+ "note": "CN: 杭州市 330100 in the Ministry's lists at the end of 2020 and of 2021 (下城区 and 江干区 left, 临平区 and 钱塘区 came in 2021), the start years after 1981 from yescallop/areacodes' table; the Ministry lists no divisions under 香港特别行政区. ES: INE's table of autonomous communities and provinces and its list of municipalities of 2026 (Melilla, 52001, the only municipality of province 52). The provinces of La Rioja are listed under its ISO code ES-RI; an autonomous community has provinces directly under it, not municipalities.",
  "cases": [
   {
    "divisions": [
     {
      "code": "330102",
      "level": "county",
-     "name": "上城区"
+     "name": "上城区",
+     "valid_from": "1983-01-01"
     },
     {
      "code": "330103",
      "level": "county",
      "name": "下城区",
-     "valid_to": "2021-01-01"
+     "valid_to": "2021-01-01",
+     "valid_from": "1983-01-01"
     },
     {
      "code": "330104",
      "level": "county",
      "name": "江干区",
-     "valid_to": "2021-01-01"
+     "valid_to": "2021-01-01",
+     "valid_from": "1983-01-01"
     },
     {
      "code": "330105",
      "level": "county",
-     "name": "拱墅区"
+     "name": "拱墅区",
+     "valid_from": "1983-01-01"
     },
     {
      "code": "330106",
      "level": "county",
-     "name": "西湖区"
+     "name": "西湖区",
+     "valid_from": "1983-01-01"
     },
     {
      "code": "330108",
      "level": "county",
-     "name": "滨江区"
+     "name": "滨江区",
+     "valid_from": "1996-01-01"
     },
     {
      "code": "330109",
      "level": "county",
-     "name": "萧山区"
+     "name": "萧山区",
+     "valid_from": "2001-01-01"
     },
     {
      "code": "330110",
      "level": "county",
-     "name": "余杭区"
+     "name": "余杭区",
+     "valid_from": "2001-01-01"
     },
     {
      "code": "330111",
      "level": "county",
-     "name": "富阳区"
+     "name": "富阳区",
+     "valid_from": "2014-01-01"
     },
     {
      "code": "330112",
      "level": "county",
-     "name": "临安区"
+     "name": "临安区",
+     "valid_from": "2017-01-01"
     },
     {
      "code": "330122",
@@ -69,7 +79,8 @@
     {
      "code": "330182",
      "level": "county",
-     "name": "建德市"
+     "name": "建德市",
+     "valid_from": "1992-01-01"
     }
    ],
    "params": {
@@ -79,7 +90,7 @@
    "query": {
     "parent": "330100"
    },
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "status": "valid"
   },
   {
@@ -87,42 +98,50 @@
     {
      "code": "330102",
      "level": "county",
-     "name": "上城区"
+     "name": "上城区",
+     "valid_from": "1983-01-01"
     },
     {
      "code": "330105",
      "level": "county",
-     "name": "拱墅区"
+     "name": "拱墅区",
+     "valid_from": "1983-01-01"
     },
     {
      "code": "330106",
      "level": "county",
-     "name": "西湖区"
+     "name": "西湖区",
+     "valid_from": "1983-01-01"
     },
     {
      "code": "330108",
      "level": "county",
-     "name": "滨江区"
+     "name": "滨江区",
+     "valid_from": "1996-01-01"
     },
     {
      "code": "330109",
      "level": "county",
-     "name": "萧山区"
+     "name": "萧山区",
+     "valid_from": "2001-01-01"
     },
     {
      "code": "330110",
      "level": "county",
-     "name": "余杭区"
+     "name": "余杭区",
+     "valid_from": "2001-01-01"
     },
     {
      "code": "330111",
      "level": "county",
-     "name": "富阳区"
+     "name": "富阳区",
+     "valid_from": "2014-01-01"
     },
     {
      "code": "330112",
      "level": "county",
-     "name": "临安区"
+     "name": "临安区",
+     "valid_from": "2017-01-01"
     },
     {
      "code": "330113",
@@ -149,7 +168,8 @@
     {
      "code": "330182",
      "level": "county",
-     "name": "建德市"
+     "name": "建德市",
+     "valid_from": "1992-01-01"
     }
    ],
    "params": {
@@ -159,7 +179,7 @@
    "query": {
     "parent": "330100"
    },
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "status": "valid"
   },
   {
@@ -312,13 +332,15 @@
      "code": "460000",
      "iso": "CN-HI",
      "level": "province",
-     "name": "海南省"
+     "name": "海南省",
+     "valid_from": "1988-01-01"
     },
     {
      "code": "500000",
      "iso": "CN-CQ",
      "level": "province",
-     "name": "重庆市"
+     "name": "重庆市",
+     "valid_from": "1997-01-01"
     },
     {
      "code": "510000",
@@ -384,13 +406,15 @@
      "code": "810000",
      "iso": "CN-HK",
      "level": "province",
-     "name": "香港特别行政区"
+     "name": "香港特别行政区",
+     "valid_from": "1997-01-01"
     },
     {
      "code": "820000",
      "iso": "CN-MO",
      "level": "province",
-     "name": "澳门特别行政区"
+     "name": "澳门特别行政区",
+     "valid_from": "1999-01-01"
     }
    ],
    "params": {
@@ -398,7 +422,7 @@
     "date": "2026-12-06"
    },
    "query": {},
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "status": "valid"
   },
   {

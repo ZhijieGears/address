@@ -23,14 +23,13 @@
 
 | 国家 | 级别 | 来源与历史 |
 | --- | --- | --- |
-| 中国 | `province` 省级、`prefecture` 地级、`county` 县级 | 民政部 2020–2023 年县以上行政区划代码表；变更从相邻两张表的差异算出，记在后一张表那年的 1 月 1 日（来源只到年）。级别照 GB/T 2260 的代码形式；县的上级是地级，没有地级的（直辖市的区、省直辖县级市）是省级 |
+| 中国 | `province` 省级、`prefecture` 地级、`county` 县级 | 数据集 [`yescallop/areacodes`](https://github.com/yescallop/areacodes)（CC0 1.0，从民政部历年的县以上行政区划代码表、变更情况与国务院公报整理）的汇总表 `result.csv`：1981 年以来每年年底在用的代码与名称、撤销的代码由哪些代码接替（`新代码`）。变更从相邻两年的差异算出，记在后一年的 1 月 1 日（来源只到年），1981 年已在用的没有起始日期；撤销的区划的后继是撤销时接替它的代码（带 `[年份]` 的是此前划走部分辖区，不算后继）。级别照 GB/T 2260 的代码形式；县的上级是地级，没有地级的（直辖市的区、省直辖县级市）是省级 |
 | 西班牙 | `autonomous_community` 自治区、`province` 省、`municipality` 市镇 | INE 的自治区与省代码表（2001 年以来没有变更）、2026 年市镇代码表与 2001–2026 年每年的市镇变更（新设、撤并、改名，带官方公报上的生效日期；2012 年以前的表没有日期：第 Y 年的页列的是 Y−1 年里的变更，记在 Y−1 年的 1 月 1 日）。自治区与省的代码都是 2 位，查自治区时给 `level` |
 
 已知的缺口：
 
-- 中国暂时停在 2023 年年底：民政部网站上 2024 年以后的县以上代码不再是网页，只在“全国行政区划信息查询平台”（dmfw.mca.gov.cn）的接口 `xzqh/getVersionList`、`xzqh/getCodeList` 里；从本机取时 CDN 回 502，再取被工具的权限拦下，等能取到时再加，此前 2024 年以后变更的区划按 2023 年年底的样子回答；2020 年以前的表网址也不在网站上。
-- 中国的后继不记：民政部的表只给每年的代码，不说撤销的区划并进了哪里（下城区撤销，没有写并进拱墅区）。
-- 以上两条在 v0.1.0 之后一起补：中国的来源改成 `yescallop/areacodes`（CC0，1981 年以来每年的县以上代码与新旧代码的对应，2024 年以后来自民政部的新表与 dmfw 接口），构建时与民政部每年的表逐条核对，有不一致就构建失败。
+- 中国的数据到 areacodes 最新的一年的年底（包的元数据 `covers`，现在是 2025-12-31）；之后的变更要等它加上新的一年（每年 1 月）再建一版。
+- areacodes 与民政部 2020–2023 年的网页表逐条对过：只多了三沙市的西沙区、南沙区（460302、460303，2020 年设立，民政部网页表里没有）。
 - 中国的乡镇与村（国家统计局的统计用区划代码）没有：统计局的网页取不到（404）。
 
 ## 邮政编码
@@ -65,7 +64,7 @@ identifier 用它自己的数据包 `phonemeta`，装在 identifier 自己的数
 
 | 表 | 包 | 内容 | 许可 |
 | --- | --- | --- | --- |
-| `divisions` | `divisions-country-CN`、`divisions-country-ES` | 每行是一个区划的一段有效期 | 中国：公有领域（国家机关的文件不受著作权保护，著作权法第五条）；西班牙：CC BY 4.0，署名 INE |
+| `divisions` | `divisions-country-CN`、`divisions-country-ES` | 每行是一个区划的一段有效期 | 中国：CC0 1.0（areacodes 的 `LICENSE`）；西班牙：CC BY 4.0，署名 INE |
 | `postalformat` | `postalformat` | 每个国家的格式与一级行政区的前缀，快照 | Apache-2.0，libaddressinput（钉在一个提交） |
 | `postcodes` | `postcodes` | 每个国家一行，每个邮政编码一行（它服务的地点），快照；现在有 CN、ES | CC BY 4.0，署名 GeoNames |
 
@@ -73,16 +72,15 @@ identifier 用它自己的数据包 `phonemeta`，装在 identifier 自己的数
 
 更新：在仓库根目录 `go run ./data/build fetch <表> data/<表>/sources` 取来源当天的文件，`go run ./data/build build <表> data/<表>/sources <输出目录>` 构建，`go run ./data/build list <表> <输出目录> https://github.com/ZhijieGears/address gear.yaml` 写进清单，再跑测试。数据包的发布标签是 `data/<表>/<版本>`，版本是最晚的取回日期。两个来源 `fetch` 可能取不到，这时用 `curl` 下载到来源目录，照同样的格式在 `sources.json` 记下文件名、网址、取回日期与 sha256：
 
-- `www.mca.gov.cn` 在有的网络里解析不到：用别的 DNS 查到地址，`curl --resolve www.mca.gov.cn:443:<地址>`。
-- `www.ine.es` 不发 FNMT 的中间证书：把 `http://www.cert.fnmt.es/certs/ACCOMP.crt` 转成 PEM，与系统的根证书合成一份给 `curl --cacert`。
+- `www.ine.es` 不发 FNMT 的中间证书：把 `http://www.cert.fnmt.es/certs/ACCOMP.crt` 转成 PEM，与系统的根证书合成一份，`fetch` 时用 `SSL_CERT_FILE=<那一份>` 交给它（`curl` 用 `--cacert`）。
 
-民政部再发新一年的表时，在 `data/divisions.go` 的 `mcaLists` 加上它的网址；INE 发新一年的代码表（1 月 1 日的状态）与上一年的市镇变更时，改 `ineLatestList` 并在来源里加那一年的变更页。GeoNames 加一个国家时，在 `data/postal.go` 的 `postcodeCountries` 加上它（整个包超过 8 MB 时改成按国家拆）。
+areacodes 加上新的一年时，改 `data/divisions.go` 的 `areacodesLatestYear`（表里出现更晚的年份时构建报错，提醒改它）；INE 发新一年的代码表（1 月 1 日的状态）与上一年的市镇变更时，改 `ineLatestList` 并在来源里加那一年的变更页。GeoNames 加一个国家时，在 `data/postal.go` 的 `postcodeCountries` 加上它（整个包超过 8 MB 时改成按国家拆）。
 
 跟随的上游与多久对照一次（每部分都是自己的实现，跟随的是数据来源与标准）：
 
 | 部分 | 上游 | 多久对照 |
 | --- | --- | --- |
-| 行政区划、地址解析、拆出姓名电话地址：中国 | 民政部每年的县以上行政区划代码；GB/T 2260、GB/T 3304 | 每年一次，民政部发布上一年的表之后 |
+| 行政区划、地址解析、拆出姓名电话地址：中国 | `yescallop/areacodes`（整理民政部每年的县以上行政区划代码）；GB/T 2260、GB/T 3304 | 每年一次，areacodes 加上上一年的数据之后（它每年 1 月更新，2025 年的数据在 2026-01-27 加入） |
 | 行政区划、地址解析、拆出姓名电话地址：西班牙 | INE 每年 1 月 1 日的市镇代码表与上一年的市镇变更；ISO 3166-2:ES | 每年一次，INE 发布新一年的表之后 |
 | 邮政编码的格式 | libaddressinput 的 `countryinfo.txt`（钉在一个提交） | 每半年一次，对照上游的提交 |
 | 邮政编码查询 | GeoNames 的邮政编码文件 | 每半年一次 |
@@ -96,7 +94,7 @@ identifier 用它自己的数据包 `phonemeta`，装在 identifier 自己的数
 
 - 计时的只有邮政编码的格式：`Boostport/address` 加一层适配（没有格式的国家先查它的 `GetCountry`）后用例全过，但每次校验都重新编译正则，慢两个量级、常驻内存多十几倍，选自己的实现；两轮的差在几个百分点之内，远小于这个差。`bojanz/address` 与 `matriphe/postcode` 没有一级行政区的前缀，缺的是数据，不计时。
 - 其余部分都只有自己的实现用例全过，适配已定，不计时，只量加载的读数：现成的库按一个时点的区划表匹配名称，不给民政部或 INE 代码的有效期，不能按日期读（行政区划、地址解析、拆出姓名电话地址）；`TerraTech/zipcodes` 丢掉 GeoNames 第二、三级的行政区（邮政编码查询）；西班牙的地址只有几 GB 的模型一类的库，只给标签不给 INE 代码。
-- 数据集 `yescallop/areacodes`（CC0）的 2020–2023 年与这里从民政部建的数据逐条一致，另有 1981–2019、2024、2025 年与新旧代码的对应，是补中国的缺口的来源（上面“行政区划”一节）。两国的 ISO 3166-2 与 pycountry 26.2.16 全部对得上。
+- 中国的区划数据来自数据集 `yescallop/areacodes`（CC0，上面“行政区划”一节），它是数据来源，不是候选的实现。两国的 ISO 3166-2 与 pycountry 26.2.16 全部对得上。
 - 什么时候重看：上游的表更新时（上面的对照周期）跑一遍用例；新出现能按日期读区划、或给 INE 代码的库时，加进候选再比。
 
 ## 版本

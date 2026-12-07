@@ -69,15 +69,14 @@ type Invoker interface {
 	// for the levels ISO 3166-2 lists). A code may name a different division at another time; the result
 	// is the division holding the code on the date. CN: the administrative division codes of the Ministry
 	// of Civil Affairs (GB/T 2260), levels province, prefecture and county; a six-digit national code,
-	// unique across levels. ISO 3166-2 codes for the provinces (CN-BJ ...). History from the Ministry's
-	// lists at the end of each year from 2020 to 2023: a change between two lists counts from the first
-	// day of the later list's year; codes already in the first list have no start date. The lists after
-	// 2023 are published only through the interface of the Ministry's platform (dmfw.mca.gov.cn,
-	// xzqh/getVersionList and xzqh/getCodeList) and are not read yet: a division changed since reads as it
-	// stood at the end of 2023. Successors are not recorded. ES: the codes of the Instituto Nacional de
-	// Estadística (INE), levels autonomous_community (two digits), province (two digits) and municipality
-	// (five digits, province and municipality, without INE's control digit). Autonomous community and
-	// province codes overlap: a two-digit national code reads as a province unless the request's level is
+	// unique across levels. ISO 3166-2 codes for the provinces (CN-BJ ...). History from the state at the
+	// end of each year since 1981 (the dataset yescallop/areacodes, compiled from the Ministry's lists and
+	// announcements): a change between two years counts from the first day of the later year; codes
+	// already in use in 1981 have no start date. The successors of a withdrawn division are the codes that
+	// took it over when it was withdrawn. ES: the codes of the Instituto Nacional de Estadística (INE),
+	// levels autonomous_community (two digits), province (two digits) and municipality (five digits,
+	// province and municipality, without INE's control digit). Autonomous community and province codes
+	// overlap: a two-digit national code reads as a province unless the request's level is
 	// autonomous_community. ISO 3166-2 codes for autonomous communities and provinces (ES-AN, ES-M ...).
 	// History since 2001 from INE's yearly lists of created, extinguished and renamed municipalities, with
 	// the date of effect where INE gives one (else the first day of the year of the change); the successor
@@ -429,15 +428,14 @@ func (c *Client) sendListDivisions(ctx context.Context, request *DivisionListReq
 // for the levels ISO 3166-2 lists). A code may name a different division at another time; the result
 // is the division holding the code on the date. CN: the administrative division codes of the Ministry
 // of Civil Affairs (GB/T 2260), levels province, prefecture and county; a six-digit national code,
-// unique across levels. ISO 3166-2 codes for the provinces (CN-BJ ...). History from the Ministry's
-// lists at the end of each year from 2020 to 2023: a change between two lists counts from the first
-// day of the later list's year; codes already in the first list have no start date. The lists after
-// 2023 are published only through the interface of the Ministry's platform (dmfw.mca.gov.cn,
-// xzqh/getVersionList and xzqh/getCodeList) and are not read yet: a division changed since reads as it
-// stood at the end of 2023. Successors are not recorded. ES: the codes of the Instituto Nacional de
-// Estadística (INE), levels autonomous_community (two digits), province (two digits) and municipality
-// (five digits, province and municipality, without INE's control digit). Autonomous community and
-// province codes overlap: a two-digit national code reads as a province unless the request's level is
+// unique across levels. ISO 3166-2 codes for the provinces (CN-BJ ...). History from the state at the
+// end of each year since 1981 (the dataset yescallop/areacodes, compiled from the Ministry's lists and
+// announcements): a change between two years counts from the first day of the later year; codes
+// already in use in 1981 have no start date. The successors of a withdrawn division are the codes that
+// took it over when it was withdrawn. ES: the codes of the Instituto Nacional de Estadística (INE),
+// levels autonomous_community (two digits), province (two digits) and municipality (five digits,
+// province and municipality, without INE's control digit). Autonomous community and province codes
+// overlap: a two-digit national code reads as a province unless the request's level is
 // autonomous_community. ISO 3166-2 codes for autonomous communities and provinces (ES-AN, ES-M ...).
 // History since 2001 from INE's yearly lists of created, extinguished and renamed municipalities, with
 // the date of effect where INE gives one (else the first day of the year of the change); the successor

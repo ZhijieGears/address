@@ -1,6 +1,6 @@
 {
  "operation": "extractContacts",
- "note": "Texts written for these cases: made-up names (张三, 李四, Juan García López ...), the usual example numbers of each numbering plan (13800138000, 010-62345678, 912 345 678, 612 34 56 78), and addresses from the division names of the Ministry's and INE's lists with streets and numbers chosen for the cases; no real person's data. Expected values: the name and the address are the segments of the text as written; the phones as identifier v3.3.1 reads them with libphonenumber's metadata (identifier's own cases hold that to libphonenumber); the divisions as the Ministry's and INE's lists give them on 2026-12-06 (each case's source).",
+ "note": "Texts written for these cases: made-up names (张三, 李四, Juan García López ...), the usual example numbers of each numbering plan (13800138000, 010-62345678, 912 345 678, 612 34 56 78), and addresses from the division names of the Ministry's and INE's lists with streets and numbers chosen for the cases; no real person's data. Expected values: the name and the address are the segments of the text as written; the phones as identifier v3.3.1 reads them with libphonenumber's metadata (identifier's own cases hold that to libphonenumber); the divisions as the Ministry's and INE's lists give them on 2026-12-06, a CN division's valid_from the start year in yescallop/areacodes' table when after 1981 (each case's source).",
  "cases": [
   {
    "address": "北京市海淀区中关村大街1号",
@@ -61,7 +61,8 @@
      {
       "code": "440305",
       "level": "county",
-      "name": "南山区"
+      "name": "南山区",
+      "valid_from": "1990-01-01"
      }
     ],
     "problems": []
@@ -73,7 +74,7 @@
      "type": "fixed_line"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "收货人：李四，电话：010-62345678，地址：广东省深圳市南山区科技园"
   },
   {
@@ -100,7 +101,8 @@
      {
       "code": "330106",
       "level": "county",
-      "name": "西湖区"
+      "name": "西湖区",
+      "valid_from": "1983-01-01"
      }
     ],
     "problems": []
@@ -112,7 +114,7 @@
      "type": "mobile"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "浙江省杭州市西湖区文三路100号 王小明 138 0013 8000"
   },
   {
@@ -134,7 +136,8 @@
      {
       "code": "310115",
       "level": "county",
-      "name": "浦东新区"
+      "name": "浦东新区",
+      "valid_from": "1992-01-01"
      }
     ],
     "postal_code": "200120",
@@ -147,7 +150,7 @@
      "type": "mobile"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "上海市浦东新区世纪大道100号 邮编200120 赵六 13912345678"
   },
   {
@@ -168,7 +171,8 @@
      {
       "code": "422800",
       "level": "prefecture",
-      "name": "恩施土家族苗族自治州"
+      "name": "恩施土家族苗族自治州",
+      "valid_from": "1993-01-01"
      },
      {
       "code": "422801",
@@ -185,7 +189,7 @@
      "type": "mobile"
     }
    ],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "欧阳娜娜，+86 138 0013 8000，湖北省恩施土家族苗族自治州恩施市"
   },
   {
@@ -212,13 +216,14 @@
      {
       "code": "220104",
       "level": "county",
-      "name": "朝阳区"
+      "name": "朝阳区",
+      "valid_from": "1983-01-01"
      }
     ],
     "problems": []
    },
    "phones": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "陈七 吉林省长春市朝阳区人民大街"
   },
   {

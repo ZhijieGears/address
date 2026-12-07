@@ -1,6 +1,8 @@
 package data
 
 import (
+	"bytes"
+	"encoding/csv"
 	"fmt"
 	"maps"
 	"os"
@@ -24,28 +26,20 @@ var DivisionColumns = []string{"code", "ccaa", "iso", "level", "name", "parent",
 var divisionKeys = map[string][]string{"national": {"code"}, "ccaa": {"ccaa"}, "iso": {"iso"}}
 
 const (
-	mcaURL = "https://www.mca.gov.cn/mzsj/xzqh/"
-	ineURL = "https://www.ine.es/daco/daco42/codmun/"
+	// areacodesURL is the table of https://github.com/yescallop/areacodes (CC0 1.0): every code above township
+	// level from 1981 on, one record per code and name with the years it was in use, and the codes that took over
+	// a withdrawn one. Its README: each year's data is the state on 31 December; the next year is added in January.
+	areacodesURL = "https://raw.githubusercontent.com/yescallop/areacodes/master/result.csv"
+	// areacodesLatestYear is the latest year areacodes covers (its README: 1981 to 2025).
+	areacodesLatestYear = 2025
+	ineURL              = "https://www.ine.es/daco/daco42/codmun/"
 	// ineLatestList is the year of the latest of INE's yearly lists of municipalities (state on 1 January;
 	// https://www.ine.es/daco/daco42/codmun/codmunmapa.htm).
 	ineLatestList = 2026
 )
 
-// mcaLists are the Ministry of Civil Affairs' lists of the codes above township level at the end of each year,
-// by year, at the addresses of its site (www.mca.gov.cn/mzsj/xzqh/, 2026-12-05); the earlier years and those after
-// 2023 are not published there as pages.
-var mcaLists = map[int]string{
-	2020: "2020/20201201.html",
-	2021: "2021/20211201.html",
-	2022: "2022/202201xzqh.html",
-	2023: "2023/202301xzqh.html",
-}
-
 func divisionSources(time.Time) map[string]string {
-	out := map[string]string{}
-	for y, p := range mcaLists {
-		out[fmt.Sprintf("mca-%d.html", y)] = mcaURL + p
-	}
+	out := map[string]string{"areacodes-result.csv": areacodesURL}
 	out[fmt.Sprintf("ine-diccionario%02d.xlsx", ineLatestList%100)] = fmt.Sprintf("%sdiccionario%02d.xlsx", ineURL, ineLatestList%100)
 	out["ine-ccaa-provincia.htm"] = ineURL + "cod_ccaa_provincia.htm"
 	for y := 2001; y <= ineLatestList; y++ {
@@ -54,10 +48,11 @@ func divisionSources(time.Time) map[string]string {
 	return out
 }
 
-// divisions is split by country (launchpad docs/platform/gears.md section 3.3). China's codes come from the
-// Ministry of Civil Affairs, whose lists are official documents of a state organ and not protected by copyright
-// (中华人民共和国著作权法 第五条), so China's package is public domain. Spain's come from INE, whose statistics are
-// published under CC BY 4.0 (INE, Aviso legal, https://www.ine.es/aviso_legal).
+// divisions is split by country (launchpad docs/platform/gears.md section 3.3), as the licences differ: China's
+// codes come from yescallop/areacodes under CC0 1.0 (its LICENSE), Spain's from INE, whose statistics are
+// published under CC BY 4.0 (INE, Aviso legal, https://www.ine.es/aviso_legal). Both sources publish a new year
+// once a year (P1Y): areacodes the state on 31 December in January, INE the state on 1 January early in the year;
+// each package covers up to the day its latest year describes.
 var divisions = build.Recipe{
 	Sources: divisionSources,
 	Units:   []string{datapack.CountryUnit + "CN", datapack.CountryUnit + "ES"},
@@ -65,21 +60,23 @@ var divisions = build.Recipe{
 		meta := datapack.Meta{Columns: DivisionColumns, Keys: divisionKeys}
 		var files []string
 		for f := range divisionSources(time.Time{}) {
-			if strings.HasPrefix(f, "mca-") == (unit == datapack.CountryUnit+"CN") {
+			if strings.HasPrefix(f, "areacodes-") == (unit == datapack.CountryUnit+"CN") {
 				files = append(files, f)
 			}
 		}
 		slices.Sort(files)
 		if unit == datapack.CountryUnit+"CN" {
-			return build.Package{License: "public domain", Files: files, Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+			return build.Package{License: "CC0-1.0", Updates: "P1Y", Files: files, Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+				meta.Covers = fmt.Sprintf("%d-12-31", areacodesLatestYear)
 				rows, err := cnDivisions(sources)
 				return meta, rows, err
 			}}
 		}
 		return build.Package{
-			License: "CC-BY-4.0", Files: files,
+			License: "CC-BY-4.0", Updates: "P1Y", Files: files,
 			Attribution: "Fuente: Instituto Nacional de Estadística (INE), Relación de municipios, provincias, comunidades autónomas y sus códigos (https://www.ine.es), CC BY 4.0",
 			Build: func(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
+				meta.Covers = fmt.Sprintf("%d-01-01", ineLatestList)
 				rows, err := esDivisions(sources)
 				return meta, rows, err
 			},
@@ -167,39 +164,39 @@ func cnISO(code string) string {
 
 type cnEntry struct{ name, parent, parentLevel string }
 
-// cnDivisions reads the Ministry's yearly lists. A list gives the codes at the end of its year; a code new in a
-// list, renamed or moved under another division counts from the first day of that year (gearkit's rule for dates
-// known to the year), and one missing from a list ends on the first day of that year. Codes in the first list
-// start before the history. The level follows GB/T 2260: xx0000 province, xxxx00 prefecture, else county; a
-// county's parent is its prefecture when the list has one, else its province (municipalities directly under the
-// central government and counties directly under a province). Names lose the list's mark * (its note 2: codes
-// whose third and fourth digits are 90 are counties directly under a province).
+// cnDivisions reads the yearly lists out of areacodes' table: a record's code and name are in the list of every
+// year from its start (启用时间) up to, not including, its end (变更/弃用时间), and the lists give the codes on
+// 31 December of their year. A code new in a list, renamed or moved under another division counts from the first
+// day of that year (gearkit's rule for dates known to the year), and one missing from a list ends on the first day
+// of that year. Codes in the first list (1981) start before the history. The level follows GB/T 2260: xx0000
+// province, xxxx00 prefecture, else county; a county's parent is its prefecture when the list has one, else its
+// province (municipalities directly under the central government and counties directly under a province). A
+// withdrawn record's successors are its new codes (新代码) without a year of their own: a code followed by [year]
+// took over part of the area while the record was still in use (areacodes' README).
 func cnDivisions(sources *os.Root) ([]datapack.Row, error) {
-	years := slices.Sorted(maps.Keys(mcaLists))
+	recs, err := areacodesRecords(sources)
+	if err != nil {
+		return nil, err
+	}
+	const first = 1981
+	years := make([]int, 0, areacodesLatestYear-first+1)
+	for y := first; y <= areacodesLatestYear; y++ {
+		years = append(years, y)
+	}
+	successors := map[string]map[int]string{}
 	lists := make([]map[string]cnEntry, len(years))
-	code := regexp.MustCompile(`^\d{6}$`)
 	for i, y := range years {
-		b, err := sources.ReadFile(fmt.Sprintf("mca-%d.html", y))
-		if err != nil {
-			return nil, err
-		}
 		names := map[string]string{}
-		for _, cells := range tableRows(b) {
-			var nonEmpty []string
-			for _, c := range cells {
-				if c != "" {
-					nonEmpty = append(nonEmpty, c)
+		for _, r := range recs {
+			if r.start <= y && (r.end == 0 || y < r.end) {
+				if _, dup := names[r.code]; dup {
+					return nil, fmt.Errorf("areacodes-result.csv: %s in use twice in %d", r.code, y)
 				}
-			}
-			if len(nonEmpty) == 2 && code.MatchString(nonEmpty[0]) {
-				if _, dup := names[nonEmpty[0]]; dup {
-					return nil, fmt.Errorf("mca-%d.html: %s listed twice", y, nonEmpty[0])
-				}
-				names[nonEmpty[0]] = strings.TrimSuffix(nonEmpty[1], "*")
+				names[r.code] = r.name
 			}
 		}
-		if len(names) < 3000 {
-			return nil, fmt.Errorf("mca-%d.html: only %d codes read", y, len(names))
+		if len(names) < 2500 {
+			return nil, fmt.Errorf("areacodes-result.csv: only %d codes in use in %d", len(names), y)
 		}
 		list := map[string]cnEntry{}
 		for c, n := range names {
@@ -216,12 +213,20 @@ func cnDivisions(sources *os.Root) ([]datapack.Row, error) {
 			}
 			if e.parent != "" {
 				if _, ok := names[e.parent]; !ok {
-					return nil, fmt.Errorf("mca-%d.html: %s has no parent %s", y, c, e.parent)
+					return nil, fmt.Errorf("areacodes-result.csv: %s has no parent %s in %d", c, e.parent, y)
 				}
 			}
 			list[c] = e
 		}
 		lists[i] = list
+	}
+	for _, r := range recs {
+		if r.withdrawn {
+			if successors[r.code] == nil {
+				successors[r.code] = map[int]string{}
+			}
+			successors[r.code][r.end] = strings.Join(r.successors, " ")
+		}
 	}
 	all := map[string]bool{}
 	for _, l := range lists {
@@ -238,6 +243,9 @@ func cnDivisions(sources *os.Root) ([]datapack.Row, error) {
 			switch {
 			case cur != nil && (!ok || e != curEntry):
 				cur.To = yearStart(y)
+				if s := successors[c][y]; !ok && s != "" {
+					cur.Values["successors"] = s
+				}
 				rows = append(rows, *cur)
 				cur = nil
 			}
@@ -260,6 +268,71 @@ func cnDivisions(sources *os.Root) ([]datapack.Row, error) {
 		}
 	}
 	return rows, nil
+}
+
+type areacodesRecord struct {
+	code, name string
+	start, end int
+	withdrawn  bool
+	successors []string
+}
+
+var areacodesLevel = map[string]string{"省级": "province", "地级": "prefecture", "县级": "county"}
+
+// areacodesRecords reads areacodes' table: 代码, 一级行政区, 二级行政区, 名称, 级别, 状态 (在用 in use, 变更 renamed,
+// 弃用 withdrawn), 启用时间, 变更/弃用时间 (empty while in use), 新代码 (codes separated by ;, each with an
+// optional [year]).
+func areacodesRecords(sources *os.Root) ([]areacodesRecord, error) {
+	b, err := sources.ReadFile("areacodes-result.csv")
+	if err != nil {
+		return nil, err
+	}
+	r := csv.NewReader(bytes.NewReader(bytes.TrimPrefix(b, []byte("\uFEFF"))))
+	all, err := r.ReadAll()
+	if err != nil {
+		return nil, fmt.Errorf("areacodes-result.csv: %w", err)
+	}
+	header := []string{"代码", "一级行政区", "二级行政区", "名称", "级别", "状态", "启用时间", "变更/弃用时间", "新代码"}
+	if len(all) == 0 || !slices.Equal(all[0], header) {
+		return nil, fmt.Errorf("areacodes-result.csv: header is not %v", header)
+	}
+	code := regexp.MustCompile(`^\d{6}$`)
+	successor := regexp.MustCompile(`^(\d{6})(?:\[(\d{4})\])?$`)
+	var out []areacodesRecord
+	for _, f := range all[1:] {
+		rec := areacodesRecord{code: f[0], name: f[3], withdrawn: f[5] == "弃用"}
+		bad := func(why string) error { return fmt.Errorf("areacodes-result.csv: record %v: %s", f, why) }
+		if !code.MatchString(rec.code) || areacodesLevel[f[4]] != cnLevel(rec.code) {
+			return nil, bad("code and level disagree with GB/T 2260")
+		}
+		if rec.start, err = strconv.Atoi(f[6]); err != nil {
+			return nil, bad("start year")
+		}
+		if f[7] != "" {
+			if rec.end, err = strconv.Atoi(f[7]); err != nil || rec.end <= rec.start {
+				return nil, bad("end year")
+			}
+		}
+		if (f[5] == "在用") != (rec.end == 0) || f[5] != "在用" && f[5] != "变更" && f[5] != "弃用" {
+			return nil, bad("status")
+		}
+		if max(rec.start, rec.end) > areacodesLatestYear {
+			return nil, bad(fmt.Sprintf("a year after %d: raise areacodesLatestYear", areacodesLatestYear))
+		}
+		if rec.withdrawn && f[8] != "" {
+			for _, n := range strings.Split(f[8], ";") {
+				m := successor.FindStringSubmatch(n)
+				if m == nil {
+					return nil, bad("new code " + n)
+				}
+				if m[2] == "" || m[2] == f[7] {
+					rec.successors = append(rec.successors, m[1])
+				}
+			}
+		}
+		out = append(out, rec)
+	}
+	return out, nil
 }
 
 func cnLevel(code string) string {

@@ -1,6 +1,6 @@
 {
  "operation": "parseAddresses",
- "note": "Addresses written for these cases from the division names of the Ministry's and INE's lists, with invented streets and numbers; INE's own address (Avenida de Manoteras, 50-52, 28050 Madrid) as its site gives it. 朝阳区 is a county of 北京市 (110105) and of 长春市 (220104); Castejón a municipality of Cuenca (16067) and of Navarra (31070). The postal code 08002 is in Barcelona (INE province 08). 下城区 was withdrawn in 2021, Palma de Mallorca is the name of 07040 from 2012-07-16 to 2017-01-30.",
+ "note": "Addresses written for these cases from the division names of the Ministry's and INE's lists, with invented streets and numbers; INE's own address (Avenida de Manoteras, 50-52, 28050 Madrid) as its site gives it. 朝阳区 is a county of 北京市 (110105) and of 长春市 (220104); Castejón a municipality of Cuenca (16067) and of Navarra (31070). The postal code 08002 is in Barcelona (INE province 08). 下城区 was withdrawn in 2021; a CN division's valid_from is the start year areacodes gives, when after 1981; Palma de Mallorca is the name of 07040 from 2012-07-16 to 2017-01-30.",
  "cases": [
   {
    "detail": "月坛南街57号",
@@ -42,7 +42,8 @@
     {
      "code": "440305",
      "level": "county",
-     "name": "南山区"
+     "name": "南山区",
+     "valid_from": "1990-01-01"
     }
    ],
    "params": {
@@ -50,7 +51,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "广东深圳南山区科技园"
   },
   {
@@ -106,7 +107,8 @@
     {
      "code": "220104",
      "level": "county",
-     "name": "朝阳区"
+     "name": "朝阳区",
+     "valid_from": "1983-01-01"
     }
    ],
    "params": {
@@ -114,7 +116,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "吉林省长春市朝阳区人民大街"
   },
   {
@@ -129,7 +131,8 @@
     {
      "code": "310115",
      "level": "county",
-     "name": "浦东新区"
+     "name": "浦东新区",
+     "valid_from": "1992-01-01"
     }
    ],
    "params": {
@@ -138,7 +141,7 @@
    },
    "postal_code": "200120",
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "上海市浦东新区世纪大道100号 邮编200120"
   },
   {
@@ -152,7 +155,8 @@
     {
      "code": "422800",
      "level": "prefecture",
-     "name": "恩施土家族苗族自治州"
+     "name": "恩施土家族苗族自治州",
+     "valid_from": "1993-01-01"
     },
     {
      "code": "422801",
@@ -165,7 +169,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "湖北省恩施土家族苗族自治州恩施市"
   },
   {
@@ -184,7 +188,8 @@
     {
      "code": "150102",
      "level": "county",
-     "name": "新城区"
+     "name": "新城区",
+     "valid_from": "1983-01-01"
     }
    ],
    "params": {
@@ -192,7 +197,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "内蒙古呼和浩特市新城区"
   },
   {
@@ -201,7 +206,8 @@
      "code": "460000",
      "iso": "CN-HI",
      "level": "province",
-     "name": "海南省"
+     "name": "海南省",
+     "valid_from": "1988-01-01"
     }
    ],
    "params": {
@@ -209,7 +215,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "海南"
   },
   {
@@ -252,7 +258,8 @@
     {
      "code": "440106",
      "level": "county",
-     "name": "天河区"
+     "name": "天河区",
+     "valid_from": "1985-01-01"
     }
    ],
    "params": {
@@ -260,7 +267,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "广东省广州市天河区体育西路１０３号"
   },
   {
@@ -292,7 +299,8 @@
     {
      "code": "330106",
      "level": "county",
-     "name": "西湖区"
+     "name": "西湖区",
+     "valid_from": "1983-01-01"
     }
    ],
    "params": {
@@ -300,7 +308,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "中国浙江省杭州市西湖区"
   },
   {
@@ -320,7 +328,8 @@
     {
      "code": "650102",
      "level": "county",
-     "name": "天山区"
+     "name": "天山区",
+     "valid_from": "1983-01-01"
     }
    ],
    "params": {
@@ -328,7 +337,7 @@
     "date": "2026-12-06"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2023/202301xzqh.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "新疆乌鲁木齐市天山区，解放北路"
   },
   {
@@ -349,7 +358,8 @@
      "code": "330103",
      "level": "county",
      "name": "下城区",
-     "valid_to": "2021-01-01"
+     "valid_to": "2021-01-01",
+     "valid_from": "1983-01-01"
     }
    ],
    "params": {
@@ -357,7 +367,7 @@
     "date": "2020-06-01"
    },
    "problems": [],
-   "source": "https://www.mca.gov.cn/mzsj/xzqh/2021/20211201.html",
+   "source": "https://github.com/yescallop/areacodes/blob/master/result.csv",
    "value": "杭州市下城区体育场路"
   },
   {

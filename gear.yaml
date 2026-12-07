@@ -37,20 +37,22 @@ models: []
 data:
   - name: divisions-country-CN
     format: 1
-    version: "2026.12.05"
-    release: https://github.com/ZhijieGears/address/releases/download/data/divisions/2026.12.05/divisions-country-CN.gpk
-    size: 233679
-    sha256: 31356a10e081252d596dfa9043619716ac054e22e909dd09e6b3e052f4bc9f9e
-    license: public domain
+    version: "2026.12.07"
+    release: https://github.com/ZhijieGears/address/releases/download/data/divisions/2026.12.07/divisions-country-CN.gpk
+    size: 453059
+    sha256: 1d4ce5a4dc0a5bb071611805ab2eb627221563f822a1631e676130a8808e7532
+    license: CC0-1.0
     attribution: ""
+    updates: P1Y
   - name: divisions-country-ES
     format: 1
-    version: "2026.12.05"
-    release: https://github.com/ZhijieGears/address/releases/download/data/divisions/2026.12.05/divisions-country-ES.gpk
-    size: 627328
-    sha256: e9ee9ec962c292b0ce25cc12b11dacde5254f2e8c9a1586ba3ab779146a8a519
+    version: "2026.12.07"
+    release: https://github.com/ZhijieGears/address/releases/download/data/divisions/2026.12.07/divisions-country-ES.gpk
+    size: 627368
+    sha256: a5bee8804024b6a053a27a16826b0297fe1d163b6cf4b1e5006c57cc5b57906b
     license: CC-BY-4.0
     attribution: "Fuente: Instituto Nacional de Estadística (INE), Relación de municipios, provincias, comunidades autónomas y sus códigos (https://www.ine.es), CC BY 4.0"
+    updates: P1Y
   - name: postalformat
     format: 1
     version: "2026.12.05"

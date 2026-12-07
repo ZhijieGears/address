@@ -29,15 +29,22 @@ import (
 	"github.com/ZhijieGears/address/internal/casejson"
 )
 
-func dataDir(t *testing.T) string {
+// installed installs this Gear's data in one directory and identifier's (gear.yaml needs) in its own, as setup
+// does (.gears/data/<Gear>), and gives c with the needs chain's directories.
+func installed(t *testing.T, c gearkit.Config) (string, gearkit.Config) {
 	t.Helper()
-	dir := t.TempDir()
-	for _, m := range [][]byte{Manifest, identifier.Manifest} {
+	own, ids := t.TempDir(), t.TempDir()
+	for dir, m := range map[string][]byte{own: Manifest, ids: identifier.Manifest} {
 		if err := datapack.Install(dir, m); err != nil {
 			t.Fatal(err)
 		}
 	}
-	return dir
+	return own, withIdentifier(c, ids)
+}
+
+func withIdentifier(c gearkit.Config, dir string) gearkit.Config {
+	c.Needs = map[string]gearkit.Needed{"identifier": {Data: dir}}
+	return c
 }
 
 func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
@@ -50,6 +57,12 @@ func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 		false, slog.New(slog.NewJSONHandler(io.Discard, nil))))
 	t.Cleanup(s.Close)
 	return s
+}
+
+func installedServer(t *testing.T) *httptest.Server {
+	t.Helper()
+	dir, c := installed(t, gearkit.Config{})
+	return serverWith(t, dir, c)
 }
 
 func paths(t *testing.T) map[string]string {
@@ -169,14 +182,14 @@ func TestManifestListsEveryOperation(t *testing.T) {
 }
 
 func TestServes(t *testing.T) {
-	dir := dataDir(t)
+	dir, c := installed(t, gearkit.Config{})
 	if len(paths(t)) == 0 {
-		if _, err := Open(dir, gearkit.Config{}); err == nil {
+		if _, err := Open(dir, c); err == nil {
 			t.Fatal("the Gear starts without any operation in its contract")
 		}
 		return
 	}
-	s := serverWith(t, dir, gearkit.Config{})
+	s := serverWith(t, dir, c)
 	resp, err := http.Get(s.URL + "/manifest")
 	if err != nil {
 		t.Fatal(err)
@@ -207,7 +220,8 @@ func TestCasesOverHTTP(t *testing.T) {
 	if len(files) == 0 {
 		return
 	}
-	s := serverWith(t, dataDir(t), gearkit.Config{})
+	dir, c := installed(t, gearkit.Config{})
+	s := serverWith(t, dir, c)
 	for _, path := range files {
 		for _, p := range caseProblems(s, paths, readCases(t, path), limits(t, paths)) {
 			t.Error(p)
@@ -230,8 +244,7 @@ var unitCase = map[string]struct{ file, note string }{
 // (launchpad docs/platform/performance.md section 2); gearcheck -race runs this under the race detector in CI.
 func TestLazyUnitsLoadOnFirstUse(t *testing.T) {
 	paths, _ := caseFiles(t)
-	dir := dataDir(t)
-	lazy := gearkit.LoadModes()["lazy"]
+	dir, lazy := installed(t, gearkit.LoadModes()["lazy"])
 	_, units, err := New(dir, lazy)
 	if len(paths) == 0 {
 		return
@@ -463,7 +476,7 @@ var rejected = []struct {
 }
 
 func TestGearErrors(t *testing.T) {
-	s := serverWith(t, dataDir(t), gearkit.Config{})
+	s := installedServer(t)
 	for _, c := range []struct {
 		name, path string
 		body       any
@@ -479,7 +492,7 @@ func TestGearErrors(t *testing.T) {
 			t.Errorf("%s: %d %s %v", c.name, code, body, err)
 		}
 	}
-	empty := serverWith(t, t.TempDir(), gearkit.Config{})
+	empty := serverWith(t, t.TempDir(), withIdentifier(gearkit.Config{}, t.TempDir()))
 	for path, body := range map[string]any{
 		"/divisions/lookup":    map[string]any{"country": "ES", "values": []string{"28"}},
 		"/divisions/list":      map[string]any{"country": "CN", "queries": []any{map[string]any{}}},
@@ -499,7 +512,7 @@ func TestGearErrors(t *testing.T) {
 	if err := datapack.Install(own, Manifest); err != nil {
 		t.Fatal(err)
 	}
-	noPhones := serverWith(t, own, gearkit.Config{})
+	noPhones := serverWith(t, own, withIdentifier(gearkit.Config{}, t.TempDir()))
 	code, _, b, err := post(noPhones.URL+"/contacts/extract", map[string]any{"country": "CN", "values": []string{"张三 北京市"}})
 	if err != nil || code != http.StatusOK {
 		t.Errorf("text without a phone candidate needs no phone data: %d %s %v", code, b, err)
@@ -509,6 +522,19 @@ func TestGearErrors(t *testing.T) {
 	_ = json.Unmarshal(b, &p)
 	if err != nil || code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
 		t.Errorf("phones without identifier's data: %d %s %v", code, b, err)
+	}
+}
+
+// identifier's data sits in its own directory, as setup installs it (.gears/data/identifier), and reaches address
+// through the config's needs (launchpad docs/platform/gears.md section 3.3).
+func TestPhonesReadTheNeededGearsDirectory(t *testing.T) {
+	s := installedServer(t)
+	code, _, b, err := post(s.URL+"/contacts/extract", map[string]any{"country": "CN", "values": []string{"张三 13800138000"}})
+	if err != nil || code != http.StatusOK || !strings.Contains(string(b), "+8613800138000") {
+		t.Errorf("phones with identifier's data in its own directory: %d %s %v", code, b, err)
+	}
+	if _, err := Open(t.TempDir(), gearkit.Config{}); err == nil {
+		t.Error("the Gear opens without a directory for identifier")
 	}
 }
 
@@ -533,7 +559,7 @@ func TestDivisionCountriesHaveTheirPackages(t *testing.T) {
 }
 
 func TestRejectedRequests(t *testing.T) {
-	server := sync.OnceValue(func() *httptest.Server { return serverWith(t, dataDir(t), gearkit.Config{}) })
+	server := sync.OnceValue(func() *httptest.Server { return installedServer(t) })
 	for _, c := range rejected {
 		code, ct, body, err := post(server().URL+c.path, c.body)
 		var p map[string]any

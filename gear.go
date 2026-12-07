@@ -57,9 +57,9 @@ func unit[T any](units *gearkit.Units, data *datapack.Set, name string, build fu
 
 // New opens the Gear on a data directory. Its load units (launchpad docs/platform/performance.md section 2) are the
 // data packages: each country's divisions with the indexes derived from them, each country's postal codes, and
-// the postal code formats compiled from postalformat; the rules of extractContacts; and the identifier Gear (gear.yaml needs, launchpad
-// docs/platform/gears.md section 2.2) opened on the same directory, whose phonemeta package the setup installs
-// with this Gear's; all at start-up unless the config makes them lazy.
+// the postal code formats compiled from postalformat; the rules of extractContacts; and the identifier Gear
+// (gear.yaml needs, launchpad docs/platform/gears.md section 2.2) opened on its own directory and config, which
+// c.Need gives; all at start-up unless the config makes them lazy.
 func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 	units := gearkit.NewUnits(c)
 	data, err := units.Data(dataDir, Manifest)
@@ -88,8 +88,12 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 		}
 	}
 	g.contacts = gearkit.Unit(units, "contacts", func() (*ops.ContactRules, error) { return ops.NewContactRules(), nil })
+	idDir, idConfig, err := c.Need("identifier")
+	if err != nil {
+		return nil, nil, err
+	}
 	g.phones = gearkit.Unit(units, "identifier", func() (*identifier.Gear, error) {
-		id, _, err := identifier.New(dataDir, c)
+		id, _, err := identifier.New(idDir, idConfig)
 		return id, err
 	})
 	if err := units.Start(); err != nil {

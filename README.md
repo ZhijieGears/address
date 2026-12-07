@@ -57,7 +57,7 @@
 - 姓名在人名的 Gear 做出来以前是启发式：中国是两到四个汉字、不是区划名、末字不像地址（路、号、园、区……）的第一段；西班牙是一到五个不含数字的词、每个词大写开头或是 de、del、la、y 这类小词、不是街道、市镇或省的第一段。
 - 其余各段按原来的次序连起来（中国直接连，西班牙用“, ”），照 `parseAddresses` 解析。
 
-identifier 用它自己的数据包 `phonemeta`，与这个 Gear 的包装在同一个数据目录里（`needs` 带进来的 Gear 的数据一起装）；没装时文字里有电话候选的请求报 `gear.data_missing`，没有候选的照常回答。
+identifier 用它自己的数据包 `phonemeta`，装在 identifier 自己的数据目录里（launchpad 是 `.gears/data/identifier`，单独运行时 `serve --need-data identifier=DIR`）；这个 Gear 从配置的 `Need("identifier")` 拿到那个目录与 identifier 的配置（配置 JSON 的 `needs.identifier`）交给它，没给目录时打不开。phonemeta 没装时文字里有电话候选的请求报 `gear.data_missing`，没有候选的照常回答。
 
 ## 数据
 
@@ -69,7 +69,7 @@ identifier 用它自己的数据包 `phonemeta`，与这个 Gear 的包装在同
 | `postalformat` | `postalformat` | 每个国家的格式与一级行政区的前缀，快照 | Apache-2.0，libaddressinput（钉在一个提交） |
 | `postcodes` | `postcodes` | 每个国家一行，每个邮政编码一行（它服务的地点），快照；现在有 CN、ES | CC BY 4.0，署名 GeoNames |
 
-加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引）是一个单位，另加 `contacts`（`extractContacts` 的正则）与 `identifier`（打开 identifier Gear，它的单位由它自己管）；默认在启动时加载，配置的 `lazy` 改成第一次用到时。
+加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引）是一个单位，另加 `contacts`（`extractContacts` 的正则）与 `identifier`（打开 identifier Gear，它的单位由它自己的配置管，懒不懒看 `needs.identifier.lazy`）；默认在启动时加载，配置的 `lazy` 改成第一次用到时。
 
 更新：在仓库根目录 `go run ./data/build fetch <表> data/<表>/sources` 取来源当天的文件，`go run ./data/build build <表> data/<表>/sources <输出目录>` 构建，`go run ./data/build list <表> <输出目录> https://github.com/ZhijieGears/address gear.yaml` 写进清单，再跑测试。数据包的发布标签是 `data/<表>/<版本>`，版本是最晚的取回日期。两个来源 `fetch` 可能取不到，这时用 `curl` 下载到来源目录，照同样的格式在 `sources.json` 记下文件名、网址、取回日期与 sha256：
 

@@ -21,8 +21,17 @@ config:
         Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE);
         each data package is one unit with what is derived from it: divisions-country-<CC> (with the indexes of
         listDivisions and parseAddresses), postcodes, postalformat (a country's format compiles on its first use),
-        contacts (the patterns of extractContacts), and identifier (the identifier Gear that extractContacts calls,
-        with its own units).
+        contacts (the patterns of extractContacts), and identifier (the identifier Gear that extractContacts calls;
+        which of its own units load lazily is its config's lazy, under needs.identifier).
+    needs:
+      type: object
+      additionalProperties: false
+      properties:
+        identifier:
+          type: object
+          description: >-
+            The config of the identifier Gear (gear.yaml needs), in the shape of identifier's gear.yaml config; its
+            data directory is not here but where setup installs it (gearkit Config.Need).
 health: /healthz
 models: []
 data:

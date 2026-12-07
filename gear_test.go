@@ -2,6 +2,7 @@ package address
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -19,6 +20,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -566,6 +568,64 @@ func TestRejectedRequests(t *testing.T) {
 		_ = json.Unmarshal(body, &p)
 		if err != nil || code != http.StatusBadRequest || ct != "application/problem+json" || p["code"] != gearkit.CodeInvalidRequest || p["retryable"] != false {
 			t.Errorf("%s: %d %s %s", c.name, code, ct, body)
+		}
+	}
+}
+
+// An answer carries stale next to the version of the package it read: the source publishes every P1Y (gear.yaml
+// updates) and that period has passed since the version date (launchpad docs/platform/gears.md section 3.3). A
+// package whose source has no schedule is never stale.
+func TestAnswersSayWhenTheDataMayBeStale(t *testing.T) {
+	dir, c := installed(t, gearkit.Config{})
+	g, _, err := New(dir, c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m, err := datapack.ParseManifest(Manifest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cn := m.Data[slices.IndexFunc(m.Data, func(d datapack.Published) bool { return d.Name == "divisions-country-CN" })]
+	retrieved, err := time.Parse("2006.01.02", cn.Version)
+	if err != nil || cn.Updates != "P1Y" {
+		t.Fatalf("divisions-country-CN version %s, updates %q: want a retrieval date and P1Y", cn.Version, cn.Updates)
+	}
+	ctx := context.Background()
+	date := gen.NewOptDate(retrieved)
+	for _, k := range []struct {
+		on    time.Time
+		stale bool
+	}{{retrieved.AddDate(1, 0, -1), false}, {retrieved.AddDate(1, 0, 0), true}} {
+		g.now = func() time.Time { return k.on }
+		lookup, err := g.LookupDivisions(ctx, &gen.DivisionLookupRequest{Country: "CN", Date: date, Values: []string{"110000"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		list, err := g.ListDivisions(ctx, &gen.DivisionListRequest{Country: "CN", Date: date, Queries: []gen.DivisionListRequestQueriesItem{{}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		parse, err := g.ParseAddresses(ctx, &gen.ParseRequest{Country: "CN", Date: date, Values: []string{"北京市"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		contacts, err := g.ExtractContacts(ctx, &gen.ContactRequest{Country: "CN", Date: date, Values: []string{"北京市"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		check, err := g.CheckPostalCodes(ctx, &gen.PostalCheckRequest{Country: "ES", Values: []string{"28013"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		postal, err := g.LookupPostalCodes(ctx, &gen.PostalLookupRequest{Country: "ES", Values: []string{"28013"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := []bool{lookup.Stale, list.Stale, parse.Stale, contacts.Stale}; !slices.Equal(got, []bool{k.stale, k.stale, k.stale, k.stale}) {
+			t.Errorf("on %s: divisions answers stale %v, want %v", k.on.Format(time.DateOnly), got, k.stale)
+		}
+		if check.Stale || postal.Stale {
+			t.Errorf("on %s: postalformat stale %v, postcodes stale %v: their sources publish on no schedule", k.on.Format(time.DateOnly), check.Stale, postal.Stale)
 		}
 	}
 }

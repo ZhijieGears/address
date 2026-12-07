@@ -27,6 +27,10 @@ func (s *CheckPostalCodesOK) encodeFields(e *jx.Encoder) {
 		e.Str(s.Version)
 	}
 	{
+		e.FieldStart("stale")
+		e.Bool(s.Stale)
+	}
+	{
 		e.FieldStart("results")
 		e.ArrStart()
 		for _, elem := range s.Results {
@@ -36,9 +40,10 @@ func (s *CheckPostalCodesOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfCheckPostalCodesOK = [2]string{
+var jsonFieldsNameOfCheckPostalCodesOK = [3]string{
 	0: "version",
-	1: "results",
+	1: "stale",
+	2: "results",
 }
 
 // Decode decodes CheckPostalCodesOK from json.
@@ -62,8 +67,20 @@ func (s *CheckPostalCodesOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"version\"")
 			}
-		case "results":
+		case "stale":
 			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				v, err := d.Bool()
+				s.Stale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stale\"")
+			}
+		case "results":
+			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
 				s.Results = make([]PostalCheckResult, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -90,7 +107,7 @@ func (s *CheckPostalCodesOK) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -1607,6 +1624,10 @@ func (s *ExtractContactsOK) encodeFields(e *jx.Encoder) {
 		e.Str(s.Version)
 	}
 	{
+		e.FieldStart("stale")
+		e.Bool(s.Stale)
+	}
+	{
 		e.FieldStart("results")
 		e.ArrStart()
 		for _, elem := range s.Results {
@@ -1616,10 +1637,11 @@ func (s *ExtractContactsOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfExtractContactsOK = [3]string{
+var jsonFieldsNameOfExtractContactsOK = [4]string{
 	0: "country",
 	1: "version",
-	2: "results",
+	2: "stale",
+	3: "results",
 }
 
 // Decode decodes ExtractContactsOK from json.
@@ -1655,8 +1677,20 @@ func (s *ExtractContactsOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"version\"")
 			}
-		case "results":
+		case "stale":
 			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.Stale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stale\"")
+			}
+		case "results":
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				s.Results = make([]ContactResult, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -1683,7 +1717,7 @@ func (s *ExtractContactsOK) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -1787,6 +1821,10 @@ func (s *ListDivisionsOK) encodeFields(e *jx.Encoder) {
 		e.Str(s.Version)
 	}
 	{
+		e.FieldStart("stale")
+		e.Bool(s.Stale)
+	}
+	{
 		e.FieldStart("results")
 		e.ArrStart()
 		for _, elem := range s.Results {
@@ -1796,10 +1834,11 @@ func (s *ListDivisionsOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfListDivisionsOK = [3]string{
+var jsonFieldsNameOfListDivisionsOK = [4]string{
 	0: "country",
 	1: "version",
-	2: "results",
+	2: "stale",
+	3: "results",
 }
 
 // Decode decodes ListDivisionsOK from json.
@@ -1835,8 +1874,20 @@ func (s *ListDivisionsOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"version\"")
 			}
-		case "results":
+		case "stale":
 			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.Stale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stale\"")
+			}
+		case "results":
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				s.Results = make([]DivisionListResult, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -1863,7 +1914,7 @@ func (s *ListDivisionsOK) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -1927,6 +1978,10 @@ func (s *LookupDivisionsOK) encodeFields(e *jx.Encoder) {
 		e.Str(s.Version)
 	}
 	{
+		e.FieldStart("stale")
+		e.Bool(s.Stale)
+	}
+	{
 		e.FieldStart("results")
 		e.ArrStart()
 		for _, elem := range s.Results {
@@ -1936,10 +1991,11 @@ func (s *LookupDivisionsOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfLookupDivisionsOK = [3]string{
+var jsonFieldsNameOfLookupDivisionsOK = [4]string{
 	0: "country",
 	1: "version",
-	2: "results",
+	2: "stale",
+	3: "results",
 }
 
 // Decode decodes LookupDivisionsOK from json.
@@ -1975,8 +2031,20 @@ func (s *LookupDivisionsOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"version\"")
 			}
-		case "results":
+		case "stale":
 			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.Stale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stale\"")
+			}
+		case "results":
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				s.Results = make([]DivisionResult, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -2003,7 +2071,7 @@ func (s *LookupDivisionsOK) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -2067,6 +2135,10 @@ func (s *LookupPostalCodesOK) encodeFields(e *jx.Encoder) {
 		e.Str(s.Version)
 	}
 	{
+		e.FieldStart("stale")
+		e.Bool(s.Stale)
+	}
+	{
 		e.FieldStart("results")
 		e.ArrStart()
 		for _, elem := range s.Results {
@@ -2076,10 +2148,11 @@ func (s *LookupPostalCodesOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfLookupPostalCodesOK = [3]string{
+var jsonFieldsNameOfLookupPostalCodesOK = [4]string{
 	0: "country",
 	1: "version",
-	2: "results",
+	2: "stale",
+	3: "results",
 }
 
 // Decode decodes LookupPostalCodesOK from json.
@@ -2115,8 +2188,20 @@ func (s *LookupPostalCodesOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"version\"")
 			}
-		case "results":
+		case "stale":
 			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.Stale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stale\"")
+			}
+		case "results":
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				s.Results = make([]PostalLookupResult, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -2143,7 +2228,7 @@ func (s *LookupPostalCodesOK) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -2493,6 +2578,10 @@ func (s *ParseAddressesOK) encodeFields(e *jx.Encoder) {
 		e.Str(s.Version)
 	}
 	{
+		e.FieldStart("stale")
+		e.Bool(s.Stale)
+	}
+	{
 		e.FieldStart("results")
 		e.ArrStart()
 		for _, elem := range s.Results {
@@ -2502,10 +2591,11 @@ func (s *ParseAddressesOK) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfParseAddressesOK = [3]string{
+var jsonFieldsNameOfParseAddressesOK = [4]string{
 	0: "country",
 	1: "version",
-	2: "results",
+	2: "stale",
+	3: "results",
 }
 
 // Decode decodes ParseAddressesOK from json.
@@ -2541,8 +2631,20 @@ func (s *ParseAddressesOK) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"version\"")
 			}
-		case "results":
+		case "stale":
 			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				v, err := d.Bool()
+				s.Stale = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"stale\"")
+			}
+		case "results":
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
 				s.Results = make([]ParsedAddress, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -2569,7 +2671,7 @@ func (s *ParseAddressesOK) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000111,
+		0b00001111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.

@@ -68,6 +68,15 @@ identifier 用它自己的数据包 `phonemeta`，装在 identifier 自己的数
 | `postalformat` | `postalformat` | 每个国家的格式与一级行政区的前缀，快照 | Apache-2.0，libaddressinput（钉在一个提交） |
 | `postcodes` | `postcodes` | 每个国家一行，每个邮政编码一行（它服务的地点），快照；现在有 CN、ES | CC BY 4.0，署名 GeoNames |
 
+每个回答在 `version`（所用的包的版本）旁边带 `stale`：来源按固定周期发布、从版本的日期起已过了一个周期，答案可能落后于来源（launchpad `docs/platform/gears.md` 3.3 节）；`/healthz` 同样列出这些包。各表的周期（清单的 `updates`）与内容管到哪天（包的元数据 `covers`）：
+
+| 包 | 周期 | `covers` | 为什么 |
+| --- | --- | --- | --- |
+| `divisions-country-CN` | `P1Y` | areacodes 最新一年的 12 月 31 日 | areacodes 每年 1 月加上上一年年底的代码（它的 README 与提交历史） |
+| `divisions-country-ES` | `P1Y` | INE 最新的市镇代码表的 1 月 1 日 | INE 每年发布当年 1 月 1 日的代码表与上一年的变更 |
+| `postalformat` | 没有 | 没有 | 钉在 libaddressinput 的一个提交，上游不定期改 |
+| `postcodes` | 没有 | 没有 | GeoNames 的邮政编码文件不定期更新，readme 没有周期 |
+
 加载单位就是这些包，每个包连同从它建出的东西（区划的下级与名称索引）是一个单位，另加 `contacts`（`extractContacts` 的正则）与 `identifier`（打开 identifier Gear，它的单位由它自己的配置管，懒不懒看 `needs.identifier.lazy`）；默认在启动时加载，配置的 `lazy` 改成第一次用到时。
 
 更新：在仓库根目录 `go run ./data/build fetch <表> data/<表>/sources` 取来源当天的文件，`go run ./data/build build <表> data/<表>/sources <输出目录>` 构建，`go run ./data/build list <表> <输出目录> https://github.com/ZhijieGears/address gear.yaml` 写进清单，再跑测试。数据包的发布标签是 `data/<表>/<版本>`，版本是最晚的取回日期。两个来源 `fetch` 可能取不到，这时用 `curl` 下载到来源目录，照同样的格式在 `sources.json` 记下文件名、网址、取回日期与 sha256：

@@ -52,12 +52,19 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [country, version, results]
+                required: [country, version, stale, results]
                 properties:
                   country: {type: string}
                   version:
                     type: string
                     description: Version of the country's division package that answered, for example 2026.12.05
+                  stale:
+                    type: boolean
+                    description: >-
+                      Whether the package of version may lag behind its source: the source publishes on a schedule (the
+                      package's update period in gear.yaml, P1Y for the division packages) and that period has passed since
+                      the version date. The answer is still the package's; the source has likely published changes it lacks.
+                      Always false for a package whose source publishes on no schedule (postalformat, postcodes).
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/DivisionResult'}
@@ -83,10 +90,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [country, version, results]
+                required: [country, version, stale, results]
                 properties:
                   country: {type: string}
                   version: {type: string, description: Version of the country's division package}
+                  stale: {type: boolean, description: "As in lookupDivisions: whether the package of version may lag behind its source."}
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/DivisionListResult'}
@@ -114,9 +122,10 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [version, results]
+                required: [version, stale, results]
                 properties:
                   version: {type: string, description: Version of the postalformat package}
+                  stale: {type: boolean, description: "As in lookupDivisions: whether the package of version may lag behind its source."}
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/PostalCheckResult'}
@@ -144,10 +153,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [country, version, results]
+                required: [country, version, stale, results]
                 properties:
                   country: {type: string}
                   version: {type: string, description: Version of the postcodes package}
+                  stale: {type: boolean, description: "As in lookupDivisions: whether the package of version may lag behind its source."}
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/PostalLookupResult'}
@@ -182,10 +192,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [country, version, results]
+                required: [country, version, stale, results]
                 properties:
                   country: {type: string}
                   version: {type: string, description: Version of the country's division package used}
+                  stale: {type: boolean, description: "As in lookupDivisions: whether the package of version may lag behind its source."}
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/ParsedAddress'}
@@ -217,10 +228,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [country, version, results]
+                required: [country, version, stale, results]
                 properties:
                   country: {type: string}
                   version: {type: string, description: Version of the country's division package used}
+                  stale: {type: boolean, description: "As in lookupDivisions: whether the package of version may lag behind its source."}
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/ContactResult'}

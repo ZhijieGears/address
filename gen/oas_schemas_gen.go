@@ -15,13 +15,20 @@ func (s *ProblemStatusCode) Error() string {
 
 type CheckPostalCodesOK struct {
 	// Version of the postalformat package.
-	Version string              `json:"version"`
+	Version string `json:"version"`
+	// As in lookupDivisions: whether the package of version may lag behind its source.
+	Stale   bool                `json:"stale"`
 	Results []PostalCheckResult `json:"results"`
 }
 
 // GetVersion returns the value of Version.
 func (s *CheckPostalCodesOK) GetVersion() string {
 	return s.Version
+}
+
+// GetStale returns the value of Stale.
+func (s *CheckPostalCodesOK) GetStale() bool {
+	return s.Stale
 }
 
 // GetResults returns the value of Results.
@@ -32,6 +39,11 @@ func (s *CheckPostalCodesOK) GetResults() []PostalCheckResult {
 // SetVersion sets the value of Version.
 func (s *CheckPostalCodesOK) SetVersion(val string) {
 	s.Version = val
+}
+
+// SetStale sets the value of Stale.
+func (s *CheckPostalCodesOK) SetStale(val bool) {
+	s.Stale = val
 }
 
 // SetResults sets the value of Results.
@@ -640,7 +652,9 @@ func (s *DivisionResultStatus) UnmarshalText(data []byte) error {
 type ExtractContactsOK struct {
 	Country string `json:"country"`
 	// Version of the country's division package used.
-	Version string          `json:"version"`
+	Version string `json:"version"`
+	// As in lookupDivisions: whether the package of version may lag behind its source.
+	Stale   bool            `json:"stale"`
 	Results []ContactResult `json:"results"`
 }
 
@@ -652,6 +666,11 @@ func (s *ExtractContactsOK) GetCountry() string {
 // GetVersion returns the value of Version.
 func (s *ExtractContactsOK) GetVersion() string {
 	return s.Version
+}
+
+// GetStale returns the value of Stale.
+func (s *ExtractContactsOK) GetStale() bool {
+	return s.Stale
 }
 
 // GetResults returns the value of Results.
@@ -669,6 +688,11 @@ func (s *ExtractContactsOK) SetVersion(val string) {
 	s.Version = val
 }
 
+// SetStale sets the value of Stale.
+func (s *ExtractContactsOK) SetStale(val bool) {
+	s.Stale = val
+}
+
 // SetResults sets the value of Results.
 func (s *ExtractContactsOK) SetResults(val []ContactResult) {
 	s.Results = val
@@ -679,7 +703,9 @@ type Level string
 type ListDivisionsOK struct {
 	Country string `json:"country"`
 	// Version of the country's division package.
-	Version string               `json:"version"`
+	Version string `json:"version"`
+	// As in lookupDivisions: whether the package of version may lag behind its source.
+	Stale   bool                 `json:"stale"`
 	Results []DivisionListResult `json:"results"`
 }
 
@@ -691,6 +717,11 @@ func (s *ListDivisionsOK) GetCountry() string {
 // GetVersion returns the value of Version.
 func (s *ListDivisionsOK) GetVersion() string {
 	return s.Version
+}
+
+// GetStale returns the value of Stale.
+func (s *ListDivisionsOK) GetStale() bool {
+	return s.Stale
 }
 
 // GetResults returns the value of Results.
@@ -708,6 +739,11 @@ func (s *ListDivisionsOK) SetVersion(val string) {
 	s.Version = val
 }
 
+// SetStale sets the value of Stale.
+func (s *ListDivisionsOK) SetStale(val bool) {
+	s.Stale = val
+}
+
 // SetResults sets the value of Results.
 func (s *ListDivisionsOK) SetResults(val []DivisionListResult) {
 	s.Results = val
@@ -716,7 +752,13 @@ func (s *ListDivisionsOK) SetResults(val []DivisionListResult) {
 type LookupDivisionsOK struct {
 	Country string `json:"country"`
 	// Version of the country's division package that answered, for example 2026.12.05.
-	Version string           `json:"version"`
+	Version string `json:"version"`
+	// Whether the package of version may lag behind its source: the source publishes on a schedule (the
+	// package's update period in gear.yaml, P1Y for the division packages) and that period has passed
+	// since the version date. The answer is still the package's; the source has likely published changes
+	// it lacks. Always false for a package whose source publishes on no schedule (postalformat,
+	// postcodes).
+	Stale   bool             `json:"stale"`
 	Results []DivisionResult `json:"results"`
 }
 
@@ -728,6 +770,11 @@ func (s *LookupDivisionsOK) GetCountry() string {
 // GetVersion returns the value of Version.
 func (s *LookupDivisionsOK) GetVersion() string {
 	return s.Version
+}
+
+// GetStale returns the value of Stale.
+func (s *LookupDivisionsOK) GetStale() bool {
+	return s.Stale
 }
 
 // GetResults returns the value of Results.
@@ -745,6 +792,11 @@ func (s *LookupDivisionsOK) SetVersion(val string) {
 	s.Version = val
 }
 
+// SetStale sets the value of Stale.
+func (s *LookupDivisionsOK) SetStale(val bool) {
+	s.Stale = val
+}
+
 // SetResults sets the value of Results.
 func (s *LookupDivisionsOK) SetResults(val []DivisionResult) {
 	s.Results = val
@@ -753,7 +805,9 @@ func (s *LookupDivisionsOK) SetResults(val []DivisionResult) {
 type LookupPostalCodesOK struct {
 	Country string `json:"country"`
 	// Version of the postcodes package.
-	Version string               `json:"version"`
+	Version string `json:"version"`
+	// As in lookupDivisions: whether the package of version may lag behind its source.
+	Stale   bool                 `json:"stale"`
 	Results []PostalLookupResult `json:"results"`
 }
 
@@ -765,6 +819,11 @@ func (s *LookupPostalCodesOK) GetCountry() string {
 // GetVersion returns the value of Version.
 func (s *LookupPostalCodesOK) GetVersion() string {
 	return s.Version
+}
+
+// GetStale returns the value of Stale.
+func (s *LookupPostalCodesOK) GetStale() bool {
+	return s.Stale
 }
 
 // GetResults returns the value of Results.
@@ -780,6 +839,11 @@ func (s *LookupPostalCodesOK) SetCountry(val string) {
 // SetVersion sets the value of Version.
 func (s *LookupPostalCodesOK) SetVersion(val string) {
 	s.Version = val
+}
+
+// SetStale sets the value of Stale.
+func (s *LookupPostalCodesOK) SetStale(val bool) {
+	s.Stale = val
 }
 
 // SetResults sets the value of Results.
@@ -1112,7 +1176,9 @@ func (o OptString) Or(d string) string {
 type ParseAddressesOK struct {
 	Country string `json:"country"`
 	// Version of the country's division package used.
-	Version string          `json:"version"`
+	Version string `json:"version"`
+	// As in lookupDivisions: whether the package of version may lag behind its source.
+	Stale   bool            `json:"stale"`
 	Results []ParsedAddress `json:"results"`
 }
 
@@ -1124,6 +1190,11 @@ func (s *ParseAddressesOK) GetCountry() string {
 // GetVersion returns the value of Version.
 func (s *ParseAddressesOK) GetVersion() string {
 	return s.Version
+}
+
+// GetStale returns the value of Stale.
+func (s *ParseAddressesOK) GetStale() bool {
+	return s.Stale
 }
 
 // GetResults returns the value of Results.
@@ -1139,6 +1210,11 @@ func (s *ParseAddressesOK) SetCountry(val string) {
 // SetVersion sets the value of Version.
 func (s *ParseAddressesOK) SetVersion(val string) {
 	s.Version = val
+}
+
+// SetStale sets the value of Stale.
+func (s *ParseAddressesOK) SetStale(val bool) {
+	s.Stale = val
 }
 
 // SetResults sets the value of Results.

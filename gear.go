@@ -153,7 +153,7 @@ func (g *Gear) LookupDivisions(_ context.Context, req *gen.DivisionLookupRequest
 	}
 	key := string(req.Key.Or(gen.DivisionLookupRequestKeyNational))
 	day := g.day(req.Date)
-	out := &gen.LookupDivisionsOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Results: make([]gen.DivisionResult, len(req.Values))}
+	out := &gen.LookupDivisionsOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Stale: d.Pack.Stale(g.now()), Results: make([]gen.DivisionResult, len(req.Values))}
 	for i, v := range req.Values {
 		out.Results[i] = d.Lookup(key, string(req.Level.Value), v, day)
 	}
@@ -171,7 +171,7 @@ func (g *Gear) ListDivisions(_ context.Context, req *gen.DivisionListRequest) (*
 		return nil, err
 	}
 	day := g.day(req.Date)
-	out := &gen.ListDivisionsOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Results: make([]gen.DivisionListResult, len(req.Queries))}
+	out := &gen.ListDivisionsOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Stale: d.Pack.Stale(g.now()), Results: make([]gen.DivisionListResult, len(req.Queries))}
 	for i, q := range req.Queries {
 		out.Results[i] = d.List(strings.TrimSpace(q.Parent.Value), string(q.Level.Value), day)
 	}
@@ -184,7 +184,7 @@ func (g *Gear) ParseAddresses(_ context.Context, req *gen.ParseRequest) (*gen.Pa
 		return nil, err
 	}
 	day := g.day(req.Date)
-	out := &gen.ParseAddressesOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Results: make([]gen.ParsedAddress, len(req.Values))}
+	out := &gen.ParseAddressesOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Stale: d.Pack.Stale(g.now()), Results: make([]gen.ParsedAddress, len(req.Values))}
 	for i, v := range req.Values {
 		out.Results[i] = d.Parse(v, day)
 	}
@@ -226,7 +226,7 @@ func (g *Gear) ExtractContacts(ctx context.Context, req *gen.ContactRequest) (*g
 		}
 	}
 	day := g.day(req.Date)
-	out := &gen.ExtractContactsOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Results: make([]gen.ContactResult, len(req.Values))}
+	out := &gen.ExtractContactsOK{Country: string(req.Country), Version: d.Pack.Meta.Version, Stale: d.Pack.Stale(g.now()), Results: make([]gen.ContactResult, len(req.Values))}
 	for i, t := range texts {
 		n := len(t.Texts())
 		out.Results[i] = d.Extract(rules, t, phones[:n], day)
@@ -240,7 +240,7 @@ func (g *Gear) CheckPostalCodes(_ context.Context, req *gen.PostalCheckRequest) 
 	if err != nil {
 		return nil, err
 	}
-	out := &gen.CheckPostalCodesOK{Version: f.Pack.Meta.Version, Results: make([]gen.PostalCheckResult, len(req.Values))}
+	out := &gen.CheckPostalCodesOK{Version: f.Pack.Meta.Version, Stale: f.Pack.Stale(g.now()), Results: make([]gen.PostalCheckResult, len(req.Values))}
 	for i, v := range req.Values {
 		if out.Results[i], err = f.Check(req.Country, strings.TrimSpace(req.Subdivision.Value), v); err != nil {
 			return nil, err
@@ -254,7 +254,7 @@ func (g *Gear) LookupPostalCodes(_ context.Context, req *gen.PostalLookupRequest
 	if err != nil {
 		return nil, err
 	}
-	out := &gen.LookupPostalCodesOK{Country: req.Country, Version: p.Pack.Meta.Version, Results: make([]gen.PostalLookupResult, len(req.Values))}
+	out := &gen.LookupPostalCodesOK{Country: req.Country, Version: p.Pack.Meta.Version, Stale: p.Pack.Stale(g.now()), Results: make([]gen.PostalLookupResult, len(req.Values))}
 	for i, v := range req.Values {
 		if out.Results[i], err = p.LookupPostal(req.Country, v); err != nil {
 			return nil, err

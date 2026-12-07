@@ -22,7 +22,8 @@ import (
 
 // Installed installs the released data packages as setup does: this Gear's in one directory, with the tables the
 // project provides built from the sample rows tests/data/<table>.csv, and identifier's (gear.yaml needs) in its
-// own; needs gives the needs chain's directories for gearkit.Config.Needs.
+// own (launchpad docs/platform/gears.md section 3.3); needs gives the needs chain's directories for
+// gearkit.Config.Needs.
 func Installed() (dir string, needs map[string]gearkit.Needed, err error) {
 	cache, err := os.UserCacheDir()
 	if err != nil {

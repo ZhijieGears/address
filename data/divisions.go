@@ -30,7 +30,8 @@ const (
 	// level from 1981 on, one record per code and name with the years it was in use, and the codes that took over
 	// a withdrawn one. Its README: each year's data is the state on 31 December; the next year is added in January.
 	areacodesURL = "https://raw.githubusercontent.com/yescallop/areacodes/master/result.csv"
-	// areacodesLatestYear is the latest year areacodes covers (its README: 1981 to 2025).
+	// areacodesLatestYear is the latest year areacodes covers (https://github.com/yescallop/areacodes README: 1981
+	// to 2025).
 	areacodesLatestYear = 2025
 	ineURL              = "https://www.ine.es/daco/daco42/codmun/"
 	// ineLatestList is the year of the latest of INE's yearly lists of municipalities (state on 1 January;
@@ -279,9 +280,9 @@ type areacodesRecord struct {
 
 var areacodesLevel = map[string]string{"省级": "province", "地级": "prefecture", "县级": "county"}
 
-// areacodesRecords reads areacodes' table: 代码, 一级行政区, 二级行政区, 名称, 级别, 状态 (在用 in use, 变更 renamed,
-// 弃用 withdrawn), 启用时间, 变更/弃用时间 (empty while in use), 新代码 (codes separated by ;, each with an
-// optional [year]).
+// areacodesRecords reads areacodes' table (https://github.com/yescallop/areacodes README, CSV 汇总表说明): 代码,
+// 一级行政区, 二级行政区, 名称, 级别, 状态 (在用 in use, 变更 renamed, 弃用 withdrawn), 启用时间, 变更/弃用时间
+// (empty while in use), 新代码 (codes separated by ;, each with an optional [year]).
 func areacodesRecords(sources *os.Root) ([]areacodesRecord, error) {
 	b, err := sources.ReadFile("areacodes-result.csv")
 	if err != nil {

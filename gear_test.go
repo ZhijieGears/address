@@ -32,7 +32,8 @@ import (
 )
 
 // installed installs this Gear's data in one directory and identifier's (gear.yaml needs) in its own, as setup
-// does (.gears/data/<Gear>), and gives c with the needs chain's directories.
+// does (.gears/data/<Gear>, launchpad docs/platform/gears.md section 3.3), and gives c with the needs chain's
+// directories.
 func installed(t *testing.T, c gearkit.Config) (string, gearkit.Config) {
 	t.Helper()
 	own, ids := t.TempDir(), t.TempDir()

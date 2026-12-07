@@ -1,0 +1,937 @@
+{
+ "reference": {
+  "name": "pycountry",
+  "version": "26.2.16",
+  "runtime": "CPython 3.15.0",
+  "settings": "subdivisions.get(country_code=CN or ES), sorted by code; code, name, type and parent_code kept"
+ },
+ "vectors": [
+  {
+   "value": "CN-AH",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Anhui Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-BJ",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Beijing Shi",
+   "type": "Municipality",
+   "parent": null
+  },
+  {
+   "value": "CN-CQ",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Chongqing Shi",
+   "type": "Municipality",
+   "parent": null
+  },
+  {
+   "value": "CN-FJ",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Fujian Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-GD",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Guangdong Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-GS",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Gansu Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-GX",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Guangxi Zhuangzu Zizhiqu",
+   "type": "Autonomous region",
+   "parent": null
+  },
+  {
+   "value": "CN-GZ",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Guizhou Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-HA",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Henan Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-HB",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Hubei Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-HE",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Hebei Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-HI",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Hainan Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-HK",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Hong Kong SAR",
+   "type": "Special administrative region",
+   "parent": null
+  },
+  {
+   "value": "CN-HL",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Heilongjiang Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-HN",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Hunan Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-JL",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Jilin Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-JS",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Jiangsu Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-JX",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Jiangxi Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-LN",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Liaoning Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-MO",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Macao SAR",
+   "type": "Special administrative region",
+   "parent": null
+  },
+  {
+   "value": "CN-NM",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Nei Mongol Zizhiqu",
+   "type": "Autonomous region",
+   "parent": null
+  },
+  {
+   "value": "CN-NX",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Ningxia Huizu Zizhiqu",
+   "type": "Autonomous region",
+   "parent": null
+  },
+  {
+   "value": "CN-QH",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Qinghai Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-SC",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Sichuan Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-SD",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Shandong Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-SH",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Shanghai Shi",
+   "type": "Municipality",
+   "parent": null
+  },
+  {
+   "value": "CN-SN",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Shaanxi Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-SX",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Shanxi Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-TJ",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Tianjin Shi",
+   "type": "Municipality",
+   "parent": null
+  },
+  {
+   "value": "CN-TW",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Taiwan Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-XJ",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Xinjiang Uygur Zizhiqu",
+   "type": "Autonomous region",
+   "parent": null
+  },
+  {
+   "value": "CN-XZ",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Xizang Zizhiqu",
+   "type": "Autonomous region",
+   "parent": null
+  },
+  {
+   "value": "CN-YN",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Yunnan Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "CN-ZJ",
+   "params": {
+    "country": "CN"
+   },
+   "name": "Zhejiang Sheng",
+   "type": "Province",
+   "parent": null
+  },
+  {
+   "value": "ES-A",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Alicante",
+   "type": "Province",
+   "parent": "ES-VC"
+  },
+  {
+   "value": "ES-AB",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Albacete",
+   "type": "Province",
+   "parent": "ES-CM"
+  },
+  {
+   "value": "ES-AL",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Almería",
+   "type": "Province",
+   "parent": "ES-AN"
+  },
+  {
+   "value": "ES-AN",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Andalucía",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-AR",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Aragón",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-AS",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Asturias, Principado de",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-AV",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Ávila",
+   "type": "Province",
+   "parent": "ES-CL"
+  },
+  {
+   "value": "ES-B",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Barcelona [Barcelona]",
+   "type": "Province",
+   "parent": "ES-CT"
+  },
+  {
+   "value": "ES-BA",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Badajoz",
+   "type": "Province",
+   "parent": "ES-EX"
+  },
+  {
+   "value": "ES-BI",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Bizkaia",
+   "type": "Province",
+   "parent": "ES-PV"
+  },
+  {
+   "value": "ES-BU",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Burgos",
+   "type": "Province",
+   "parent": "ES-CL"
+  },
+  {
+   "value": "ES-C",
+   "params": {
+    "country": "ES"
+   },
+   "name": "A Coruña [La Coruña]",
+   "type": "Province",
+   "parent": "ES-GA"
+  },
+  {
+   "value": "ES-CA",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Cádiz",
+   "type": "Province",
+   "parent": "ES-AN"
+  },
+  {
+   "value": "ES-CB",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Cantabria",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-CC",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Cáceres",
+   "type": "Province",
+   "parent": "ES-EX"
+  },
+  {
+   "value": "ES-CE",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Ceuta",
+   "type": "Autonomous city in north africa",
+   "parent": null
+  },
+  {
+   "value": "ES-CL",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Castilla y León",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-CM",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Castilla-La Mancha",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-CN",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Canarias",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-CO",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Córdoba",
+   "type": "Province",
+   "parent": "ES-AN"
+  },
+  {
+   "value": "ES-CR",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Ciudad Real",
+   "type": "Province",
+   "parent": "ES-CM"
+  },
+  {
+   "value": "ES-CS",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Castellón",
+   "type": "Province",
+   "parent": "ES-VC"
+  },
+  {
+   "value": "ES-CT",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Catalunya [Cataluña]",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-CU",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Cuenca",
+   "type": "Province",
+   "parent": "ES-CM"
+  },
+  {
+   "value": "ES-EX",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Extremadura",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-GA",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Galicia [Galicia]",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-GC",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Las Palmas",
+   "type": "Province",
+   "parent": "ES-CN"
+  },
+  {
+   "value": "ES-GI",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Girona [Gerona]",
+   "type": "Province",
+   "parent": "ES-CT"
+  },
+  {
+   "value": "ES-GR",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Granada",
+   "type": "Province",
+   "parent": "ES-AN"
+  },
+  {
+   "value": "ES-GU",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Guadalajara",
+   "type": "Province",
+   "parent": "ES-CM"
+  },
+  {
+   "value": "ES-H",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Huelva",
+   "type": "Province",
+   "parent": "ES-AN"
+  },
+  {
+   "value": "ES-HU",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Huesca",
+   "type": "Province",
+   "parent": "ES-AR"
+  },
+  {
+   "value": "ES-IB",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Illes Balears [Islas Baleares]",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-J",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Jaén",
+   "type": "Province",
+   "parent": "ES-AN"
+  },
+  {
+   "value": "ES-L",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Lleida [Lérida]",
+   "type": "Province",
+   "parent": "ES-CT"
+  },
+  {
+   "value": "ES-LE",
+   "params": {
+    "country": "ES"
+   },
+   "name": "León",
+   "type": "Province",
+   "parent": "ES-CL"
+  },
+  {
+   "value": "ES-LO",
+   "params": {
+    "country": "ES"
+   },
+   "name": "La Rioja",
+   "type": "Province",
+   "parent": "ES-RI"
+  },
+  {
+   "value": "ES-LU",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Lugo [Lugo]",
+   "type": "Province",
+   "parent": "ES-GA"
+  },
+  {
+   "value": "ES-M",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Madrid",
+   "type": "Province",
+   "parent": "ES-MD"
+  },
+  {
+   "value": "ES-MA",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Málaga",
+   "type": "Province",
+   "parent": "ES-AN"
+  },
+  {
+   "value": "ES-MC",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Murcia, Región de",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-MD",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Madrid, Comunidad de",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-ML",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Melilla",
+   "type": "Autonomous city in north africa",
+   "parent": null
+  },
+  {
+   "value": "ES-MU",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Murcia",
+   "type": "Province",
+   "parent": "ES-MC"
+  },
+  {
+   "value": "ES-NA",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Navarra",
+   "type": "Province",
+   "parent": "ES-NC"
+  },
+  {
+   "value": "ES-NC",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Navarra, Comunidad Foral de",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-O",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Asturias",
+   "type": "Province",
+   "parent": "ES-AS"
+  },
+  {
+   "value": "ES-OR",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Ourense [Orense]",
+   "type": "Province",
+   "parent": "ES-GA"
+  },
+  {
+   "value": "ES-P",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Palencia",
+   "type": "Province",
+   "parent": "ES-CL"
+  },
+  {
+   "value": "ES-PM",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Illes Balears [Islas Baleares]",
+   "type": "Province",
+   "parent": "ES-IB"
+  },
+  {
+   "value": "ES-PO",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Pontevedra [Pontevedra]",
+   "type": "Province",
+   "parent": "ES-GA"
+  },
+  {
+   "value": "ES-PV",
+   "params": {
+    "country": "ES"
+   },
+   "name": "País Vasco",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-RI",
+   "params": {
+    "country": "ES"
+   },
+   "name": "La Rioja",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-S",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Cantabria",
+   "type": "Province",
+   "parent": "ES-CB"
+  },
+  {
+   "value": "ES-SA",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Salamanca",
+   "type": "Province",
+   "parent": "ES-CL"
+  },
+  {
+   "value": "ES-SE",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Sevilla",
+   "type": "Province",
+   "parent": "ES-AN"
+  },
+  {
+   "value": "ES-SG",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Segovia",
+   "type": "Province",
+   "parent": "ES-CL"
+  },
+  {
+   "value": "ES-SO",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Soria",
+   "type": "Province",
+   "parent": "ES-CL"
+  },
+  {
+   "value": "ES-SS",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Gipuzkoa",
+   "type": "Province",
+   "parent": "ES-PV"
+  },
+  {
+   "value": "ES-T",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Tarragona [Tarragona]",
+   "type": "Province",
+   "parent": "ES-CT"
+  },
+  {
+   "value": "ES-TE",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Teruel",
+   "type": "Province",
+   "parent": "ES-AR"
+  },
+  {
+   "value": "ES-TF",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Santa Cruz de Tenerife",
+   "type": "Province",
+   "parent": "ES-CN"
+  },
+  {
+   "value": "ES-TO",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Toledo",
+   "type": "Province",
+   "parent": "ES-CM"
+  },
+  {
+   "value": "ES-V",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Valencia",
+   "type": "Province",
+   "parent": "ES-VC"
+  },
+  {
+   "value": "ES-VA",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Valladolid",
+   "type": "Province",
+   "parent": "ES-CL"
+  },
+  {
+   "value": "ES-VC",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Valenciana, Comunidad",
+   "type": "Autonomous community",
+   "parent": null
+  },
+  {
+   "value": "ES-VI",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Álava",
+   "type": "Province",
+   "parent": "ES-PV"
+  },
+  {
+   "value": "ES-Z",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Zaragoza",
+   "type": "Province",
+   "parent": "ES-AR"
+  },
+  {
+   "value": "ES-ZA",
+   "params": {
+    "country": "ES"
+   },
+   "name": "Zamora",
+   "type": "Province",
+   "parent": "ES-CL"
+  }
+ ]
+}

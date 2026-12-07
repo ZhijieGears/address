@@ -4,6 +4,10 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：`tests/cases/<操作>.json`，一个操作一个文件（`operation`、`cases`）。每个用例是一批里的一项：`params` 是整批共用的参数，`gear_test.go` 的 `batch` 写明哪几个字段组成请求里的一项（`a_text:a` 把用例的 `a_text` 放进那一项的 `a`），其余字段是这一项的结果；`batch` 的字段为空时，用例的 `request` 是整个请求，其余字段是整个响应。`note` 是用例的说明，不参与比较。同一组 `params` 的用例合成一批发出，超过契约里那个字段的 `maxItems` 时分成几批。
+- 参照的输出存在 `tests/sources/`（launchpad `docs/platform/gears.md` 2.4 节），由 `bench/native/` 的程序写出（运行方法写在程序开头），`sources_test.go` 逐条与 Gear 比；契约有意不同的逐条写明原因，列出的不同不再存在、没有对上或重复都报错：
+  - [`jionlp/parse-addresses.json`](tests/sources/jionlp/parse-addresses.json)：jionlp 1.5.33 对每个中国地址用例的省、市、县与详细地址（`jionlp_vectors.py`）。
+  - [`pycountry/subdivisions.json`](tests/sources/pycountry/subdivisions.json)：pycountry 26.2.16 列的中国与西班牙的 ISO 3166-2 代码、名称、类型与上级（`pycountry_vectors.py`）。
+  - [`pgeocode/postal-codes.json`](tests/sources/pgeocode/postal-codes.json)：pgeocode 0.5.0 在同一份 GeoNames 文件上查西班牙邮政编码的结果（`pgeocode_vectors.py`）。
 - Go：`github.com/ZhijieGears/address`；`address.New(数据目录, 配置)` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。操作的错误响应引用契约里的 `#/components/responses/Problem`，`Gear.NewError` 用 `gearkit.ProblemFor` 填它。
 - 单独运行：`gear-address serve --socket PATH` 或 `--port N`，有数据时加 `--data DIR`，有模型时加 `--models DIR`，配置用 `--config FILE`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 - 加载单位（数据包、原始文件、模型与从代码或数据建出来的东西）在 `New` 里登记进 `gearkit.Units`，默认启动时加载，配置的 `lazy` 改成第一次用到时；测试在两种方式下各跑一遍。数据包与原始文件的构建程序在 `data/`：`go run ./data/build`（用法见 gearkit 的 README）。

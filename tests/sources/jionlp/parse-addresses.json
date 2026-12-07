@@ -1,0 +1,175 @@
+{
+ "reference": {
+  "name": "jionlp",
+  "version": "1.5.33",
+  "runtime": "CPython 3.15.0",
+  "settings": "parse_location(value) with its defaults (town_village=False, change2new=True); province, city, county and detail kept"
+ },
+ "vectors": [
+  {
+   "value": "北京市西城区月坛南街57号",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "北京市",
+   "city": "北京市",
+   "county": "西城区",
+   "detail": "月坛南街57号"
+  },
+  {
+   "value": "广东深圳南山区科技园",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "广东省",
+   "city": "深圳市",
+   "county": "南山区",
+   "detail": "科技园"
+  },
+  {
+   "value": "海淀区中关村大街1号",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "北京市",
+   "city": "北京市",
+   "county": "海淀区",
+   "detail": "中关村大街1号"
+  },
+  {
+   "value": "朝阳区建国路88号",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": null,
+   "city": null,
+   "county": "朝阳区",
+   "detail": "建国路88号"
+  },
+  {
+   "value": "吉林省长春市朝阳区人民大街",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "吉林省",
+   "city": "长春市",
+   "county": "朝阳区",
+   "detail": "人民大街"
+  },
+  {
+   "value": "上海市浦东新区世纪大道100号 邮编200120",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "上海市",
+   "city": "上海市",
+   "county": "浦东新区",
+   "detail": "世纪大道100号 邮编200120"
+  },
+  {
+   "value": "湖北省恩施土家族苗族自治州恩施市",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "湖北省",
+   "city": "恩施土家族苗族自治州",
+   "county": "恩施市",
+   "detail": ""
+  },
+  {
+   "value": "内蒙古呼和浩特市新城区",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "内蒙古自治区",
+   "city": "呼和浩特市",
+   "county": "新城区",
+   "detail": ""
+  },
+  {
+   "value": "海南",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "海南省",
+   "city": null,
+   "county": null,
+   "detail": ""
+  },
+  {
+   "value": "杭州市下城区体育场路",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "浙江省",
+   "city": "杭州市",
+   "county": "拱墅区",
+   "detail": "体育场路"
+  },
+  {
+   "value": "广东省广州市天河区体育西路１０３号",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "广东省",
+   "city": "广州市",
+   "county": "天河区",
+   "detail": "体育西路１０３号"
+  },
+  {
+   "value": "某某路1号",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": null,
+   "city": null,
+   "county": null,
+   "detail": "某某路1号"
+  },
+  {
+   "value": "中国浙江省杭州市西湖区",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "浙江省",
+   "city": "杭州市",
+   "county": "西湖区",
+   "detail": ""
+  },
+  {
+   "value": "新疆乌鲁木齐市天山区，解放北路",
+   "params": {
+    "country": "CN",
+    "date": "2026-12-06"
+   },
+   "province": "新疆维吾尔自治区",
+   "city": "乌鲁木齐市",
+   "county": "天山区",
+   "detail": "，解放北路"
+  },
+  {
+   "value": "杭州市下城区体育场路",
+   "params": {
+    "country": "CN",
+    "date": "2020-06-01"
+   },
+   "province": "浙江省",
+   "city": "杭州市",
+   "county": "拱墅区",
+   "detail": "体育场路"
+  }
+ ]
+}

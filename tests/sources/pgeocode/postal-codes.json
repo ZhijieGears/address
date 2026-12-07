@@ -1,0 +1,70 @@
+{
+ "reference": {
+  "name": "pgeocode",
+  "version": "0.5.0",
+  "runtime": "CPython 3.15.0",
+  "settings": "Nominatim('es').query_postal_code(value) on GeoNames ES.zip retrieved 2026-12-05 (data/postcodes/sources); place_name split at ', ', state, county and community codes kept"
+ },
+ "vectors": [
+  {
+   "value": "28300",
+   "params": {
+    "country": "ES"
+   },
+   "found": true,
+   "places": [
+    "Aranjuez",
+    "El Cortijo De San Isidro"
+   ],
+   "state_code": "MD",
+   "county_code": "M",
+   "community_code": "28013"
+  },
+  {
+   "value": "99999",
+   "params": {
+    "country": "ES"
+   },
+   "found": false
+  },
+  {
+   "value": "28013",
+   "params": {
+    "country": "ES"
+   },
+   "found": true,
+   "places": [
+    "Madrid"
+   ],
+   "state_code": "MD",
+   "county_code": "M",
+   "community_code": "28079"
+  },
+  {
+   "value": "08002",
+   "params": {
+    "country": "ES"
+   },
+   "found": true,
+   "places": [
+    "Barcelona"
+   ],
+   "state_code": "CT",
+   "county_code": "B",
+   "community_code": "08019"
+  },
+  {
+   "value": "07001",
+   "params": {
+    "country": "ES"
+   },
+   "found": true,
+   "places": [
+    "Palma De Mallorca"
+   ],
+   "state_code": "IB",
+   "county_code": "PM",
+   "community_code": "07040"
+  }
+ ]
+}

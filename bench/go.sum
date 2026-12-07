@@ -4,8 +4,8 @@ github.com/ChrisMuir/address-parse-china v0.1.0 h1:mqyU1KxXD4UbDji//BLzgL/hIB5lb
 github.com/ChrisMuir/address-parse-china v0.1.0/go.mod h1:WzURvw0cBmqbjwRBQPC/RyZOT+fULs4LU1wt8PqGQxI=
 github.com/TerraTech/zipcodes/v2 v2.1.0 h1:09iB8TxX0hAx+Pddli0N/Maxj1bt88zqJHGnydXleGs=
 github.com/TerraTech/zipcodes/v2 v2.1.0/go.mod h1:7vyrUcwaINHxJp/wrycW1GzhZGUg/OkbkiuAy+JZvjA=
-github.com/ZhijieGears/devkit/go v0.14.1 h1:vf2NoGWhLd+go3FK6VmEFaQqnWts+WfBRA42cflYCic=
-github.com/ZhijieGears/devkit/go v0.14.1/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
+github.com/ZhijieGears/devkit/go v0.15.0 h1:Gn3EPh/FdFD1keYpC+Udln5MdYiilASqxvMSxHQy3ts=
+github.com/ZhijieGears/devkit/go v0.15.0/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
 github.com/ZhijieGears/gearkit/go v0.5.1 h1:1pksVPHIcyJDcuHlYfIfPoErijFEpSlF8QnE6DLdk9o=
 github.com/ZhijieGears/gearkit/go v0.5.1/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/ZhijieGears/identifier/v3 v3.3.1 h1:6Xho1/eBpIdhsh5RoIue6UTjOcKUuuhK6sEBLMIPaWQ=

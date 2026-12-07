@@ -140,6 +140,9 @@ func readCases(t *testing.T, path string) caseFile {
 	if err := casejson.Decode(raw, &f); err != nil {
 		t.Fatalf("%s: %v", path, err)
 	}
+	for i, c := range f.Cases {
+		f.Cases[i] = casejson.ForBuild(c)
+	}
 	return f
 }
 

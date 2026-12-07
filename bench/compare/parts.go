@@ -28,7 +28,6 @@ type Candidate struct {
 	Footprint string
 	Prepare   func(c map[string]any) any
 	Run       func(in any) any
-	Same      bool
 }
 
 func (c Candidate) Input(k map[string]any) any {
@@ -49,14 +48,14 @@ var Parts = []Part{
 	{
 		Name: "行政区划：中国", Input: []string{"value"},
 		Candidates: []Candidate{
-			{Name: Own, Footprint: "own-divisions-cn", Prepare: owndivisions.Prepare, Run: owndivisions.Run},
-			{Name: "issue9/cnregion", Footprint: "cnregion", Prepare: cnregion.Prepare, Run: cnregion.Run},
+			{Name: Own, Prepare: owndivisions.Prepare, Run: owndivisions.Run},
+			{Name: "issue9/cnregion", Prepare: cnregion.Prepare, Run: cnregion.Run},
 		},
 		Check: lookupCheck,
 	},
 	{
 		Name: "行政区划：西班牙", Input: []string{"value"},
-		Candidates: []Candidate{{Name: Own, Footprint: "own-divisions-es", Prepare: owndivisions.Prepare, Run: owndivisions.Run}},
+		Candidates: []Candidate{{Name: Own, Prepare: owndivisions.Prepare, Run: owndivisions.Run}},
 	},
 	{
 		Name: "邮政编码的格式", Input: []string{"value"},
@@ -69,34 +68,34 @@ var Parts = []Part{
 	{
 		Name: "邮政编码查询", Input: []string{"value"},
 		Candidates: []Candidate{
-			{Name: Own, Footprint: "own-postcodes", Prepare: ownpostcodes.Prepare, Run: ownpostcodes.Run},
-			{Name: "TerraTech/zipcodes", Footprint: "terratech", Prepare: terratech.Prepare, Run: terratech.Run},
+			{Name: Own, Prepare: ownpostcodes.Prepare, Run: ownpostcodes.Run},
+			{Name: "TerraTech/zipcodes", Prepare: terratech.Prepare, Run: terratech.Run},
 		},
 	},
 	{
 		Name: "地址解析：中国", Input: []string{"value"},
 		Candidates: []Candidate{
-			{Name: Own, Footprint: "own-parse-cn", Prepare: ownparse.Prepare, Run: ownparse.Run},
-			{Name: "pupuk/addr", Footprint: "pupuk-addr", Prepare: pupukparse.Prepare, Run: pupukparse.Run},
-			{Name: "ChrisMuir/address-parse-china", Footprint: "chrismuir", Prepare: chrismuir.Prepare, Run: chrismuir.Run},
+			{Name: Own, Prepare: ownparse.Prepare, Run: ownparse.Run},
+			{Name: "pupuk/addr", Prepare: pupukparse.Prepare, Run: pupukparse.Run},
+			{Name: "ChrisMuir/address-parse-china", Prepare: chrismuir.Prepare, Run: chrismuir.Run},
 		},
 		Check: cnParseCheck,
 	},
 	{
 		Name: "地址解析：西班牙", Input: []string{"value"},
-		Candidates: []Candidate{{Name: Own, Footprint: "own-parse-es", Prepare: ownparse.Prepare, Run: ownparse.Run}},
+		Candidates: []Candidate{{Name: Own, Prepare: ownparse.Prepare, Run: ownparse.Run}},
 	},
 	{
 		Name: "拆出姓名、电话、地址：中国", Input: []string{"value"},
 		Candidates: []Candidate{
-			{Name: Own, Footprint: "own-contacts-cn", Prepare: owncontacts.Prepare, Run: owncontacts.Run},
-			{Name: "pupuk/addr", Footprint: "pupuk-addr-contacts", Prepare: pupukcontacts.Prepare, Run: pupukcontacts.Run},
+			{Name: Own, Prepare: owncontacts.Prepare, Run: owncontacts.Run},
+			{Name: "pupuk/addr", Prepare: pupukcontacts.Prepare, Run: pupukcontacts.Run},
 		},
 		Check: contactCheck,
 	},
 	{
 		Name: "拆出姓名、电话、地址：西班牙", Input: []string{"value"},
-		Candidates: []Candidate{{Name: Own, Footprint: "own-contacts-es", Prepare: owncontacts.Prepare, Run: owncontacts.Run}},
+		Candidates: []Candidate{{Name: Own, Prepare: owncontacts.Prepare, Run: owncontacts.Run}},
 	},
 }
 
@@ -115,10 +114,6 @@ func Find(names []string) ([]Part, error) {
 	return out, nil
 }
 
-func (p Part) OwnIndex() int {
-	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
-}
-
 func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	src, err := cases.Of(p.Name)
 	if err != nil {
@@ -127,15 +122,18 @@ func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	return src.Read(p.Name, root)
 }
 
-func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
-	out := make([]bench.Candidate, len(p.Candidates))
+func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
+	var out []bench.Candidate
 	for i, c := range p.Candidates {
-		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+		if c.Footprint == "" {
+			continue
+		}
+		b := bench.Candidate{Index: i, Calls: make([]func(), len(cs))}
 		for j, k := range cs {
 			in := c.Input(k)
-			out[i].Calls[j] = func() { c.Run(in) }
-			out[i].Pass[j] = p.Passes(c, in, k, echo)
+			b.Calls[j] = func() { c.Run(in) }
 		}
+		out = append(out, b)
 	}
 	return out
 }

@@ -90,7 +90,7 @@ identifier 用它自己的数据包 `phonemeta`，与这个 Gear 的包装在同
 
 ## 候选与选择
 
-用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。`bench/` 是单独的模块，候选库不进这个 Gear 的依赖：每个部分的用例在 `bench/cases`，每个候选怎样调在 `bench/adapt/<候选>`（`Prepare` 把用例变成它的输入，在计时之外；计时的只有 `Run`，一次处理一个用例，自己的实现也经 `Gear` 的操作一次一个值），部分与比较的办法在 [`bench/compare/`](bench/compare/)；常驻内存由 `bench/footprint/` 里每个候选单独的程序量，自己的实现按需加载，所以只算这个部分用到的包。别的语言按原生方式量的候选列在 `bench/native.yaml`（jionlp，`bench/native/`）。
+用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。`bench/` 是单独的模块，候选库不进这个 Gear 的依赖：每个部分的用例在 `bench/cases`，每个候选怎样调在 `bench/adapt/<候选>`（`Prepare` 把用例变成它的输入，在计时之外；计时的只有 `Run`，一次处理一个用例，自己的实现也经 `Gear` 的操作一次一个值），部分与比较的办法在 [`bench/compare/`](bench/compare/)；常驻内存由 `bench/footprint/` 里每个候选单独的程序量，自己的实现按需加载，所以只算这个部分用到的包。Python 的 jionlp 没通过适配、不计时，不列进 `bench/native.yaml`；它的用例通过数在 `bench/` 下用 `uv run --no-project --with jionlp==1.5.33 python -I native/jionlp_parse.py` 重算（印出 `cases <通过>/<总数>`）。
 
 只在至少两个候选通过适配（用例全过、没有硬性缺陷，自己的实现也算一个）时计时（launchpad `docs/platform/gears.md` 2.3 节）。各部分的候选、用例通过数与理由见 `candidates.yaml`，结论：
 

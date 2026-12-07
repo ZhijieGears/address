@@ -9,8 +9,8 @@ require (
 	github.com/ChrisMuir/address-parse-china v0.1.0
 	github.com/TerraTech/zipcodes/v2 v2.1.0
 	github.com/ZhijieGears/address v0.0.0
-	github.com/ZhijieGears/devkit/go v0.13.0
-	github.com/ZhijieGears/gearkit/go v0.4.5
+	github.com/ZhijieGears/devkit/go v0.14.1
+	github.com/ZhijieGears/gearkit/go v0.5.1
 	github.com/ZhijieGears/identifier/v3 v3.3.1
 	github.com/issue9/cnregion/v2 v2.2023.1
 	github.com/pupuk/addr v0.0.3

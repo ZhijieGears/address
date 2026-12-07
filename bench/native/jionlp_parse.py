@@ -1,5 +1,5 @@
 """jionlp 1.5.33 on the CN cases of tests/cases/parseAddresses.json: parse_location, held to the names of the
-province, the prefecture and the county and to the detail, as cnParseCheck in compare/address.go holds pupuk/addr
+province, the prefecture and the county and to the detail, as cnParseCheck in compare/checks.go holds pupuk/addr
 (a municipality's city is the province)."""
 import os
 import sys
